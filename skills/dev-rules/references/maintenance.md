@@ -13,9 +13,9 @@ In this order, and stop at the first that answers your question:
 
 1. **The project's `README.md`.** Requirements, how to run it, the map of which
    directory owns what, and the rules specific to this project.
-2. **The document it links for the area you are touching.** Projects here keep
-   their structure rules in `docs/` or the README. That document is the contract;
-   this skill is not.
+2. **The document it links for the area you are touching.** Projects keep their
+   structure rules in `docs/` or the README. That document is the contract; this
+   skill is not.
 3. **The file you are about to change** — the whole file, not the first screen.
 4. **A neighbouring implementation.** Whatever already does something similar in
    this codebase is the pattern to follow, over any preference you brought with

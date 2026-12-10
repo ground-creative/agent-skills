@@ -1,8 +1,8 @@
 # JavaScript
 
-JavaScript here is for services and interactive front ends: something with a
-runtime, or a UI the server cannot render. A page that only needs markup belongs
-in the PHP project, not a Node application.
+JavaScript is for services and interactive front ends: something with a runtime,
+or a UI the server cannot render. A page that only needs markup belongs in a
+server-rendered project, not a Node application.
 
 ## Shape
 

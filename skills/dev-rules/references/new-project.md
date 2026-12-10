@@ -51,10 +51,10 @@ missing translation behaves. It is expensive to add afterwards and cheap now.
 
 ### 5. Which parts are shared knowledge?
 
-Facts that another project here also states: an address, a phone number, a
-company registration, an opening-hours rule. Each gets one home, and every project
-reads it from there. If the same fact exists in two repositories, one of them is
-wrong and will stay wrong.
+Facts that another project also states: an address, a phone number, a company
+registration, an opening-hours rule. Each gets one home, and every project reads
+it from there. If the same fact exists in two repositories, one of them is wrong
+and will stay wrong.
 
 ### 6. What must not be invented?
 

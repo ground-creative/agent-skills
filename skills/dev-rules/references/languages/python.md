@@ -1,7 +1,7 @@
 # Python
 
-Python here is for the jobs that are not a website: scraping, scheduled work,
-data processing, build and generation scripts. The project's own repository is the
+Python is for the jobs that are not a website: scraping, scheduled work, data
+processing, build and generation scripts. The project's own repository is the
 authority on its structure; this file is the practice that holds across them.
 
 ## Shape

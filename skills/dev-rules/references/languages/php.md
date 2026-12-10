@@ -1,9 +1,8 @@
 # PHP
 
-Our PHP projects are server-rendered sites: pages the visitor receives as HTML,
-with a small amount of code behind them. One reference implementation exists and
-is worth reading before building another — the Jinda site, whose structure this
-file describes.
+PHP projects are server-rendered sites: pages the visitor receives as HTML, with a
+small amount of code behind them. The shape below is the one to follow; a project
+that already has a different one follows its own README instead.
 
 ## Shape
 

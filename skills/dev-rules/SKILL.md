@@ -1,35 +1,35 @@
 ---
 name: dev-rules
-description: Rules for building and changing code in our projects — where files belong, how configuration and secrets are handled, how dependencies are declared, the git workflow (work on dev, never push main), and the per-language practice to follow. Use when starting a new project, adding or changing code in an existing one, creating a branch, committing, opening a pull request, resolving a merge conflict, or deciding where a value, a config key, a secret, a price or a piece of content belongs.
+description: Rules for building and changing code — where files belong, how configuration and secrets are handled, how dependencies are declared, the git workflow (work on dev, never push main), and the per-language practice to follow. Use when starting a new project, adding or changing code in an existing one, creating a branch, committing, opening a pull request, resolving a merge conflict, or deciding where a value, a config key, a secret, a price or a piece of content belongs.
 ---
 
 # Dev rules
 
-How a change gets made in our projects. This skill carries the constraints, not a
-tutorial: what a change must satisfy before it is finished, and what has to be true
-of the repository it lands in.
+How a change gets made. This skill carries the constraints, not a tutorial: what a
+change must satisfy before it is finished, and what has to be true of the
+repository it lands in.
 
 ## What this is for
 
-The code here runs real websites and services with real users. Every rule below
-exists so that what reaches them is correct, maintainable, and safe to change
-later: structure a stranger can follow, values that live in one place, no invented
-facts, and nothing reaching production unreviewed.
+The code these rules govern runs real websites and services with real users. Every
+rule below exists so that what reaches them is correct, maintainable, and safe to
+change later: structure a stranger can follow, values that live in one place, no
+invented facts, and nothing reaching production unreviewed.
 
 Where a rule feels inconvenient, that inconvenience is the price of one of those
 four. Say so if it blocks the work — do not route around it.
 
 ## When this applies
 
-- Writing or changing code in any project here.
+- Writing or changing code in any project.
 - Starting a project, or deciding its structure before there is code.
 - Committing, branching, opening a pull request, or facing a merge conflict.
 - Deciding where a value, a config key, a secret or a piece of content belongs.
 
 Near-misses, where this skill is not the answer:
 
-- **Operating production** — deploying, servers, DNS, certificates, mail. Out of
-  scope here; report what you need instead of doing it.
+- **Operating production** — deploying, servers, DNS, certificates, mail. Not
+  covered here; report what you need instead of doing it.
 - **A tool's own usage** — how a library or API works is its documentation's job.
 - **The task itself** — what to build arrives in the request. This skill says how
   it must be built, not what.
