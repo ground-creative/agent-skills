@@ -4,8 +4,25 @@ Work lands on `dev`. `main` is merged from `dev` after review, by someone other
 than the person who wrote the change. You do not merge, and you do not push
 `main`.
 
-This file is the procedure. It is part of every job, not a separate one — read it
-before you commit, whichever reference brought you here.
+This file is the procedure for **git work in a repository** — committing,
+pushing, pull requests, conflicts. It applies to every such job, whichever
+card or reference led there. It does not cover the board itself: cards are
+issues, not git objects, and their rules live in [board.md](board.md).
+
+## The remote
+
+**Prefer SSH for the remote.** HTTPS asks for credentials on every push;
+SSH key once, configured in the repository, and pushes run without prompting:
+
+```bash
+git remote set-url origin git@github.com:<owner>/<repo>.git
+```
+
+**If a remote or its keys are already stated in the card's task, use
+exactly that** — a deploy key that works for one repository fails on
+another, and the task is where the working setup is written down. When you
+set up or change a remote, say so in the card so the next job does not
+rediscover it.
 
 ## The branch you work on
 

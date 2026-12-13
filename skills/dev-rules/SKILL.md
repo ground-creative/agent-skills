@@ -104,7 +104,11 @@ a route changed, the document that describes it changed in the same commit.
 and "looks right" are not verification.
 
 **Work goes to `dev` by pull request.** Never commit to, push to, or merge
-`main` — merging is the reviewer's act, not ours.
+`main` — merging is the review side's act. `git.md` is the procedure for any
+git work in a repository, whatever card or conversation led there; the board
+itself is not git work — reading and writing cards is `references/board.md`'s
+job, and cloning or remote setup belongs in the card's task, not in the board
+flow.
 
 **Work is planned on the board, not in a conversation.** A card assigned to you
 is work to do, not news to report.
@@ -116,17 +120,20 @@ request. Reading a rule and answering with it is not the work.
 
 | The job is | Open |
 | ------------------------------------------- | ---------------------------------------- |
-| the board — check, follow up, create a card | `references/board.md` |
-| a new project — creating its issue, then the pattern | `references/new-project.md` |
+| the board — progress, follow-ups, creating cards | `references/board.md` |
+| any git work in a repository — branching, committing, a PR, a conflict | `references/git.md` |
+| a new project — its card, then the pattern | `references/new-project.md` |
 | changing, fixing, extending existing code   | `references/maintenance.md`              |
-| branching, committing, a PR, a conflict     | `references/git.md`                      |
 | writing PHP                                 | `references/languages/php.md`            |
 | writing Python                              | `references/languages/python.md`         |
 | writing JavaScript                          | `references/languages/javascript.md`     |
 
-`git.md` applies to every job above; read it before you commit, whichever
-reference brought you here. `board.md` applies to every job that starts from a
-request or from something assigned to you.
+`git.md` applies to **every git job, in every repository** — whichever
+reference you started from, before you commit or push, read it. It does
+**not** apply to the board itself: cards are issues, not git objects, and
+board work is `references/board.md` alone. When the card's work involves
+cloning or the remote, prefer SSH — the remote is set up once, in the
+repository, and SSH keys are stated in the card's task rather than assumed.
 
 A stack with no reference listed has no language rules yet. The project's README
 is then the only authority on how its code should look, and saying so beats
