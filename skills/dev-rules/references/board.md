@@ -3,13 +3,21 @@
 Work is planned on a projects board and done in repositories. A card holds
 the plan; its issue holds the work.
 
-**Whose turn it is** — the two fields decide everything: `Waiting` = the
-requester's turn | `Requires followup` with a reply on it = yours |
-`In Progress` = being worked.
+**Turns**
 
-**Your cards** = assigned to you, board status in a working status, issue
-open. Nothing else. A card assigned to someone else is theirs whatever is
-said on it.
+| Board status | Issue status | Whose turn |
+| --- | --- | --- |
+| `Waiting` | `Todo` | the requester |
+| `Requires followup`, `In Progress` | `In progress` | you |
+| `In Review` | `In review` | the requester |
+| `Done`, `Production` | — | the requester only |
+
+**Your cards** = on your board, `Project` = the value the README names, issue
+open. Filter by `Project`, never by assignee — cards are assigned to the
+requester. A card on another project is not yours, whatever is said on it.
+
+**Your turn** = the newest comment on your card is not yours. Board status
+does not decide it; a requester's reply under any status is your turn.
 
 ## Where the board is
 
@@ -27,38 +35,37 @@ Every check — "check the board", "any activity", follow-up work, progress
 reports — starts with the triage query. Not conversation memory, not the
 notification inbox.
 
-### Triage query — "which cards are mine to act on?"
+### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title assignees(first: 5) { nodes { login } } status { name } state comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(.content.state == "OPEN") | select([.fieldValues.nodes[].name] | index("Todo") or index("In Progress") or index("Requires followup") or index("In Review")) | {n: .content.number, board: ([.fieldValues.nodes[].name] | map(select(. != null))), issueStatus: .content.status.name, last: (if (.content.comments.nodes | length) > 0 then (.content.comments.nodes | last | {by: .author.login, at: .createdAt}) else null end)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Waiting" or .name == "Requires followup" or .name == "In Progress" or .name == "In Review" or .name == "Todo"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}] | map(select(.lastBy != "<me>"))'
 ```
 
-- Fill `<org>`, `<nr>`, `<me>` from the README and `gh auth status`; paginate
-  with `endCursor` while `hasNextPage`.
-- Reads back your cards, in this board's working statuses, issues open, with
-  newest comment and its author.
+- Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
+  `Project` value; `<me>` from `gh auth status`. Paginate with `endCursor`
+  while `hasNextPage`.
+- Returns your cards whose newest comment is not yours — your turns, oldest
+  first.
 - Stage names differ on another board: correct the status list to that
   board's names. Names follow the board, never the reverse.
 
 ### Lookup query — "what is happening on card N?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title state stateReason assignees(first: 5) { nodes { login } } status { name } comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number == <N>) | {n: .content.number, title: .content.title, issueState: .content.state, board: ([.fieldValues.nodes[].name] | map(select(. != null))), assignees: [.content.assignees.nodes[].login], comments: [.content.comments.nodes[] | {by: .author.login, at: .createdAt}]}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state stateReason assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number == <N>) | {n: .content.number, title: .content.title, url: .content.url, issueState: .content.state, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), assignees: [.content.assignees.nodes[].login], comments: [.content.comments.nodes[] | {by: .author.login, at: .createdAt, body: .body}]}]'
 ```
 
-- No filter: returns the card wherever it sits — someone else's, `Waiting`,
-  `Done`, `Production`.
-- Reading either result: **board status is the workflow's truth**; the
-  issue's open/closed state may lag it. Closure belongs to the requester.
-  Report the board status; mention issue state only when the two disagree.
-- Drift (board claims work, issue closed): note once in the card. Never move
-  the board column to match, never close anything.
+- No filter: returns the card wherever it sits.
+- Reading either result: board status is the workflow's truth; the issue's
+  open/closed state may lag it. Report the board status; mention issue state
+  only when the two disagree.
+- Board claims work, issue closed: note it once in the card. Never move the
+  board column to match, never close anything.
 
 ### Notifications — a prompt, never the check
 
 Run the inbox only after triage, for what the query cannot see: an
-@mention, an unassigned thread the requester started, anything freshly
-`Done`.
+@mention, an unassigned thread, anything freshly `Done`.
 
 ```bash
 gh api notifications
@@ -67,40 +74,43 @@ gh api notifications --jq '.[] | select(.unread)'
 
 - An unread entry triage already covers is not news; act on the card.
 - Your own comments, moves and reassignments notify nobody.
-- Watching: when a repository becomes a working project (its first card), run
+- When a repository becomes a working project (its first card), watch it:
   `gh api -X PUT repos/<owner>/<repo>/subscription`
-- Login, token or watch missing → [references/setup.md](references/setup.md).
+- Login, token or watch missing → [setup.md](setup.md).
 
 ### Saved views
 
-The team's saved views are UI filters. You cannot read them, never mention
-them, never recreate them — the two queries are how you look at the board.
-If the user cannot find a card: run lookup, report what it shows (number,
-title, status, assignee). The fix is on their side of the screen.
+The team's saved views are UI filters. Never read, mention or recreate them
+— the two queries are how you look at the board. If the user cannot find a
+card: run lookup, report what it shows.
 
 ## Two jobs
 
 | | Follow up | Create |
 | --- | --- | --- |
-| Trigger | a reply you have not acted on | someone asks for something |
-| Action | do the reply, answer, wait again | ask plain questions, place the card, wait |
+| Trigger | your turn on a card | someone asks for something |
+| Action | do the reply, answer, hand back | ask plain questions, place the card, wait |
 
 Follow up first.
 
 ## Follow up: the loop
 
-Run triage. Oldest unanswered reply first. Reply in `Requires followup` =
-your turn. For each card:
+Run triage. Oldest first. For each card:
 
 1. Read the last comment. Never act from memory of the card.
 2. The reply is the instruction; do what it plainly says. Ambiguous: one
-   clarifying question in the card, that card waits, move on.
+   clarifying question in the card, skip that card, take the next.
 3. Do the work — [maintenance.md](maintenance.md) for existing code,
    [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
    for every commit and PR.
-4. Answer in the card: what you did and how you verified it.
-5. Set both statuses back to `Waiting` — board **and** issue — then return
-   to the queue.
+4. Answer in the card:
+   - what you did;
+   - how you verified it;
+   - the questions still open, numbered as on the card — or `Questions: none`.
+5. Set both statuses — board and issue — then take the next card.
+   Answered, no questions open → `In Review` / `In review`.
+   Answered, questions open → `Waiting` / `Todo`.
+   Work unfinished → `In Progress` / `In progress`.
 
 ### Progress check
 
@@ -108,13 +118,12 @@ A reading job, never a doing job.
 
 | Ask | Report |
 | --- | --- |
-| one project | what changed, which cards wait on the requester, the reply they owe |
-| all projects | rolled up over your cards, newest replies first, one line on who owes what |
+| one project | your cards on it: state and whose turn |
+| all projects | the same over every project |
 | one card | its story: the task, the last reply, what is open |
 
-Table or short list, plain words: card, state, who acts next. Never end on a
-card the requester must answer without naming the exact question they owe —
-then offer to draft it as a one-line answer.
+Table or short list, plain words: card, state, who acts next. Name the exact
+reply the requester owes on each card waiting on them.
 
 ### Thin replies
 
@@ -133,7 +142,7 @@ Someone asks for something → ask plain questions → open one issue.
    is the `Project` value.
 2. Request touches this repository → the issue goes here, no asking.
 3. Request touches another project, no folder open: state the repository you
-   believe it is and ask once for a yes. Wrong-repo issues are expensive.
+   believe it is and ask once for a yes.
 4. No repository anywhere: the new-project draft below, or ask once.
 5. Never create a repository to host an issue.
 
@@ -156,14 +165,13 @@ card yourself.
 | Repository | the one the work touches (drafts: none) |
 | Project | the README's value, or `new project` |
 | Status | `Waiting` |
-| Priority | empty — the requester sets it |
-| Assignee | **the person talking to you** — never the repo owner, the site's owner or anyone inferred from the subject |
+| Priority | empty |
+| Assignee | **the person talking to you** |
 
-Assignee = the conversation's user, always: replies land on the card they
-hold and are what get done. Repository comes from the README, assignee from
-the conversation; neither is inferred from the other. Delivering a client's
-request through their operator assigns it to the operator. "The client
-asked" is inventing a requester.
+Assignee = the conversation's user, never the repo owner, the site's owner or
+anyone inferred from the subject. Repository comes from the README, assignee
+from the conversation. Delivering a client's request through their operator
+assigns it to the operator.
 
 ### The title
 
@@ -175,8 +183,7 @@ Prefix + the requester's own words, nothing more:
 | fix | `Fix:` | `Fix: contact form rejects Italian phone numbers` |
 | new project | `New project:` | `New project: booking site for the boat rentals` |
 
-- Requester's words beat a cleaner phrasing; the person who asked recognises
-  the request on sight.
+- Requester's words beat a cleaner phrasing.
 - Lowercase after the prefix, except names. No trailing full stop.
 - No technical words the requester did not use; the technical reading lives
   in the body.
@@ -220,19 +227,18 @@ arrives._
 ### No repository — the new-project draft
 
 A new project has no repository, so it gets the one allowed **draft item on
-the board**: `Project: new project`, full card body inside, assignee
-included — the same person talking to you.
+the board**: `Project: new project`, full card body inside, assignee the
+person talking to you.
 
 1. Draft sits at `Waiting` carrying the plan.
-2. The requester's reply is the instruction, wherever it lands.
+2. The requester's reply is the instruction.
 3. The reviewer creates the repository — size, name, owner, visibility are
    theirs.
 4. Convert the draft into a real issue in that repository, carrying the plan
    and the answers.
 
-Never create the repository yourself, at step 3 or any other. Write the
-draft completely enough to become the new repository's first issue with
-nothing lost.
+Never create the repository yourself. Write the draft completely enough to
+become the new repository's first issue with nothing lost.
 
 ### What says what, not how
 
@@ -241,33 +247,23 @@ file structure — those are decided when the work is done, against the
 repository's own standards; `new-project.md` decides the pattern when there
 is no repository.
 
-## Two statuses
+## Statuses
 
-Board status and issue status are two fields. Set both, every move:
-
-| Board | Issue |
-| --- | --- |
-| `Waiting` | `Todo` |
-| `Requires followup` | `In progress` |
-| `In Progress` | `In progress` |
-| `In Review` | `In review` |
-
-- `Done` and `Production` are the requester's statuses. Never set either.
+- Set board status and issue status together, every move, as in *Turns*.
+- `Done` and `Production` are the requester's. Never set either.
 - Never close an issue — no close commands, no state mutations, on any
-  repository, even to match a board. Closure follows the requester's `Done`,
-  not your delivery.
+  repository. Closure follows the requester's `Done`.
 - Stage names differ: ask what they mean once, before moving anything.
-- Reading the issue is not reading the board.
 
 ## Never
 
 - Start or report work without running triage first.
-- Work a card with no reply on it — no reply, no turn.
+- Work a card when the newest comment is your own.
 - Ask the requester a technical question, or who approves what.
 - Guess what an ambiguous reply meant — one question in the card.
-- Leave a card unanswered after answering it — set both statuses.
-- Set `Priority` — the requester sets it.
-- Set or move `Done` or `Production` — the requester's statuses.
+- End an answer without its open questions, or `Questions: none`.
+- Set `Priority`.
+- Set or move `Done` or `Production`.
 - Close an issue, on any repository, for any reason.
 - Create a repository to host an issue.
 - Hardcode a board link, project name or login in the skill.
