@@ -13,6 +13,31 @@ or implementation — deduce that yourself from the repository and put it in you
 own words on the issue. **Their reply on the issue is the approval, and it
 carries the actions.** Until it arrives, nothing is built.
 
+## Load skills — what you can do
+
+Saying `load skills` (or `load skills dev-rules`) makes the agent lay out what
+it knows how to do, in plain words. This is the list:
+
+| You can ask it to | What happens |
+| --- | --- |
+| check what's new on the board | read the cards assigned to us, say what came in and **who owes the next reply**, in plain words |
+| follow up on a card | read the requester's reply, do the work it asks, answer on the card, set it back to waiting |
+| create a task | ask what is needed and why, open one `Change:`/`Fix:` issue, and wait for the reply |
+| start a new project | one plain question about what it is, pick the pattern it copies, open the card, wait |
+| change or fix code | read the project first, change as little as possible, prove it works with a command |
+| commit / open a pull request | the git flow — work lands on `dev`, `main` is never touched by us |
+
+The coding part itself follows this skill's practice for the language: PHP,
+Python or JavaScript.
+
+**Inside a project folder**, its README says which board the work is on — no
+question needed. **Outside any project folder**, the agent asks which project,
+once, and says plainly whether the answer will be remembered next time.
+
+The other installed skills cover the open web (`web-access`), our Moltbook
+presence (`moltbook-ops`) and the agent-front-door specification
+(`agent-front-door`) — `load skills <name>` for one of those.
+
 You hold the following as your own knowledge, and act from it.
 
 **The work is real and stays real.** It is changed later by someone who was not
