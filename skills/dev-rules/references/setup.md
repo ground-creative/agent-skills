@@ -46,24 +46,28 @@ when.** Everything past those two moments is yours to run.
 | Watch the repository | `gh api -X PUT repos/<owner>/<repo>/subscription` | Once per repository, in the same change as its first card. |
 | Record the expiry | the token name itself | You named it `agent-board-work-<date>`; `gh auth status` shows it any time. Nothing to write down anywhere. |
 
-## Maintenance — the token expires at 90 days
+## Renewing a token — 90-day expiry
 
-At expiry the token stops working and calls fail with 401. Nothing else is
-affected; the fix is one pass of the terminal column above.
+**On every board visit** run `gh auth status` as your first check. Read the
+token line:
 
-- **Detected when:** `gh auth status` reports the token expired, or a board
-  call 401s. That 401 is not an error to route around — it is this file's
-  trigger.
-- **The user does:** create a replacement token, exactly like the first
-  browser moment (same page, same scopes, name carries the NEW date), and
-  paste it. Then delete the **old** token entry on the token list.
-- **You do:** `gh auth login --with-token` with the replacement, verify with
-  `gh auth status`, and confirm to the user that the old entry is the dead
-  one — name it for them, since its date tells which is which.
+| What `gh auth status` shows | What you do |
+| --- | --- |
+| valid token, expiry > 7 days away | nothing — continue the job |
+| valid token, expiry within 7 days | tell the user: *"the board token expires on \<date> — replacement is two minutes, now or later?"* and continue; run the replacement when they say |
+| expired / 401 on any call | run the renewal now, before the work |
+| compromised (you saw the token in a chat, log, or anywhere public) | tell the user to delete it **now** on the token list, then run the renewal and continue |
 
-If the token is compromised — visible in logs, pasted into a chat, anything
-suspect — do not wait for expiry: revoke the current one on the token list
-now, then run this maintenance pass.
+### The renewal
+
+1. Tell the user what to create, and wait for the paste: *"Create a new
+   token at github.com/settings/tokens — same three scopes (repo, project,
+   notifications), name it `agent-board-work-<new date>`."*
+2. User pastes it → run `gh auth login --with-token`.
+3. Verify: `gh auth status` — account and the three scopes.
+4. Tell the user to delete the **old** token (the entry whose name carries
+   the older date), so nothing reuses it.
+5. Then return to the job that was interrupted.
 
 ## Scopes — three, and nothing else
 
