@@ -124,7 +124,7 @@ against the API. That is the triage query — the executable version of
 "check the cards assigned to me":
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title assignees(first: 5) { nodes { login } } status { name } comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select([.fieldValues.nodes[].name] | index("Todo") or index("In Progress") or index("Requires followup") or index("In Review")) | {n: .content.number, board: ([.fieldValues.nodes[].name] | map(select(. != null))), issueStatus: .content.status.name, last: (if (.content.comments.nodes | length) > 0 then (.content.comments.nodes | last | {by: .author.login, at: .createdAt}) else null end)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title assignees(first: 5) { nodes { login } } status { name } state comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(.content.state == "OPEN") | select([.fieldValues.nodes[].name] | index("Todo") or index("In Progress") or index("Requires followup") or index("In Review")) | {n: .content.number, board: ([.fieldValues.nodes[].name] | map(select(. != null))), issueStatus: .content.status.name, last: (if (.content.comments.nodes | length) > 0 then (.content.comments.nodes | last | {by: .author.login, at: .createdAt}) else null end)}]'
 ```
 
 Fill `<org>`, `<nr>` and `<me>` from the board's README; page with the
@@ -132,10 +132,25 @@ Fill `<org>`, `<nr>` and `<me>` from the board's README; page with the
 statuses *in positive words* — **not** negations (`-status:Done
 -assignee:someone`): a negated view includes cards with *no* assignee and
 cards nobody ever assigned, which is not what "assigned to me" means, and a
-view cannot be run by a script anyway. Cards marked `Done` are deliberately
-absent — a Done card has no open reply; if its issue is somehow still open,
-that is the two-status drift below, not triage. `Waiting` is absent for the
-same reason: a card at `Waiting` holds no reply for the developer to act on.
+view cannot be run by a script anyway. `Waiting` is absent because it holds
+no reply for you; `Done` and closed issues are absent because the requester's
+act that sets `Done` is the act that closes the issue — GitHub auto-sets the
+issue's planning status to `Done` the instant it closes (`reason:
+COMPLETED`), so "issue `CLOSED` with `last` comment from the requester" is
+the same fact seen from the other side. Two exclusions therefore say the
+same thing, and the triage filter carries **both**: the board-status list
+above **and** `select(.content.state == "OPEN")` — the second because on an
+org repo the board status field is manual-only and can sit at `In Review`
+while the issue underneath is already closed; without the state check such a
+card would slip into triage and read as open work that can never be
+replied to. Drift — board status claiming work while the issue is closed —
+is reported once on the card, never "fixed" by moving the board column.
+
+> Run triage on a board whose README names it as "Work Daniel"
+> (org `Jinda-Outsourcing-Co-Ltd`, project `1`, account
+> `ground-creative`) returns a card whose issue has just been closed
+> by its requester; the drift case is real, and both halves of the
+> filter exist because of it.
 
 The status list is also the thing to update when a board's stages change:
 before running the query the first time on a new board, read the README, and
