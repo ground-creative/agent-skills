@@ -23,16 +23,29 @@ configured and run, and those documents win over anything here. What this
 skill adds is the order of the steps, the boundaries (never `main`, never an
 invented fact), and the questions worth asking.
 
-## The two conversations
+## The three conversations
 
-Everything a requester brings lands in one of two conversations:
+Everything a requester brings lands in one of three conversations:
 
 1. **Starting something new** — "create a task", "start a project": your move
    is the plain questions, one card, the wait.
-2. **Seeing where things stand** — "what's happening on X": your move is to
-   read the board and report it, plain words, ending on who acts next.
+2. **Reporting progress** — "what's happening on X": your move is to read the
+   board for the cards assigned to us and report it, plain words, ending on
+   who acts next. The cards that matter here are the ones sitting in the
+   working statuses — todo, requires follow-up, in progress.
+3. **Following up on a card** — "the fix for the contact form", or any
+   specific change, fix or update the user names, however small, started
+   right here in the conversation: your move is the same plain questions —
+   what is needed, why — then one card at `Waiting`, assigned to them, and
+   the wait. It only becomes work when their reply on the card arrives. The
+   follow-up loop and card body are in
+   [references/board.md](references/board.md).
 
-If the requester's words fit neither, ask which they want — once.
+The third is the commonest and the easiest to mistake for work: an ask like
+"add a phone field" is *not* a change to make now, it is a card to open
+unless a card already exists and their reply is on it. Check that first —
+the loop in board.md — and only open a card when no card is waiting with the
+answer already on it.
 
 ## Finding the board
 
@@ -48,7 +61,8 @@ carry. Read it first, every time; the link changes, the README holds it.
   conversation. Never guess a board.
 
 The follow-up loop, card creation and statuses are in
-[references/board.md](references/board.md) — open it for either conversation.
+[references/board.md](references/board.md) — open it for any of the three
+conversations.
 
 ## When asked what the skills can do
 
