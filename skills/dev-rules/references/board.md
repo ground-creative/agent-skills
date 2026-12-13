@@ -12,6 +12,13 @@ ask them about it. You ask what is needed and why, place the card, and wait.
 means it is being worked. Nothing about "who approves" is a question to ask
 anyone — the status and the assignment answer it by existing.**
 
+**Relevance rule:** the cards that are yours are the ones **assigned to you**,
+in the board's working statuses. Relevant is never "everything that
+moves" and never "everything on the board" — a card assigned to someone else
+is theirs until its assignment or status changes, whatever is said on it. The
+triage query in *Views* below encodes exactly this filter, and every
+"check the board" run starts from it.
+
 ## Where the board is
 
 Each repository's `README.md` names its own board, under a heading like
@@ -46,6 +53,16 @@ Do not pretend a guess is memory.
 changes; the README is the one place that holds it.
 
 ## Staying in touch with the board
+
+**The triage query is the check; notifications are only a prompt.** When the
+user says "check the board" or "any activity", the work is the query in the
+*Views* section above — it reads the board, cards assigned to you in the
+working statuses, with their newest comment. Run it first, always. The
+notification inbox is a second thing you may run **after** it, for anything
+the query cannot see: an @mention from someone else, an unassigned thread the
+requester started, anything moved to `Done` since the last check. An unread
+inbox entry that the triage query also covers is not news — act on the card,
+and the inbox entry goes stale on its own.
 
 Notifications are how replies find you without a user typing "check the
 board", and for an agent they are **just an API you read** — there is
@@ -102,6 +119,29 @@ the team for its own roles. **Views are for people; you read the cards
 through the API, which never applies a view filter** — your calls see every
 card in every status, so views change nothing in your work.
 
+What you *can* reuse is what a view **stands for**: its filter, translated
+against the API. That is the triage query — the executable version of
+"check the cards assigned to me":
+
+```bash
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title assignees(first: 5) { nodes { login } } status { name } comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select([.fieldValues.nodes[].name] | index("Todo") or index("In Progress") or index("Requires followup") or index("In Review")) | {n: .content.number, board: ([.fieldValues.nodes[].name] | map(select(. != null))), issueStatus: .content.status.name, last: (if (.content.comments.nodes | length) > 0 then (.content.comments.nodes | last | {by: .author.login, at: .createdAt}) else null end)}]'
+```
+
+Fill `<org>`, `<nr>` and `<me>` from the board's README; page with the
+`endCursor` when `hasNextPage` is true. The status list is the working
+statuses *in positive words* — **not** negations (`-status:Done
+-assignee:someone`): a negated view includes cards with *no* assignee and
+cards nobody ever assigned, which is not what "assigned to me" means, and a
+view cannot be run by a script anyway. Cards marked `Done` are deliberately
+absent — a Done card has no open reply; if its issue is somehow still open,
+that is the two-status drift below, not triage. `Waiting` is absent for the
+same reason: a card at `Waiting` holds no reply for the developer to act on.
+
+The status list is also the thing to update when a board's stages change:
+before running the query the first time on a new board, read the README, and
+if the stage names there differ from these, correct this list to name that
+board's stages, never the other way round.
+
 When the user cannot find a card — "where is my card gone?", "X is not on
 the board" — remember first that you and they may be seeing different
 things: their view may filter out exactly that card while yours shows it.
@@ -125,7 +165,12 @@ Follow up comes first. It is the job that goes wrong when it is skipped.
 
 Before any work, and before any report: check the **cards assigned to you**,
 oldest unanswered reply first. A card is yours to act on when it is in
-`Requires followup` and a reply sits on it. For each:
+`Requires followup` and a reply sits on it. The triage query in *Views* above
+is how the check runs — it returns the cards assigned to you, in the board's
+working statuses, with the newest comment and who wrote it; a card you cannot
+see in that query is not a card you owe work on.
+
+For each:
 
 1. **Read the last comment first.** Not what you remember of the card — what
    was last said. A report built from memory is how a reply gets missed.

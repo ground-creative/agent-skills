@@ -95,7 +95,10 @@ when no card is waiting with the answer already on it.
 
 Before any card work, read the **project's `README.md`**: it carries a *Where
 the work is planned* section with the board link and the project value cards
-carry. Read it first, every time; the link changes, the README holds it.
+carry. Read it first, every time; the link changes, the README holds it. The
+README is also the input to the triage query — its board link, project value
+and the account the work runs under (`gh auth status`) are what fill the
+query in *Views*.
 
 - No board section in the README? Ask the user which board — once — then
   write the section into the README yourself.
@@ -104,11 +107,12 @@ carry. Read it first, every time; the link changes, the README holds it.
   project, once, and say plainly that the answer may not survive the next
   conversation. Never guess a board.
 
-The follow-up loop, card creation and statuses are in
+The follow-up loop, card creation, statuses and the triage query are in
 [references/board.md](references/board.md) — open it for any of the three
-conversations. Board access problems (login, token, notifications, SSH) are
-not board work — walk the user through them with
-[references/setup.md](references/setup.md).
+conversations; the loop starts from the triage query, never from memory
+of a conversation and never from the notification inbox. Board access
+problems (login, token, notifications, SSH) are not board work — walk the
+user through them with [references/setup.md](references/setup.md).
 
 ## When asked what the skills can do
 
