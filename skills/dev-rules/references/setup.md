@@ -15,29 +15,42 @@ Prerequisite for the whole flow — three things ready on the machine:
 agent never stores it beyond the credential store, and it is never written
 into cards, files, or messages.
 
-## What the user does in their browser — steps 1 and 4
+## Browser steps — spoken to the user
 
-You say these to the user line by line; the user does them in the browser:
+Give the user these two blocks when the steps come up. Step order: token
+first (it unblocks everything), SSH key when a push fails or the remote is
+empty.
 
-- **Create the token (step 2):** *Settings → Developer settings → Tokens
-  (classic) → Generate new token (classic)* → name it
-  `agent-board-work-<today+90d>` → tick scopes `repo`, `project`,
-  `notifications` → set expiry to 90 days → copy the token shown **exactly
-  once** and paste it where you asked.
-- **Add the SSH key (between steps 3 and 4):** *Settings → SSH and GPG keys*
-  → *New SSH key* → paste the **public** half of the key you generate in
-  step 3.
+**Token creation:**
 
-## What you do in the terminal — steps 3, 4 and 5
+> Go to github.com/settings/tokens → Generate new token (classic) → name it
+> agent-board-work-<today+90d> → tick repo, project, notifications → set
+> expiry to 90 days → copy the token shown once and paste it here.
 
-| Run | Command | Then |
-| --- | --- | --- |
-| Diagnose first | `gh auth status` and `git remote -v` | If login, scopes and remote are fine, setup is done — say so and stop. |
-| Load the token (step 2 → here) | `gh auth login --with-token` | `gh auth status` is the receipt: account + scopes. Tell the user it worked and to forget the token. |
-| Create the SSH key (step 4) | `ssh-keygen -t ed25519` | Show the **public** key path on screen for the user to copy into the browser. |
-| Test SSH (step 4) | `ssh -T git@github.com` | Expect *"Hi \<username>!"*. Remote becomes `git@github.com:<owner>/<repo>.git`. |
-| Watch the repository (step 5) | `gh api -X PUT repos/<owner>/<repo>/subscription` | Once per repository, in the same change as its first card. |
-| Record the expiry (ongoing) | the token name itself | You named it `agent-board-work-<date>`; `gh auth status` shows it any time. Nothing to write down anywhere. |
+**SSH key:**
+
+> Paste this public key into Settings → SSH and GPG keys → New SSH key
+> (the key text is what I generate in the next step).
+
+Do not say more than the block; the clicks are the user's to make.
+
+## Terminal steps — yours, in this order
+
+```bash
+gh auth status && git remote -v            # 1. diagnose: login, scopes, remote
+# if all fine → stop, setup is not the problem
+gh auth login --with-token                 # 2. (token pasted from above)
+ssh-keygen -t ed25519                      # 3. generate key (path shown → user adds it)
+ssh -T git@github.com                      # 4. expect "Hi <username>!"
+gh api -X PUT repos/<owner>/<repo>/subscription   # 5. watch, once per repo
+```
+
+After step 2, `gh auth status` is the receipt — account + the three scopes.
+After step 4, the remote is `git@github.com:<owner>/<repo>.git`.
+
+The expiry record is the token name itself
+(`agent-board-work-<date>`) — `gh auth status` shows it whenever asked.
+Nothing to write down anywhere.
 
 ## Maintenance — when the token expires
 
@@ -49,18 +62,18 @@ gh auth status          # confirm expired, and read which named token
 
 Then, in this order:
 
-1. **Say to the user:** *"create a new token at github.com/settings/tokens —
-   same three scopes, name it `agent-board-work-<today+90d>`"* — and wait
-   for the paste.
+1. Say to the user: *"create a new token at github.com/settings/tokens —
+   same three scopes, name it `agent-board-work-<today+90d>`"* — wait for
+   the paste.
 2. `gh auth login --with-token` with the replacement.
 3. `gh auth status` — verify the account and the three scopes.
-4. **Say to the user:** *"delete the token named `agent-board-work-<old
-   date>` from your token list"* — you cannot delete it for them.
+4. Say to the user: *"delete the old token `agent-board-work-<older date>`
+   from your token list"* — you cannot delete it for them.
 5. Continue the interrupted job.
-6. If the token was **compromised** rather than simply expired — visible in
-   logs, pasted into a chat, anything suspect — tell the user to delete the
-   current token **immediately** from the token list, then run steps 1–3 of
-   this maintenance before continuing the job.
+
+If the token is **compromised** rather than simply expired — visible in
+logs, pasted into a chat, anything suspect — have it deleted immediately
+(reminder above), then run steps 1–4 and continue.
 
 ## Scopes — three, and nothing else
 
