@@ -129,34 +129,19 @@ block to paste blindly. The order:
 2. **No login on the host** → create a token: the user opens
    `https://github.com/settings/tokens` in their browser, chooses *Generate
    new token (classic)*, gives it a name like `agent-board-work`, and ticks
-   the three scopes — `repo`, `project`, `notifications`. Nothing else —
-   and **none of the `org:` family even for an organisation's board**: the
-   `project` scope already reads and writes org projects, and the flow never
-   touches org or team membership, never manages runners. An `admin:org`
-   token is full control of the organisation — membership included — and no
-   card workflow justifies carrying that.
-   **How long it lasts, and renewal.** At creation the page asks for an
-   expiry. **Short is the secure choice** — for a first setup, **30 days**:
-   the token is real money-shaped power over the account's repositories, and
-   a leaked one that expires in a month heals itself. A **365-day token is
-   the deliberate trade once the workflow has lived a month and nothing
-   misfired** — fewer expiries, at the price of a longer window if it
-   leaks; treat a choice beyond that (including *No expiration*) as what it
-   is: convenience bought with an unhealing leak window, justified only for
-   a machine that is never shared and never breached. Whichever you pick,
-   write the date on the card or set a reminder — long-lived tokens die of
-   neglect, not of expiry.
-   **There is no renewal:** a token cannot be extended, so maintenance is
-   one ceremony, identical whichever expiry you chose — *generate a
-   replacement with the same three scopes, load it with
-   `gh auth login --with-token`, delete the old entry under the token list
-   on the same settings page (and tick the revocation box offered at
-   expiry, or revoke manually)*. The host's credential store remembers the
-   token in between; the only maintenance event anyone ever sees is
-   `gh auth status` printing **expired** months later, which is also the
-   detector that starts the ceremony. A token that was compromised — or
-   that a terminal history captured — does not wait for expiry: revoke it
-   on the same page immediately and run the ceremony now.
+   the three scopes — `repo`, `project`, `notifications`. Nothing else.
+   **Expiry: 90 days.** That is the pick — long enough not to annoy, short
+   enough that a leaked token dies on a date everyone knows. Remember the
+   date by **naming the token with it**: `agent-board-work-2027-03-13`. At
+   expiry the flow simply stops, and `gh auth status` is the detector that
+   starts the same three moves again: generate a replacement with the same
+   scopes, `gh auth login --with-token`, delete the old entry. No renewal
+   exists — replacement is renewal.
+3. **Load it on the host** — `gh auth login --with-token`, pasted into the
+   terminal. `gh auth status` then confirms account and scopes; that output
+   is the receipt. The token displays only once at creation; paste it
+   straight into the terminal, never into a chat message — treat it like a
+   password the moment it exists.
 3. **Load it on the host** — `gh auth login --with-token`, pasted into the
    terminal. `gh auth status` then confirms account and scopes; that output
    is the receipt. The token displays only once at creation; paste it
