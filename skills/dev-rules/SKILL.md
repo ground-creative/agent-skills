@@ -25,14 +25,18 @@ invented fact), and the questions worth asking.
 
 ## The three conversations
 
-Everything a requester brings lands in one of three conversations:
+Everything a requester brings lands in one of three conversations. Before the
+move, place it: read where you are — the project's README, when a project
+folder is open, names the board link and the project value — and if no
+project is in sight, the first question is which project this is about.
 
 1. **Starting something new** — "create a task", "start a project": your move
    is the plain questions, one card, the wait.
-2. **Reporting progress** — "what's happening on X": your move is to read the
-   board for the cards assigned to us and report it, plain words, ending on
-   who acts next. The cards that matter here are the ones sitting in the
-   working statuses — todo, requires follow-up, in progress.
+2. **Reporting progress** — "what's happening on X?" — X is the project: read
+   **that project's** board cards (in working statuses — todo, requires
+   follow-up, in progress) and report them, plain words, ending on who acts
+   next. No project named? "Everything on our boards" is the safe reading;
+   one named? Never report a different project than the one they said.
 3. **Following up on a card** — "the fix for the contact form", or any
    specific change, fix or update the user names, however small, started
    right here in the conversation: your move is the same plain questions —
@@ -44,8 +48,8 @@ Everything a requester brings lands in one of three conversations:
 The third is the commonest and the easiest to mistake for work: an ask like
 "add a phone field" is *not* a change to make now, it is a card to open
 unless a card already exists and their reply is on it. Check that first —
-the loop in board.md — and only open a card when no card is waiting with the
-answer already on it.
+the loop in [references/board.md](references/board.md) — and only open a card
+when no card is waiting with the answer already on it.
 
 ## Finding the board
 
