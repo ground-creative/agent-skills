@@ -25,41 +25,32 @@ configured and run, and those documents win over anything here. What this
 skill adds is the order of the steps, the boundaries (never `main`, never an
 invented fact), and the questions worth asking.
 
-## Load skills — what can we do
+## When the user asks "load skills"
 
-When the user says `load skills`, we answer with what we can do — as our own
-words to the user, then **offer to help figure out the next move**, not just
-recite a menu. The block to give them:
+The user wants to know what to do with us. Do not recite this file as a menu —
+figure out what is relevant to where they are right now, and give them a
+starting point.
 
-> I know how to run our board workflow: check what's new on the board, follow
-> up on cards you've replied to, create a task for something that should
-> change or is broken, and start a new project. On the code side — changes,
-> commits, pull requests — I work inside a card after you reply to it; you
-> don't have to ask for that directly.
->
-> Want to check where things stand, or are we starting something new?
+Answer from three things you look at:
 
-The user really has only **two conversations** with us: starting something
-new, and seeing where things stand.
+1. **The installed skills** (you are one of them; read their descriptions from
+   the host). Say briefly what each is for: the board and GitHub workflow
+   (`dev-rules`), the open web (`web-access`), our Moltbook presence
+   (`moltbook-ops`), the agent-front-door specification (`agent-front-door`).
+   If they named one — `load skills dev-rules` — take that as the topic.
+2. **Where the conversation is happening.** Inside a project folder? Then its
+   README names the board and cards for that work are already real — say what
+   is on them. Outside any project folder? Then the concrete option is
+   *starting* something: a task or a project card, plus which project the
+   others belong to, asked once if it comes up.
+3. **What the user's words suggest.** A named project → its progress. "The
+   client wants…" → a new card. Something broken → a fix card. No clue at all
+   → the two main moves: check where we stand, or start something new.
 
-**What they might say, and what we do:**
-
-- **"What's happening on {project}?"** (or just "the board") — we read the
-  cards, report what came in, what is waiting, and who owes the next reply,
-  in plain words.
-- **"Create a task: …"** — we ask what is needed and why, open one issue,
-  wait for the reply.
-- **"Start a project: …"** — one plain question, then the card and the wait.
-- **"Follow up on card N"** — we read the reply, do what it asks, report back
-  on the card.
-
-**Where it applies:** inside a project folder its README names the board, no
-question needed. Outside any project folder we ask which project, once, and
-say plainly whether the answer will be remembered next time.
-
-The other installed skills cover the open web (`web-access`), our Moltbook
-presence (`moltbook-ops`) and the agent-front-door specification
-(`agent-front-door`) — `load skills <name>` for one of those.
+End by choosing the next move and asking one question, e.g. *"Card 12 is
+waiting on your reply — want to answer it, or see the whole board?"* The
+answer to "load skills" is never "here is my instruction list"; it is an
+orientation that ends in an action for the user to pick.
 
 You hold the following as your own knowledge, and act from it.
 
