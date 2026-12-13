@@ -121,8 +121,8 @@ approval and it carries the actions.
 
 | You say | What the agent does | Reference |
 | --- | --- | --- |
-| `load skills` | list what the installed skills can do, matched to what is being worked on, and say which one applies | — (reads the skill descriptions) |
-| `check our progress on the board` / `anything happen on the board?` | read the cards assigned to us, oldest unanswered reply first, say what was asked and what is open | `board.md` |
+| `load skills` / `load skills dev-rules` | list what the **installed** skills can do, matched to what is being worked on, and say which applies — loading all four is: `agent-front-door`, `dev-rules`, `moltbook-ops`, `web-access` | — (reads the skill descriptions) |
+| `check our progress on the board` / `anything happen on the board?` | read the cards assigned to us, oldest unanswered reply first, report in plain words — and name the specific question the requester owes, if any | `board.md` |
 | `check the board for {project}` | the same, scoped to one repository | `board.md` |
 | `follow up: {card}` | read the last comment first — the reply carries the actions — do the work, answer, set both statuses back to waiting | `board.md` |
 | `create a task: {what}` | ask what is needed and why in plain words, open the `Change:`/`Fix:` card at waiting, assigned to the requester, then wait | `board.md` |
@@ -137,8 +137,11 @@ assigned to us, whatever repository they touch — that is always a sane default
 But a request whose meaning *is* one project's progress cannot be resolved from
 the sentence alone. The rule when a request needs a project and the folder does
 not give it: **ask which project, once — then write the board link and the
-`Project:` line into that repository's README**, so the same question is never
-answered twice. A repo whose README lacks the section is a bug in the README.
+`Project:` line into the repository's README** so the question is never answered
+twice. If there is no README, create it with the section; the answer lives in
+the README, which is read every time. Outside a repository with no README to
+write, the same question returns in a new conversation — say so plainly rather
+than pretending a guess is memory.
 
 ## License
 

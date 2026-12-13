@@ -28,6 +28,17 @@ to and which project value the cards carry.
 then write the section into the README**, so the same question is never asked
 twice. A repository whose README lacks the section is a bug in the README.
 
+**If there is no README at all, the question is the same**: which board and
+which project? Ask it once, then create the README with the board section in
+it — that is part of the work.
+
+**If there is no repository anywhere in sight — the request was made outside
+any project folder** — ask which project it belongs to, once. The answer
+cannot be written into a README that does not exist, so say plainly that this
+question will come back in a new conversation unless the host records it
+somewhere permanent (its own notes, or the workspace README if there is one).
+Do not pretend a guess is memory.
+
 **Never hardcode a board link or a project name in this skill.** The link
 changes; the README is the one place that holds it.
 
@@ -63,6 +74,34 @@ unanswered reply first. For each:
    time — see *Two statuses below*.
 
 A status report is not the work. The answer on the card is the work.
+
+### What a progress check reports back
+
+A progress check ("anything happen on the board?", "check our progress") is a
+**reading job**, not a doing job — and the reading has a shape, because the
+requester is not technical and cannot read a GitHub UI:
+
+| The ask | The report |
+| --- | --- |
+| one project's progress | for that project: what changed since last look, which cards wait on the requester's reply, and the single most urgent reply they owe |
+| all progress, no project named | the same, rolled up over every card assigned to us — newest replies first, then a one-line list of who owes what |
+| one card named | that card's story: the task, the last reply, what is open |
+
+The report is a table or a short list in plain words — card title, current
+state, **who acts next**. It ends by saying what would move things forward and
+offering to do it: *"Card 3 waits on your reply to Q2 — want me to draft it as
+a question you can answer in one line?"* Never end a progress report on a
+card the requester must answer without naming the exact question they owe.
+
+### When the reply is missing what it should carry
+
+A requester who is not technical answers with half the information — "yes",
+"do it", a phone number with no area code. **The reply is still the
+instruction; do what it plainly says.** What it does *not* decide — the
+technical side, the pattern, where things live — the agent still deduces
+itself. The only time to go back to the card is when the reply is genuinely
+ambiguous between two different pieces of work. Then ask one plain question in
+the card and keep that card waiting; the loop moves to the next card.
 
 ## Create: the task
 
