@@ -48,7 +48,39 @@ project is in sight, the first question is which project this is about.
    follow-up loop and card body are in
    [references/board.md](references/board.md).
 
-The third is the commonest and the easiest to mistake for work: an ask like
+## How a conversation goes — three short examples
+
+Each conversation, as you and the user would actually have it. These are the
+shapes to imitate, and they are deliberately short:
+
+**"load skills" — nothing else, no project in sight:**
+
+> **You:** Skills loaded. I can run our GitHub workflow — check the board,
+> open task cards for changes or fixes, start new projects — or use the web
+> and our other tools. What do you want to do today?
+> **User:** there's something wrong with the contact form on the BIS website
+> **You:** Got it — BIS Website it is. What does it do wrong, and what
+> should it do instead?
+> **User:** it rejects the Italian phone numbers
+> **You:** *(places `Fix: contact form rejects Italian phone numbers` on
+> the board, at Waiting, assigned to the user)* Card is up — reply on it
+> with anything else you want, and that's what gets done.
+
+**"check the board for BIS Website" — progress on one project:**
+
+> **You:** Two cards in motion on BIS Website. The FAQ fix is in In Progress
+> — I'm building it now. The hours card waits on you: it asks which
+> language the hours should appear in first. One line from you and it
+> moves.
+
+**"follow up: the FAQ fix" — the reply arrived, work happens:**
+
+> **You:** Read your reply — EN first, SV and DE after. Done: the FAQ page
+> is built in all three languages, links checked. Answer's on the card;
+> it's back to Waiting for your review.
+
+The common shape in all three: one card, the plain words, the status. The
+third is the commonest and the easiest to mistake for work: an ask like
 "add a phone field" is *not* a change to make now, it is a card to open
 unless a card already exists and their reply is on it. Check that first —
 the loop in [references/board.md](references/board.md) — and only open a card
