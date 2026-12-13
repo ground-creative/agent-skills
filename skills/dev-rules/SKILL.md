@@ -58,26 +58,31 @@ shapes to imitate, and they are deliberately short:
 > **You:** Skills loaded. I can run our GitHub workflow — check the board,
 > open task cards for changes or fixes, start new projects — or use the web
 > and our other tools. What do you want to do today?
-> **User:** there's something wrong with the contact form on the BIS website
-> **You:** Got it — BIS Website it is. What does it do wrong, and what
-> should it do instead?
-> **User:** it rejects the Italian phone numbers
-> **You:** *(places `Fix: contact form rejects Italian phone numbers` on
-> the board, at Waiting, assigned to the user)* Card is up — reply on it
+> **User:** there's something wrong with the contact form on the bakery site
+> **You:** Got it — the bakery site's card it is. What does it do wrong, and
+> what should it do instead?
+> **User:** the order form loses everything if you miss a field
+> **You:** *(places `Fix: order form loses entries when a field is missed`
+> on the board, at Waiting, assigned to the user)* Card is up — reply on it
 > with anything else you want, and that's what gets done.
 
-**"check the board for BIS Website" — progress on one project:**
+**"check the board for the bakery site" — progress on one project:**
 
-> **You:** Two cards in motion on BIS Website. The FAQ fix is in In Progress
-> — I'm building it now. The hours card waits on you: it asks which
-> language the hours should appear in first. One line from you and it
+> **You:** Two cards in motion on the bakery site. The opening-hours fix is
+> in In Progress — I'm building it now. The prices card waits on you: it
+> asks whether prices are per cake or per slice. One line from you and it
 > moves.
 
-**"follow up: the FAQ fix" — the reply arrived, work happens:**
+**"follow up: the opening-hours fix" — the reply arrived, work happens:**
 
-> **You:** Read your reply — EN first, SV and DE after. Done: the FAQ page
-> is built in all three languages, links checked. Answer's on the card;
-> it's back to Waiting for your review.
+> **You:** Read your reply — list Sunday hours the same as Saturday's. Done:
+> the hours table is generated in all three languages, links checked.
+> Answer's on the card; it's back to Waiting for your review.
+
+For this skill, **project and card names in examples are always generic**
+("the bakery site", "the contact form") — never a real project, repository,
+company or client name. Examples get copied into cards and boards by the
+agents that read them; a real name in an example is a real name leaked.
 
 The common shape in all three: one card, the plain words, the status. The
 third is the commonest and the easiest to mistake for work: an ask like

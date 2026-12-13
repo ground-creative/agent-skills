@@ -127,9 +127,10 @@ right work:
    asking; the folder answered the question.
 3. **If the request touches a different project the user named**, but no
    folder for it is open: do not guess the repository from a name. Say which
-   repository you believe it to be — *"this sounds like it belongs to
-   Dangerson77/BiS-Website"* — and ask once for a yes. Wrong-repo issues are
-   expensive to unwind and invisible until someone else finds them.
+   repository you believe it to be — *"this sounds like it belongs to the
+   bakery site's repository, `bakery-owner/bakery-site`"* — and ask once for
+   a yes. Wrong-repo issues are expensive to unwind and invisible until
+   someone else finds them.
 4. **If no repository is in sight at all**, see *the new-project case*
    below — or ask which project it belongs to, once, before anything is
    created.
