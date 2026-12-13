@@ -71,21 +71,6 @@ yourself** — your own comments, status moves and reassignments are silent by
 design — which is why the follow-up loop says "read the last comment" rather
 than trusting an inbox.
 
-### The same events reach users by email
-
-Humans get the identical events double: as the inbox entry above, **and as
-an email to the address registered on their account** (when the thread is
-subscribed and their notification settings allow it — per account, under
-*Settings → Notifications*). So "when does the user get an email" has the
-same answer as "when does a notification exist": when someone else acts on
-their thread, an assignment lands on them, or they are mentioned — and if
-they watch the repository, for everything in it. **How a second user gets
-notified by the first user's action**: first user creates the issue and
-assigns the second → the second receives email + inbox ("assigned you");
-first user @mentions them → "mentioned you"; first user replies on a thread
-the second authored or watches → it arrives; nobody assigns, mentions or
-watches → **nothing arrives**, no matter who created what.
-
 The delivery chain has one link that silently fails: **watching the
 repository.** Authoring an issue subscribes you to that single thread; being
 assigned notifies you once at the moment of assignment. Neither keeps
@@ -102,57 +87,13 @@ Watch it under the account the work runs under, and do it once per
 repository, in the same change as the first card. After that, replies find
 their way to the inbox without anyone remembering to ask for progress.
 
-**Which account, which token.** Board and repo work runs under the account
-the project belongs to — read it from `gh auth status`, never assume it.
-A personal access token carries the scopes the flow needs: `repo` (private
-issues and pushes), `project` (board fields and statuses), `notifications`
-(the inbox this section lives on). Create one at
-`https://github.com/settings/tokens` (classic) or by the fine-grained flow,
-select the account, grant those scopes, and store it in the host's own
-credential store (`gh auth login --with-token` on a host that runs `gh`).
-A token is per-account: the notifications it sees are that account's inbox,
-so the agent's account is the one that must hold the scopes and the
-subscription — and git pushes go over SSH separately (see
-[git.md](git.md)).
-
-### Setting it up the first time — walk the user through it
-
-Everything above assumes a working login, a token and a watched repository.
-When any of those is missing, setting it up is **the job** — done with the
-user, one line at a time, and the split of work is explicit: **the user does
-what only they can do in a browser; the agent does everything in the
-terminal.** The order:
-
-| Step | Who | What |
-| --- | --- | --- |
-| 1. Check what exists | agent (terminal) | `gh auth status` — logged in? which account? which scopes? and `git remote -v`. Half of these conversations end here: everything was already configured and nobody remembered. Say what you found and let the user decide to continue. |
-| 2. Create the token | user (browser) | Open `https://github.com/settings/tokens` → *Generate new token (classic)* → name it after the expiry date, like `agent-board-work-2027-03-13` → tick exactly three scopes: `repo`, `project`, `notifications`. Nothing else. Expiry: 90 days. GitHub **never reminds anyone** when it dies — no email, no banner; calls start returning 401. |
-| 3. Hand it over safely | user → agent, terminal | The token displays **once**. The user pastes it into the terminal you are working in — never into a chat message — and you run `gh auth login --with-token` with it. `gh auth status` afterwards is the receipt (account + scopes). From then, the credential store remembers it; nobody sees it again. |
-| 4. SSH for git | user adds key, agent tests | A push wants a key, not the token. If pushes already work, skip. Otherwise: agent runs `ssh-keygen -t ed25519`; user adds the **public** half under *Settings → SSH and GPG keys*; agent runs `ssh -T git@github.com` and expects "Hi \<username>!"; the remote is `git@github.com:<owner>/<repo>.git`. (Deploy keys — per-repo — exist for when the key must not be account-wide; the card's task states them when they are needed.) |
-| 5. Watch the repository | agent (terminal) | The `PUT repos/<owner>/<repo>/subscription` call from above — so replies actually arrive. |
-| 6. Leave the expiry where it will be found | agent (board) | Comment on the project's first card: *"Setup note: token expires \<the date in the token's name>."* Not on a chosen card, not on a random one — on the first card of that project, or the setup card if one exists, because that is the card any progress check of this project reads earliest. |
-
-The user does steps 2 and the key half of 4 — that is all; nothing asked
-them to know architecture, and the agent never touches the token beyond the
-paste, never stores it anywhere except the credential store, and never
-writes it into a card, a file or a message.
-
-**How the agent knows when to warn about expiry** — it does not memorise,
-it reads what it already touches on any progress check of the project:
-
-- **The setup note it wrote in step 6** sits on the project's first card and
-  carries the expiry date. On each progress check the agent reads that card
-  anyway, compares the date against today's host date, and **within seven
-  days of the date speaks first**: *"Heads up: the board token expires on 13
-  March — three moves to replace it, now or on the day?"*
-- **The second check is mechanical**: if a board or repo call fails with 401
-  while the note said the token was fine, the failure *is* the reminder —
-  say that it is, and run the replacement (step 2's three scopes again →
-  paste → `gh auth login --with-token` → delete the old entry, steps 2–3
-  again, nothing else).
-
-GitHub sends nothing for expiry; the agent's spoken warning is the
-notification, generated from the note it left behind.
+Users and repositories need three things configured once: **a login
+(`gh`), a token, and a watched repository.** When any is missing, that is
+the job — **[references/setup.md](references/setup.md)** carries the whole
+walk: what each step is for, who does it (user in a browser, agent in the
+terminal), token scopes, expiry, renewal, the expiry reminder, and SSH —
+nothing about the board loop lives there, and nothing about setup lives
+here.
 
 ## Two jobs
 

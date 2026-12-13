@@ -106,10 +106,9 @@ carry. Read it first, every time; the link changes, the README holds it.
 
 The follow-up loop, card creation and statuses are in
 [references/board.md](references/board.md) — open it for any of the three
-conversations. It also carries the setup section: when the user's account,
-token, board access or notifications have never been configured, that is the
-first job, not an error to route around — the steps to walk the user through
-are there, plain enough to read out one line at a time.
+conversations. Board access problems (login, token, notifications, SSH) are
+not board work — walk the user through them with
+[references/setup.md](references/setup.md).
 
 ## When asked what the skills can do
 
@@ -206,6 +205,7 @@ request. Reading a rule and answering with it is not the work.
 | any git work in a repository — branching, committing, a PR, a conflict | `references/git.md` |
 | a new project — its card, then the pattern | `references/new-project.md` |
 | changing, fixing, extending existing code   | `references/maintenance.md`              |
+| setting up or fixing the user's access — `gh` login, token scopes, SSH keys, repo watch | `references/setup.md` |
 | writing PHP                                 | `references/languages/php.md`            |
 | writing Python                              | `references/languages/python.md`         |
 | writing JavaScript                          | `references/languages/javascript.md`     |
