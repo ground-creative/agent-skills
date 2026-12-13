@@ -1,34 +1,35 @@
 # The board
 
 Work is planned on a GitHub Projects board, not in a conversation. A card is a
-real issue in the repository the work touches. The board is where the plan,
+real issue in the repository the work touches. The board is where the request,
 the approval and the discussion live; the repository is where the code lives.
 
-The failure this prevents is work that was requested, assigned and answered,
-and then lost because nobody looked at the board — and code that changed with
-no plan anyone agreed to.
+The foundation of everything here is **one question asked in plain words**. The
+requester is not technical and does not know architecture — so the agent does
+not ask them about it. It asks what is needed and why, opens the issue, and
+waits. The reply is the approval, and it carries the actions.
 
 ## Where the board is
 
-Every repository's `README.md` names it:
+Each repository's `README.md` names its own board, under a heading like
+*Where the work is planned*:
 
 ```markdown
 ## Where the work is planned
 
-Board: https://github.com/orgs/Jinda-Outsourcing-Co-Ltd/projects/1
-Project: Jinda Website
+Board: <link to the GitHub Projects board>
+Project: <the project value cards for this repository carry>
 ```
 
 **Read the README before anything else.** It says which board the work belongs
-to and which `Project` value the cards carry.
+to and which project value the cards carry.
 
-**If the README has no board link, ask the user which board to use, then write
-it into the README.** Once, so nobody is asked twice.
+**If the README has no board section, ask the user which board to use — once —
+then write the section into the README**, so the same question is never asked
+twice. A repository whose README lacks the section is a bug in the README.
 
-**If the README has no `Project:` line, deduce it** — read the board's cards
-whose `Repository` field is this repository and take their `Project` value. A
-repository with no cards yet has no project to deduce, and the answer is a
-question to the user.
+**Never hardcode a board link or a project name in this skill.** The link
+changes; the README is the one place that holds it.
 
 ## Two jobs
 
@@ -36,213 +37,140 @@ There are two, and they are different:
 
 | | Follow up | Create |
 | --- | --- | --- |
-| Trigger | a card already exists, assigned to you, in a status that means you act | someone asks for something |
-| Action | read what was asked, do it, answer, set the card back to `Waiting` | write the plan, create the card at `Waiting`, assign it to the requester |
+| Trigger | a card exists with a reply you have not acted on | someone asks for something |
+| Action | read the reply, do what it asks, answer in the card, wait again | ask what is needed — in plain words — then open the card and wait |
 
 Follow up comes first. It is the job that goes wrong when it is skipped.
 
-## The statuses
+## Follow up: the loop
 
-| Status | Who acts | What it means |
-| --- | --- | --- |
-| `Waiting` | the requester | the plan is written, nobody has agreed to it yet |
-| `In Review` | the requester | they are reading it — wait |
-| `Requires followup` | the assignee | they asked questions; answer them |
-| `Todo` | the assignee | approved, waiting to start |
-| `In Progress` | the assignee | being worked on |
-| `Done` | nobody | finished |
+Before any work, and before any report: check the cards assigned to you, oldest
+unanswered reply first. For each:
 
-**`In Review` means wait. `Done` means done.** Neither is yours to act on
-unless the card is assigned to you.
+1. **Read the last comment first.** Not what you remember of the card — what
+   was last said. A report built from memory is how a reply gets missed.
+2. **The reply is the approval and it carries the actions.** The requester answers
+   your questions; what they answer is what you do. If their answer is
+   ambiguous, ask one clarifying question in the card and keep waiting — do not
+   guess.
+3. **Do the work**, by the rules of the reference it needs — maintenance for a
+   change to existing code, `new-project.md` for something with no repository
+   yet, git.md for every commit and PR.
+4. **Answer in the card** — what you did and how you verified it, in words the
+   requester can follow in a minute.
+5. **Move the card back to `Waiting`** and set Status on the board **and** on
+   the issue (`Waiting` on the board, `Backlog` on the issue). Set both, every
+   time — see *Two statuses below*.
 
-## Follow up
+A status report is not the work. The answer on the card is the work.
 
-**A card assigned to you is work to do, not news to report.**
+## Create: the task
 
-The board is checked before starting anything and before answering anything.
-The cards that need you are the ones assigned to you whose status is one of:
+Someone asks for something — a change, a fix, a feature, a new project. The
+agent's job is to ask the right plain questions and open one issue.
 
-- `Requires followup`
-- `Todo`
-- `In Progress`
+### What you ask — and what you never ask
 
-**Order them by `Priority`** — `High` before `Medium` before `Low` — and take
-them in that order. Everything else is not yours: `Waiting` and `In Review` are
-waiting on the requester, `Done` is finished.
-**`In Progress` is where work lands and where it can leave.** A card in
-`In Progress` goes to `Done` when the work is finished, and back to `Waiting`
-when something comes up that needs the requester. It is the only status a card
-leaves for a reason other than being finished.
-### The loop
+**Ask, in the requester's words:**
 
-1. **Read the whole card.** The comments are where the request lives — the
-   body holds the plan, and a reply is usually in a comment. **Read every
-   comment, and read the last one first**: it is the current request.
-2. Do the work.
-3. Answer in the card, as a comment. Say what was done and what the result
-   was. If a question in the body is still open, answer it in the body.
-4. **Set the card back to `Waiting`.** A card you have answered is waiting for
-   the requester again, not for you.
+- *Change:* **what is needed?** One line of their own words.
+- *Fix:* **what is broken, and what should it do instead?**
+- *Why is it needed?* — what they hope it will do for them.
+- Anything obviously unclear in what they described, one question at a time.
 
-**A reply that changes nothing is still a reply.** Answer, then set the status,
-in that order — a card left in `Requires followup` after you answered it looks
-exactly like a card nobody read.
+**Never ask them:**
 
-**Do not report status instead of working.** A card assigned to you that needs
-your answer is the work. The report comes after the answer, not instead of it.
+- anything about architecture, data, where things live, or how it is built;
+- anything with a technical word in it.
 
-**When you are asked what is going on, answer from the board, not from
-memory.** Read the cards, read their comments, and say what the last message
-was and what you did about it. A status report built from what you remember
-about a card is how a reply gets missed and then reported as missing.
-
-### Where the answer goes
-
-| | |
-| --- | --- |
-| The plan | the card body, under `## Goal`, `## Plan`, `## Open questions` |
-| Questions and their answers | the card body, under `## Decisions` |
-| What you did | a comment |
-
-**The body is the record.** A reader who was not there reads the body and the
-comments and knows what happened.
-
-### The issue shows a different status from the board
-
-**The board's `Status` and the issue's own status are two things, and they
-drift apart unless they are set together.**
-
-GitHub syncs them only when the board and the repository have the **same
-owner** — the same organisation, or the same personal account. When the board
-belongs to an organisation and the repository to a person's account, they are
-unrelated: moving a card on the board does not change the issue, and the issue
-keeps whatever status it had.
-
-**So the card says `Done` and the issue still says `Todo`.** Anyone opening the
-issue sees work that looks untouched.
-
-**Set both, every time.** The board's status is the workflow; the issue's
-status is derived from it, and is never set on its own.
-
-| Board status | Issue status |
-| --- | --- |
-| `Waiting` | `Backlog` |
-| `In Review` | `In review` |
-| `Requires followup` | `Todo` |
-| `Todo` | `Todo` |
-| `In Progress` | `In progress` |
-| `Done` | `Done` — which closes the issue |
-
-**`Done` closes the issue.** A card that says `Done` and an issue that is
-still open are two different claims, and the issue is the one people open.
-
-**Reading the issue is not reading the board.** If you need to know where a
-card is, read the board. The issue's status is a summary for a reader who
-found the issue on its own.
-
-## Create
-
-A request for something new becomes a card. The card is created **in the
-repository the work touches**, with the plan in its body.
+**Deduce the technical side yourself** — from the repository's README and code
+— and write it into the plan yourself. A non-technical requester has no way to
+answer "where does the data live", so the answer must come from the agent
+reading the project, not from the user.
 
 ### The card
 
 | Field | Value |
 | --- | --- |
-| Title | `<what it is>` — see the prefixes below |
-| Repository | the repository the work touches — automatic |
-| Project | the `Project` value for that repository |
-| Status | `Waiting` |
+| Title | `Change: <what is needed>` or `Fix: <what is broken>` — after the requester's words |
+| Repository | the repository the work touches |
+| Project | the value the README names |
+| Status | `Waiting` on the board, `Backlog` on the issue |
 | Priority | empty — the requester sets it |
 | Assignee | the person who asked for it |
-| Body | the plan |
+| Body | the card body below |
 
-**The card is assigned to the requester.** It waits with them for approval;
-they hand it to whoever does the work. A card assigned to the developer from
-the start asks the developer to approve their own plan.
+**The card is assigned to the requester.** It waits with them; their reply
+approves it and carries the actions.
 
-**A card is a real issue, not a draft.** A draft has no comment thread and
-notifies nobody, so a plan written on a draft cannot be discussed.
+### The card body
 
-### The title
-
-```
-Change: <what changes>
-Fix: <what is broken>
-New: <what is added>
-Ops: <what is changed on the server>
-Docs: <what is documented>
-Question: <what is being asked>
-AI feature: <what it does>
-Shared data: <what data>
-```
-
-Lowercase after the prefix, no trailing full stop. The title is read in a list
-of many — it has to tell them apart.
-
-### The body
+Four sections, in plain words first and technical detail underneath:
 
 ```markdown
-## Goal
+## The task
 
-What this has to achieve.
+Change: add a phone field to the contact form.
 
-## Plan
+In plain words: what the requester asked for, and why it is needed —
+in their own words.
 
-How it will be achieved, at the level of decisions. Not code.
+Change / Fix: <one line>
 
-## Open questions
+A non-technical reader must understand this section. The technical lines
+underneath explain it to whoever builds it, not to the requester.
 
-What is not decided yet, and what each answer changes.
+## What is needed
 
-## Decisions
+<what is needed, and what the technical reading of the repository implies —
+which files, which page, where the value comes from — written by the agent,
+from the code, so the requester is never asked>
 
-_Answered here, in the body. The next agent reads this body back._
+## Questions
+
+One numbered list. The requester answers each in a comment; the answers
+are the instructions. If nothing is unclear, write "None — waiting for
+approval."
+
+## Approval
+
+_Awaiting reply from the requester. The reply is what gets done; do not
+start before it arrives._
 ```
 
-### The plan says what, not how
+### What says what, not how
 
-**A plan states what must be true. It does not write the implementation.**
+The task states what must happen. It does not pick an API, a model, a library
+or a file structure — those are decided when the work is done, against the
+repository's own standards, and `new-project.md` decides the pattern for
+something with no repository yet.
 
-| The plan states | The plan does not state |
+## Two statuses
+
+The board's status and the issue's own status are two fields, and GitHub keeps
+them in sync only when board and repository have the same owner. Set both,
+every time, or one of them lies:
+
+| On the board | On the issue |
 | --- | --- |
-| "a chat widget that answers questions about our services" | which API, which model, which file, which prompt |
-| "prices and the FAQ are shared with other projects" | where they live, or their values |
-| "English and Spanish" | which Spanish, until it is answered |
+| `Waiting` | `Backlog` |
+| `In Progress` | `In progress` |
+| `Done` | `Done` — which closes the issue |
 
-**How it gets built is decided when it is built**, against the repository's own
-standards. A plan that specifies the implementation is a plan that will be
-wrong.
+**`Done` closes the issue.** A card marked done while the issue stays open is
+two different claims, and the issue is the one people find.
 
-### When there is no repository yet
-
-A new project has no repository, so there is nowhere to create the issue. The
-card is created in the repository that will hold it, or — if it does not exist
-yet — the project is raised as a card on the board like any other, and the
-repository is created when the work is approved.
-
-**A repository without a `dev` branch has no place to work.** Create `dev`
-before the first change, in the same change that adds the README.
-
-## Pull requests and cards
-
-**A pull request names the card it belongs to** — `Closes #N` in the
-description. GitHub then shows the pull request on the card, and the card on
-the pull request. The card is where the plan is; the pull request is the
-change; the link between them is one line.
-
-**The card moves to `Done` when the change is merged**, not before.
+**Reading the issue is not reading the board.** The board is the workflow; the
+issue status is a summary for someone who found the issue on its own.
 
 ## Never
 
 - Start or report work without checking the board for cards assigned to you.
-- Work a card in `In Review` or `Waiting` — those are waiting on the requester.
-- Leave a card in `Requires followup` after you answered it.
-- Report on a card instead of answering it. The answer is the work.
-- Set the board's status and leave the issue's status behind. Set both.
-- Write an implementation plan. State what must be true.
-- Create a draft card. A draft cannot be discussed and notifies nobody.
+- Ask the requester about architecture, data, or any technical decision —
+  deduce it yourself and put it on the card.
+- Work a card before the reply that approves it arrives.
+- Guess what an ambiguous reply meant — ask in the card, once.
+- Leave a card in `Waiting` after answering it — set both statuses.
 - Set `Priority`. The requester sets it.
+- Hardcode a board link, a project name or a login in this file or the skill.
 - Push to `main`, or merge a pull request. See [git.md](git.md).
-- Put a login or a project name in this file. The board and the repository
-  README hold those; they change.

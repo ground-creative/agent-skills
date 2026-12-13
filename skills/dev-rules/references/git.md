@@ -130,7 +130,8 @@ decides. See [board.md](board.md) for how a card is made.
 
 ## Never
 
-- `git push origin main` — rejected, and wrong regardless.
+- `git push origin main` — even if a configuration rejects it, do not try; asking
+  to merge a pull request is not your call either, and saying so beats doing it.
 - `git push --force` to `dev`, `main`, or a branch someone else may have pulled.
 - `git commit --amend` on a commit already pushed to a shared branch.
 - `git reset --hard` to tidy up — it discards work with no recovery.

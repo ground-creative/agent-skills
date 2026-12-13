@@ -111,11 +111,34 @@ Anything general belongs in the skill. If you find yourself writing the budget,
 a citation rule or a failure table into a prompt, it is in the wrong file: the
 skill is versioned and validated, the prompt is neither.
 
-## Contributing
+## Driving the dev-rules skill: the phrases
 
-Adding, changing or validating a skill is a different job from using one, and it
-has its own file: [CONTRIBUTING.md](CONTRIBUTING.md). You do not need it to
-install anything.
+A task does not need a memorised incantation — the skill's description routes
+plain words, and the sentences below are the tested ones. The foundation behind
+all of them is the same: the agent asks the requester what is needed in plain
+words, opens one issue carrying the answers, and waits — the reply is the
+approval and it carries the actions.
+
+| You say | What the agent does | Reference |
+| --- | --- | --- |
+| `load skills` | list what the installed skills can do, matched to what is being worked on, and say which one applies | — (reads the skill descriptions) |
+| `check our progress on the board` / `anything happen on the board?` | read the cards assigned to us, oldest unanswered reply first, say what was asked and what is open | `board.md` |
+| `check the board for {project}` | the same, scoped to one repository | `board.md` |
+| `follow up: {card}` | read the last comment first — the reply carries the actions — do the work, answer, set both statuses back to waiting | `board.md` |
+| `create a task: {what}` | ask what is needed and why in plain words, open the `Change:`/`Fix:` card at waiting, assigned to the requester, then wait | `board.md` |
+| `the client wants {x}` | the same card, but the agent never shows the requester a technical question — deduce it from the repository | `board.md` |
+| `start a project: {name}` | one plain question plus a deduced pattern, then the card and the wait | `new-project.md` |
+| `change/fix {x} in {repo}` | read-first and search-before-add on existing code | `maintenance.md` |
+| `commit this` / `merge the PR for card #N` | the git flow — `dev`, never `main`; *merging is the reviewer's act, so asking for it surfaces that boundary* | `git.md` |
+
+**The one gap: a sentence with no project in it, spoken from outside the
+repository's folder.** "Check the board" survives it by reading *all* cards
+assigned to us, whatever repository they touch — that is always a sane default.
+But a request whose meaning *is* one project's progress cannot be resolved from
+the sentence alone. The rule when a request needs a project and the folder does
+not give it: **ask which project, once — then write the board link and the
+`Project:` line into that repository's README**, so the same question is never
+answered twice. A repo whose README lacks the section is a bug in the README.
 
 ## License
 
