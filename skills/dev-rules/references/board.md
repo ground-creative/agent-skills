@@ -45,6 +45,45 @@ Do not pretend a guess is memory.
 **Never hardcode a board link or a project name in this skill.** The link
 changes; the README is the one place that holds it.
 
+## Staying in touch with the board
+
+Notifications are how replies find you without a user typing "check the
+board". GitHub sends one when **someone else acts on a thread you own or a
+card you are assigned to**: a reply from the requester on your card, an
+assignment landing on you, an @mention. **You get nothing from acting
+yourself** — your own comments, status moves and reassignments are silent by
+design — which is why the follow-up loop says "read the last comment" rather
+than trusting an inbox.
+
+The delivery chain has one link that silently fails: **watching the
+repository.** Authoring an issue subscribes you to that single thread; being
+assigned notifies you once at the moment of assignment. Neither keeps
+flowing if the requester replies three weeks later, and a thread whose only
+comments are yours has had nothing to deliver at all. **So: when a
+repository becomes a working project — the first card you place in it —
+watch it once:**
+
+```bash
+gh api -X PUT repos/<owner>/<repo>/subscription   # subscribe to all threads
+```
+
+Watch it under the account the work runs under, and do it once per
+repository, in the same change as the first card. After that, replies find
+their way to the inbox without anyone remembering to ask for progress.
+
+**Which account, which token.** Board and repo work runs under the account
+the project belongs to — read it from `gh auth status`, never assume it.
+A personal access token carries the scopes the flow needs: `repo` (private
+issues and pushes), `project` (board fields and statuses), `notifications`
+(the inbox this section lives on). Create one at
+`https://github.com/settings/tokens` (classic) or by the fine-grained flow,
+select the account, grant those scopes, and store it in the host's own
+credential store (`gh auth login --with-token` on a host that runs `gh`).
+A token is per-account: the notifications it sees are that account's inbox,
+so the agent's account is the one that must hold the scopes and the
+subscription — and git pushes go over SSH separately (see
+[git.md](git.md)).
+
 ## Two jobs
 
 There are two, and they are different:
