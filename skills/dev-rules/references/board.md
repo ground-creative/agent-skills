@@ -168,10 +168,10 @@ reading the project, not from the user.
 | Assignee | the person who asked for it |
 | Body | the card body below |
 
-**The card is assigned to the requester.** That is routing, not ceremony: it
-puts the card in exactly one person's hands while it sits at `Waiting`, and
-the requester's reply moves the work forward. Never ask anyone whose reply
-"approves" the work — the assignment and the status answer it.
+**The card is assigned to the requester.** The reason is simple: someone has
+to hold the card while it is waiting for a reply, and it should be the
+person who asked for the work. It is not an approval step and not something
+to discuss with anyone.
 
 ### The title
 
