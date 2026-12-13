@@ -111,6 +111,32 @@ the card and keep that card waiting; the loop moves to the next card.
 Someone asks for something — a change, a fix, a feature, a new project. The
 agent's job is to ask the right plain questions and open one issue.
 
+### The issue belongs to the right repository
+
+**A real issue cannot exist without a repository, and it must be created in
+the one the work touches** — never in a different repo, never in a
+convenient one, never in an agent-created one. The README tells you which
+repository you are in (the project folder), and its board section gives the
+`Project` value the item carries. That pair — repository for the issue,
+project value for the board item — is how a card ends up attached to the
+right work:
+
+1. **Read the project's README.** It says which board and which project
+   value; the repository is the folder you are working in.
+2. **If the request touches that repository, the issue goes there.** No
+   asking; the folder answered the question.
+3. **If the request touches a different project the user named**, but no
+   folder for it is open: do not guess the repository from a name. Say which
+   repository you believe it to be — *"this sounds like it belongs to
+   Dangerson77/BiS-Website"* — and ask once for a yes. Wrong-repo issues are
+   expensive to unwind and invisible until someone else finds them.
+4. **If no repository is in sight at all**, see *the new-project case*
+   below — or ask which project it belongs to, once, before anything is
+   created.
+
+**Never create a repository to host an issue.** Only a new project gets a
+board draft instead of an issue, for exactly this reason.
+
 ### What you ask — and what you never ask
 
 **Ask, in the requester's words:**
