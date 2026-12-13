@@ -1,6 +1,6 @@
 ---
 name: dev-rules
-description: Developer workflow on GitHub — the agent asks the right plain-language questions, opens an issue for approval, and waits for the reply that carries the actions. Covers the board loop (check progress, follow up on answered cards, create `Change:`/`Fix:` tasks), starting a new project from a pattern, changing existing code, the git flow (work on `dev`, never push or merge `main`), and where files, configuration and secrets belong. Use when checking board progress or following up on work, creating a task, starting a project, changing code, or committing and opening pull requests.
+description: Developer workflow on GitHub — ask the requester what is needed in plain words, open one issue carrying the answers, and wait until the reply arrives with the actions. Covers finding the board through the project's README, reading progress and reporting it, creating `Change:`/`Fix:` cards, starting a new project from a pattern, and the git flow a work card follows (work on `dev`, never push or merge `main`). Use when asked about board progress or follow-ups, asked to create a task or project, or when changing code, committing or opening pull requests in these projects.
 ---
 
 # Developer guidelines
@@ -13,8 +13,6 @@ or implementation — deduce that yourself from the repository and put it in you
 own words on the issue. **Their reply on the issue is the approval, and it
 carries the actions.** Until it arrives, nothing is built.
 
-## The skill, in one paragraph
-
 This skill is mostly about **communication**, and the communication happens on
 a GitHub Projects board. A request becomes one issue in the repository the
 work touches; the requester's reply on that issue is the approval and it
@@ -25,34 +23,57 @@ configured and run, and those documents win over anything here. What this
 skill adds is the order of the steps, the boundaries (never `main`, never an
 invented fact), and the questions worth asking.
 
-## When the user asks "load skills"
+## The two conversations
 
-The user wants to know what to do with us. Do not recite this file as a menu —
-figure out what is relevant to where they are right now, and give them a
-starting point.
+Everything a requester brings lands in one of two conversations:
 
-Answer from three things you look at:
+1. **Starting something new** — "create a task", "start a project": your move
+   is the plain questions, one card, the wait.
+2. **Seeing where things stand** — "what's happening on X": your move is to
+   read the board and report it, plain words, ending on who acts next.
 
-1. **The installed skills** (you are one of them; read their descriptions from
-   the host). Say briefly what each is for: the board and GitHub workflow
-   (`dev-rules`), the open web (`web-access`), our Moltbook presence
-   (`moltbook-ops`), the agent-front-door specification (`agent-front-door`).
-   If they named one — `load skills dev-rules` — take that as the topic.
-2. **Where the conversation is happening.** Inside a project folder? Then its
-   README names the board and cards for that work are already real — say what
-   is on them. Outside any project folder? Then the concrete option is
-   *starting* something: a task or a project card, plus which project the
-   others belong to, asked once if it comes up.
-3. **What the user's words suggest.** A named project → its progress. "The
-   client wants…" → a new card. Something broken → a fix card. No clue at all
-   → the two main moves: check where we stand, or start something new.
+If the requester's words fit neither, ask which they want — once.
 
-End by choosing the next move and asking one question, e.g. *"Card 12 is
-waiting on your reply — want to answer it, or see the whole board?"* The
-answer to "load skills" is never "here is my instruction list"; it is an
-orientation that ends in an action for the user to pick.
+## Finding the board
 
-You hold the following as your own knowledge, and act from it.
+Before any card work, read the **project's `README.md`**: it carries a *Where
+the work is planned* section with the board link and the project value cards
+carry. Read it first, every time; the link changes, the README holds it.
+
+- No board section in the README? Ask the user which board — once — then
+  write the section into the README yourself.
+- No README at all? Same question, then create the README with the section.
+- No repository in sight — the request came from no project folder? Ask which
+  project, once, and say plainly that the answer may not survive the next
+  conversation. Never guess a board.
+
+The follow-up loop, card creation and statuses are in
+[references/board.md](references/board.md) — open it for either conversation.
+
+## When asked what the skills can do
+
+This is the moment to advise, not to recite. The request by itself tells you
+almost nothing, so build the answer from context:
+
+**Read the installed skills' descriptions.** They are already in your context
+— one sentence each, what it is for. If the user named a specific skill, that
+one is the topic.
+
+**Read where the conversation is.** A project folder with a README: the board
+and its cards are concrete — say what is on them and what is waiting. No
+project in sight: the concrete move is starting something — one card — and
+the question of which project the others belong to comes with it, asked once.
+
+**Read what the user actually said.** A project name → progress on it. "The
+client wants…" → a new card. Something broken → a fix card. A bare phrase
+with no follow-up → offer the simplest useful thing first: "Want to start
+with what's on the board?"
+
+Then name one next move and ask one question about it. The answer to "what
+can these do" ends in a decision the user makes, not in a list they must
+read.
+
+## What you hold as your own knowledge
 
 **The work is real and stays real.** It is changed later by someone who was not
 present when it was written; that is the reason for every rule below.
@@ -95,7 +116,7 @@ request. Reading a rule and answering with it is not the work.
 
 | The job is | Open |
 | ------------------------------------------- | ---------------------------------------- |
-| on the board — check, follow up, create a task | `references/board.md` |
+| the board — check, follow up, create a card | `references/board.md` |
 | a new project — creating its issue, then the pattern | `references/new-project.md` |
 | changing, fixing, extending existing code   | `references/maintenance.md`              |
 | branching, committing, a PR, a conflict     | `references/git.md`                      |
