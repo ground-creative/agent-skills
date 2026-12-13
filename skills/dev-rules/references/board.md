@@ -427,29 +427,27 @@ every time, or one of them lies:
 
 | On the board | On the issue |
 | --- | --- |
-| `Waiting` | `Backlog` |
+| `Waiting` | `Todo` |
+| `Requires followup` | `In progress` |
 | `In Progress` | `In progress` |
-| `Done` | `Done` — which closes the issue |
+| `In Review` | `In review` |
 
-**`Done` closes the issue — on repositories the developer's account owns.** An
-issue cannot hold a reply or keep a workflow; a card marked done while the
-issue stays open is two different claims, and the issue is the one people
-find. When the *developer* is the one marking `Done`, the flow that makes the
-board change is the same flow that closes the issue: closing it there costs
-nothing. **On other people's repositories — which is how org boards work —
-the issue's open/closed state is not yours to change**: setting board status
-is a field write; closing an issue is a repository write. So the rule splits:
-
-- *developer-owned repo*: `Done` on the board → close the issue in the same
-  change (one comment says why it closed; see [git.md](git.md) on who merges).
-- *someone else's repo*: set the board status, leave the issue's state
-  alone, and say so when answering the card —"board is `Done`; the issue
-  itself stays open for you to close". If a drift is already there (board
-  `Done`, issue open for weeks), it is the requester's to resolve — report
-  it once in the card, never close it yourself there either.
-
-A query that needs open issues only therefore filters on the *issue's*
-`state`, never on the board: `select(.content.state == "OPEN")`.
+**No row for `Done` — because this workflow never sets it.** `Done` is the
+requester's status, set when they confirm the delivered change; and it is
+**they who close the issue at that moment** — never the developer, on any kind
+of repository, org-owned or not. What fundamentally happens when an issue is
+closed: the issue leaves its project column by the tracker's own rule, its
+thread becomes read-only of new workflow, and every notification it was
+sending stops — a closed issue is finished work, not work waiting on anyone.
+The developer closing it would be declaring the requester's acceptance before
+it exists; that is why `Done` sits in the *requester's* column of the status
+map at the top of this file. When your work completes, the card goes back to
+`Waiting` (issue `Todo`), the requester reviews the answer, confirms by
+setting `Done` — and only then closes. **Never write a close command**
+(`gh issue close`, `stateReason` mutations) on a card, anywhere, on any repo:
+if you meet drift — board already `Done`, issue still open because the
+requester hasn't closed it yet — report it in the card once and leave closing
+where it belongs, with the requester."
 
 **`Production` is a board status that is not ours.** Some boards carry a
 status for work that is live in production — it is set by the requester or
