@@ -132,16 +132,16 @@ block to paste blindly. The order:
    the three scopes — `repo`, `project`, `notifications`. Nothing else.
    **Expiry: 90 days.** That is the pick — long enough not to annoy, short
    enough that a leaked token dies on a date everyone knows. Remember the
-   date by **naming the token with it**: `agent-board-work-2027-03-13`. At
-   expiry the flow simply stops, and `gh auth status` is the detector that
-   starts the same three moves again: generate a replacement with the same
-   scopes, `gh auth login --with-token`, delete the old entry. No renewal
-   exists — replacement is renewal.
-3. **Load it on the host** — `gh auth login --with-token`, pasted into the
-   terminal. `gh auth status` then confirms account and scopes; that output
-   is the receipt. The token displays only once at creation; paste it
-   straight into the terminal, never into a chat message — treat it like a
-   password the moment it exists.
+   date by **naming the token with it**: `agent-board-work-2027-03-13`.
+   **Be honest about expiry — GitHub will not remind anyone.** No email, no
+   banner, no inbox item announces a dying or dead token: the API just
+   starts returning 401, and `gh auth status` is where that shows. So the
+   reminder is manufactured, twice: once in the token's name, once as a
+   short reply on the board's first card — *"Setup note: token expires on
+   13 Mar; replacement is the three moves in this card's comments."* The
+   agent reads that note on every progress check of the project and **warns
+   the user one week before the date** — that spoken warning is the
+   notification, because GitHub sends none.
 3. **Load it on the host** — `gh auth login --with-token`, pasted into the
    terminal. `gh auth status` then confirms account and scopes; that output
    is the receipt. The token displays only once at creation; paste it
