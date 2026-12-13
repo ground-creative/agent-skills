@@ -142,6 +142,36 @@ before running the query the first time on a new board, read the README, and
 if the stage names there differ from these, correct this list to name that
 board's stages, never the other way round.
 
+### The second query — for asked-about cards, in everyday work
+
+The triage query answers "what is mine?". The other half of everyday work is
+**"check card N for me", "what's happening on the prices fix?"** — a named
+card. Running the full triage for that is the wrong tool: the card may be
+assigned to someone else (its answer may be a status, not a turn), or sit at
+`Waiting`, `Done`, or `Production` and the query filters those out on
+purpose. Fetch it directly instead, by number, no filter:
+
+```bash
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title state stateReason assignees(first: 5) { nodes { login } } status { name } comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number == <N>) | {n: .content.number, title: .content.title, issueState: .content.state, board: ([.fieldValues.nodes[].name] | map(select(. != null))), assignees: [.content.assignees.nodes[].login], comments: [.content.comments.nodes[] | {by: .author.login, at: .createdAt}]}]'
+```
+
+Same query, `<N>` swapped in and the triage filter left off — it returns the
+card wherever it sits, showing issue state, board status, who it belongs to
+and the newest comments. That pair of queries covers every "check" ask: the
+triage query is the loop-opener and answers "anything for me?"; this lookup
+answers "anything on card N?" — including when the answer is *"it's not
+yours, it's at `Waiting` for the requester"*. Keep both in muscle memory;
+neither needs the board UI.
+
+One rule for reading either result: the two sources of state on a card
+behave differently, and org repos keep them apart. **Board status is always
+live for you to read and, on your own repo, to change. The issue's
+`state` field (open/closed) may lag the board on someone else's repository**
+— closure there is the repository owner's act, not yours. So when both are
+shown, board status is the workflow's truth; issue state is what the person
+looking at the issue alone sees. Report the board status; mention issue
+state only when they disagree (the drift case below).
+
 When the user cannot find a card — "where is my card gone?", "X is not on
 the board" — remember first that you and they may be seeing different
 things: their view may filter out exactly that card while yours shows it.
@@ -401,8 +431,25 @@ every time, or one of them lies:
 | `In Progress` | `In progress` |
 | `Done` | `Done` — which closes the issue |
 
-**`Done` closes the issue.** A card marked done while the issue stays open is
-two different claims, and the issue is the one people find.
+**`Done` closes the issue — on repositories the developer's account owns.** An
+issue cannot hold a reply or keep a workflow; a card marked done while the
+issue stays open is two different claims, and the issue is the one people
+find. When the *developer* is the one marking `Done`, the flow that makes the
+board change is the same flow that closes the issue: closing it there costs
+nothing. **On other people's repositories — which is how org boards work —
+the issue's open/closed state is not yours to change**: setting board status
+is a field write; closing an issue is a repository write. So the rule splits:
+
+- *developer-owned repo*: `Done` on the board → close the issue in the same
+  change (one comment says why it closed; see [git.md](git.md) on who merges).
+- *someone else's repo*: set the board status, leave the issue's state
+  alone, and say so when answering the card —"board is `Done`; the issue
+  itself stays open for you to close". If a drift is already there (board
+  `Done`, issue open for weeks), it is the requester's to resolve — report
+  it once in the card, never close it yourself there either.
+
+A query that needs open issues only therefore filters on the *issue's*
+`state`, never on the board: `select(.content.state == "OPEN")`.
 
 **`Production` is a board status that is not ours.** Some boards carry a
 status for work that is live in production — it is set by the requester or
