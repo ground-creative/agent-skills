@@ -48,12 +48,43 @@ changes; the README is the one place that holds it.
 ## Staying in touch with the board
 
 Notifications are how replies find you without a user typing "check the
-board". GitHub sends one when **someone else acts on a thread you own or a
-card you are assigned to**: a reply from the requester on your card, an
+board", and for an agent they are **just an API you read** — there is
+nothing magical in it. The reading is one call, and each entry points at the
+thread it came from:
+
+```bash
+gh api notifications                          # your inbox, newest first
+gh api notifications --jq '.[] | select(.unread)'   # only unread
+```
+
+One entry says why it arrived (`reason`: `assign` — you were assigned,
+`author` — you opened the thread, `mention` — someone @mentioned you), and
+carries the issue's URL, which you fetch to read what was actually said.
+The agent-side flow is exactly that: list the inbox, fetch the interesting
+threads, act, and mark the thread read with
+`gh api -X DELETE notifications/threads/<thread-id>/subscription`.
+
+GitHub sends a notification when **someone else acts on a thread you own or
+a card you are assigned to**: a reply from the requester on your card, an
 assignment landing on you, an @mention. **You get nothing from acting
 yourself** — your own comments, status moves and reassignments are silent by
 design — which is why the follow-up loop says "read the last comment" rather
 than trusting an inbox.
+
+### The same events reach users by email
+
+Humans get the identical events double: as the inbox entry above, **and as
+an email to the address registered on their account** (when the thread is
+subscribed and their notification settings allow it — per account, under
+*Settings → Notifications*). So "when does the user get an email" has the
+same answer as "when does a notification exist": when someone else acts on
+their thread, an assignment lands on them, or they are mentioned — and if
+they watch the repository, for everything in it. **How a second user gets
+notified by the first user's action**: first user creates the issue and
+assigns the second → the second receives email + inbox ("assigned you");
+first user @mentions them → "mentioned you"; first user replies on a thread
+the second authored or watches → it arrives; nobody assigns, mentions or
+watches → **nothing arrives**, no matter who created what.
 
 The delivery chain has one link that silently fails: **watching the
 repository.** Authoring an issue subscribes you to that single thread; being
