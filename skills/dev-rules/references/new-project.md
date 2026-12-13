@@ -1,18 +1,19 @@
 # Starting a new project
 
 A new project differs from a task in exactly one way: **there is no repository
-and no pattern yet**, so before the card is even opened the agent has to know
-which pattern the thing follows. The card itself carries **`Project: new
-project`** — it is a request for approval, not a change to something that
-exists — and once approved it turns into as many concrete cards as the work
-needs in the repository it lands in. Everything else about starting it is the
-same job as any task — ask what is needed in plain words, open the card, wait
-for the reply. The reply is the approval; see [board.md](board.md).
+and no pattern yet**, so before the card is even placed you have to know which
+pattern the thing follows. The card itself carries **`Project: new
+project`** — it is a request to start something, not a change to something
+that exists — and once the reply arrives it turns into as many concrete cards
+as the work needs in the repository it lands in. Everything else about
+starting it is the same job as any task — ask what is needed in plain words,
+open the card, wait for the reply. See [board.md](board.md).
 
-The card goes where the work will land: if a repository exists or will be
-created, the issue does. If nothing exists yet, the card is raised with
-`Project: new project` and the repository is created when the work is
-approved.
+The card goes where the work will land: **a new project has no repository, and
+GitHub cannot hold an issue without one — so the new-project card is a draft
+item on the board.** You never create a repository yourself to un-draft it;
+the flow, and what happens after the reply, is in
+[board.md](board.md), *When there is no repository*.
 
 ## The one question, before the task
 
@@ -45,9 +46,10 @@ so unprompted. One plain question, and the pattern picks itself.
 
 ## The questions that follow the reply
 
-The requester's reply on the card approves it and carries the actions. Only
-then — never before — does the agent ask what the work itself still needs, one
-plain question at a time. The ones that matter for a new project:
+The requester's reply on the card is the instruction, and it means work can
+begin once the repository exists. Only then — never before — do you ask what
+the work itself still needs, one plain question at a time. The ones that
+matter for a new project:
 
 - **What changes by itself?** Articles, prices, availability — anything someone
   updates without a developer. Static needs no database and no admin; adding

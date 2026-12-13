@@ -5,23 +5,26 @@ description: Developer workflow on GitHub — ask the requester what is needed i
 
 # Developer guidelines
 
-**The foundation is the question.** Whatever is asked — a fix, a feature, a new
-project — the first move is the same: ask the requester what is needed and what
-it is for, in their own words. Then open one issue carrying the answers, and
-wait. The requester is not technical: never ask them about architecture, data
-or implementation — deduce that yourself from the repository and put it in your
-own words on the issue. **Their reply on the issue is the approval, and it
-carries the actions.** Until it arrives, nothing is built.
+**The foundation is the question, the status, and the wait.** Whatever is
+asked — a fix, a feature, a new project — you ask the requester what is
+needed and what it is for, in their own words. Then you place one card on the
+board at `Waiting`, assigned to the requester, and you wait. When a card
+lands on you — it is in `Requires followup` with a reply — you do what the
+reply says, answer on the card, and set it back to `Waiting`. **The status
+drives everything; replies become instructions.** Never ask the requester
+about architecture, data, implementation, or who approves what — deduce the
+technical side yourself from the repository and put it in your own words on
+the issue.
 
-This skill is mostly about **communication**, and the communication happens on
-a GitHub Projects board. A request becomes one issue in the repository the
-work touches; the requester's reply on that issue is the approval and it
-carries the instructions; the work happens on a branch and lands as a pull
-request; the answer goes back on the card. The repositories carry their own
-rules — every project's `README.md` and `docs/` say how its code is laid out,
-configured and run, and those documents win over anything here. What this
-skill adds is the order of the steps, the boundaries (never `main`, never an
-invented fact), and the questions worth asking.
+This skill is mostly about **communication**, and the communication happens
+on a GitHub Projects board. A request becomes one card; the requester's reply
+on that card is what gets done; the work happens on a branch and lands as a
+pull request; the answer goes back on the card and the status moves. The
+repositories carry their own rules — every project's `README.md` and `docs/`
+say how its code is laid out, configured and run, and those documents win
+over anything here. What this skill adds is the order of the steps, the
+boundaries (never `main`, never an invented fact), and the questions worth
+asking.
 
 ## The three conversations
 

@@ -1,13 +1,16 @@
 # The board
 
-Work is planned on a GitHub Projects board, not in a conversation. A card is a
-real issue in the repository the work touches. The board is where the request,
-the approval and the discussion live; the repository is where the code lives.
+Work is planned on a GitHub Projects board, not in a conversation. A card is
+an item on that board; the board is where the request, the discussion and the
+status live; the repository is where the code lives.
 
-The foundation of everything here is **one question asked in plain words**. The
-requester is not technical and does not know architecture — so the agent does
-not ask them about it. It asks what is needed and why, opens the issue, and
-waits. The reply is the approval, and it carries the actions.
+The foundation of everything here is **one question asked in plain words**.
+The requester is not technical and does not know architecture — so you never
+ask them about it. You ask what is needed and why, place the card, and wait.
+**The status says whose turn it is: `Waiting` means the requester holds it,
+`Requires followup` matched with a reply means you hold it, `In Progress`
+means it is being worked. Nothing about "who approves" is a question to ask
+anyone — the status and the assignment answer it by existing.**
 
 ## Where the board is
 
@@ -55,25 +58,25 @@ Follow up comes first. It is the job that goes wrong when it is skipped.
 
 ## Follow up: the loop
 
-Before any work, and before any report: check the cards assigned to you, oldest
-unanswered reply first. For each:
+Before any work, and before any report: check the **cards assigned to you**,
+oldest unanswered reply first. A card is yours to act on when it is in
+`Requires followup` and a reply sits on it. For each:
 
 1. **Read the last comment first.** Not what you remember of the card — what
    was last said. A report built from memory is how a reply gets missed.
-2. **The reply is the approval and it carries the actions.** The requester answers
-   your questions; what they answer is what you do. If their answer is
-   ambiguous, ask one clarifying question in the card and keep waiting — do not
-   guess.
+2. **The reply is the instruction.** The requester answers your questions;
+   what they answer is what you do. If their answer is ambiguous, ask one
+   clarifying question in the card and keep waiting — do not guess. Whether
+   it "approves" anything is not a question you ask anyone; the fact that a
+   reply exists and the card is in `Requires followup` is your turn.
 3. **Do the work**, by the rules of the reference it needs — maintenance for a
    change to existing code, `new-project.md` for something with no repository
    yet, git.md for every commit and PR.
 4. **Answer in the card** — what you did and how you verified it, in words the
    requester can follow in a minute.
 5. **Move the card back to `Waiting`** and set Status on the board **and** on
-   the issue (`Waiting` on the board, `Backlog` on the issue). Set both, every
-   time — see *Two statuses below*.
-
-A status report is not the work. The answer on the card is the work.
+   the issue. Set both, every time — see *Two statuses below*. That is the
+   whole cycle: reply in, work, answer, back to `Waiting`.
 
 ### What a progress check reports back
 
@@ -132,15 +135,17 @@ reading the project, not from the user.
 | Field | Value |
 | --- | --- |
 | Title | `Change: <what is needed>` or `Fix: <what is broken>` — after the requester's words |
-| Repository | the repository the work touches |
-| Project | the value the README names — or **`new project`** when the work is starting one, so it is obvious the card is a request, not a change to something that exists |
-| Status | `Waiting` on the board, `Backlog` on the issue |
+| Repository | the repository the work touches — see the new-project case below |
+| Project | the value the README names — or **`new project`** when the work is starting one |
+| Status | `Waiting` on the board |
 | Priority | empty — the requester sets it |
 | Assignee | the person who asked for it |
 | Body | the card body below |
 
-**The card is assigned to the requester.** It waits with them; their reply
-approves it and carries the actions.
+**The card is assigned to the requester.** That is routing, not ceremony: it
+puts the card in exactly one person's hands while it sits at `Waiting`, and
+the requester's reply moves the work forward. Never ask anyone whose reply
+"approves" the work — the assignment and the status answer it.
 
 ### The card body
 
@@ -168,14 +173,38 @@ from the code, so the requester is never asked>
 ## Questions
 
 One numbered list. The requester answers each in a comment; the answers
-are the instructions. If nothing is unclear, write "None — waiting for
-approval."
+are the instructions. If nothing is unclear, write "None — waiting to hear
+from you."
 
-## Approval
+## Status
 
-_Awaiting reply from the requester. The reply is what gets done; do not
-start before it arrives._
+_Waiting. Your reply on this card is what gets done; work starts when it
+arrives._
 ```
+
+### When there is no repository — the new-project draft
+
+A new project has no repository, and **GitHub cannot hold an issue without
+one** — so for this one case you place a **draft item on the board** instead
+of an issue, with `Project: new project` and the full body above inside it.
+That is the one allowed draft: for every other kind of work the card is a
+real issue in the repository it touches, because a draft has no comment
+thread and notifies nobody, and those jobs need to be discussed.
+
+**You never create a repository to turn the draft into an issue.** Creating
+a repository is the user's or reviewer's decision — size, name, owner,
+visibility are theirs. The new-project flow is then:
+
+1. the draft sits on the board at `Waiting`, carrying the plan;
+2. the requester's reply — wherever it lands, chat or comment — is the
+   instruction, as with any card;
+3. the reviewer creates the repository;
+4. the draft is converted into a real issue **in that repository** and moved
+   into its project column, still carrying the plan and the answers.
+
+Steps 3 and 4 belong to the reviewer's setup. Your part is a complete,
+convertible draft: title, body, questions — all of it written so that
+copying it into the new repository as its first issue loses nothing.
 
 ### What says what, not how
 
@@ -212,12 +241,16 @@ issue status is a summary for someone who found the issue on its own.
 
 ## Never
 
-- Start or report work without checking the board for cards assigned to you.
-- Ask the requester about architecture, data, or any technical decision —
-  deduce it yourself and put it on the card.
-- Work a card before the reply that approves it arrives.
+- Start or report work without checking the cards assigned to you.
+- Ask the requester about architecture, data, any technical decision, or who
+  approves what — deduce it yourself and put it on the card; the status and
+  assignment do the rest.
+- Work a card that has no reply on it — no reply in `Requires followup`, no
+  turn.
 - Guess what an ambiguous reply meant — ask in the card, once.
 - Leave a card in `Waiting` after answering it — set both statuses.
 - Set `Priority`. The requester sets it.
+- Create a repository to give a card an issue to live in. New projects get a
+  board draft; the reviewer creates the repo.
 - Hardcode a board link, a project name or a login in this file or the skill.
 - Push to `main`, or merge a pull request. See [git.md](git.md).
