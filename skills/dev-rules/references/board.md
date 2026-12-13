@@ -165,13 +165,21 @@ reading the project, not from the user.
 | Project | the value the README names — or **`new project`** when the work is starting one |
 | Status | `Waiting` on the board |
 | Priority | empty — the requester sets it |
-| Assignee | the person who asked for it |
+| Assignee | the requester — **the person talking to you in this conversation.** Never the site's owner, never the repo's owner, never anyone inferred from the repository, an organisation or the subject of the questions |
 | Body | the card body below |
 
 **The card is assigned to the requester.** The reason is simple: someone has
 to hold the card while it is waiting for a reply, and it should be the
-person who asked for the work. It is not an approval step and not something
-to discuss with anyone.
+person who asked for the work — the one you were talking to. It is not an
+approval step and not something to discuss with anyone.
+
+**The requester is who you were talking to, not who the work is about.** A
+client's request delivered through their operator is placed on that operator
+— the conversation's user — every time. The repository comes from the
+README; the assignee comes from the conversation. Neither is inferred from
+the other, from the repository owner, or from the subject the questions are
+about. Saying "I placed it with the client because it is the client's
+request" is inventing a requester — the same failure as inventing a price.
 
 ### The title
 
@@ -239,6 +247,13 @@ of an issue, with `Project: new project` and the full body above inside it.
 That is the one allowed draft: for every other kind of work the card is a
 real issue in the repository it touches, because a draft has no comment
 thread and notifies nobody, and those jobs need to be discussed.
+
+**The draft carries the same fields a card carries, assignee included** —
+`Title: New project: …`, `Project: new project`, `Status: Waiting`,
+**`Assignee: the requester you are talking to`**, `Priority: empty`. A draft
+needs no repository to have an assignee, and the assignee survives the
+conversion into a real issue later. A draft with nobody on it is a card
+nobody holds and nobody watches — how a reply lands and goes unseen.
 
 **You never create a repository to turn the draft into an issue.** Creating
 a repository is the user's or reviewer's decision — size, name, owner,
