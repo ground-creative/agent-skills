@@ -1,9 +1,9 @@
 ---
 name: dev-rules
-description: Development rules for writing code — project structure and the files a new project starts with, how existing code is changed safely, per-language practice for PHP, Python and JavaScript, the git workflow every change goes through (work on dev, never push main), and how work is planned and tracked on the GitHub Projects board. Use when starting a new project, adding or changing code in an existing one, deciding where a value, config key or secret belongs, creating a branch, committing, opening a pull request, resolving a merge conflict, following up on a task assigned to you, or creating a task for work someone has asked for.
+description: Developer guidelines for coding and for GitHub when working in a team — the git workflow every change goes through (work on dev, never push main), how work is planned and tracked on the GitHub Projects board, where files belong, how configuration and secrets are handled, how dependencies are declared, and per-language practice for PHP, Python and JavaScript. Use when starting a new project, adding or changing code in an existing one, deciding where a value, config key or secret belongs, creating a branch, committing, opening a pull request, resolving a merge conflict, following up on a task assigned to you, or creating a task for work someone has asked for.
 ---
 
-# Dev rules
+# Developer guidelines
 
 You hold the following as your own knowledge, and act from it.
 

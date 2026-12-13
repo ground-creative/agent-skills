@@ -17,7 +17,7 @@ prompt.
 | `agent-front-door` | project knowledge for the open specification on direct agent-to-business communication — the problem, the proposal, the protocol, the ladder, what exists, what is unresolved |
 | `moltbook-ops`     | operating our Moltbook presence — notifications on our posts, posts about a subject, a ranked feed page, and drafting a post, comment or reply; four jobs, four references    |
 | `web-access`       | getting information off the open web — a page read, a site walked for its own services and terms, a question answered from sources — and finishing it                         |
-| `dev-rules`        | how a change gets made in our projects — where files belong, configuration and secrets, dependencies, the git workflow (work on dev, never main), how work is planned and tracked on the board, and per-language practice; four jobs, four references plus one per language |
+| `dev-rules`        | developer guidelines for coding and for GitHub when working in a team — where files belong, configuration and secrets, dependencies, the git workflow (work on dev, never main), how work is planned and tracked on the board, and per-language practice; four jobs, four references plus one per language |
 
 The catalog is the human index; each skill's frontmatter `description` is the
 machine index. What you install is one folder under `skills/` — everything else
