@@ -118,64 +118,41 @@ subscription — and git pushes go over SSH separately (see
 ### Setting it up the first time — walk the user through it
 
 Everything above assumes a working login, a token and a watched repository.
-When any of those is missing, setting it up is **the job** — do it with the
-user, reading the steps out one line at a time, never handing them the whole
-block to paste blindly. The order:
+When any of those is missing, setting it up is **the job** — done with the
+user, one line at a time, and the split of work is explicit: **the user does
+what only they can do in a browser; the agent does everything in the
+terminal.** The order:
 
-1. **Check what exists first** — `gh auth status` (logged in? which account?
-   which scopes?), and the repository's remote (`git remote -v`). Half of
-   these conversations end here: everything is already configured and
-   nobody remembered.
-2. **No login on the host** → create a token: the user opens
-   `https://github.com/settings/tokens` in their browser, chooses *Generate
-   new token (classic)*, gives it a name like `agent-board-work`, and ticks
-   the three scopes — `repo`, `project`, `notifications`. Nothing else.
-   **Expiry: 90 days.** That is the pick — long enough not to annoy, short
-   enough that a leaked token dies on a date everyone knows. Remember the
-   date by **naming the token with it**: `agent-board-work-2027-03-13`.
-   **Be honest about expiry — GitHub will not remind anyone.** No email, no
-   banner, no inbox item announces a dying or dead token: the API just
-   starts returning 401, and `gh auth status` is where that shows. So the
-   reminder is manufactured, twice: once in the token's name, once as a
-   short reply on the board's first card — *"Setup note: token expires on
-   13 Mar; replacement is the three moves in this card's comments."*
-   **How the agent knows when to warn** — from information it already
-   touches, in two places, not from memory:
-   - **The token's name carries the date.** On any board visit, list the
-     token settings via the API is not needed — the name is repeated in the
-     setup note, and the note is what the agent reads: it is a comment on
-     the project's first card, and progress checks read the cards. When
-     today's date (from the host) is within seven days of the date in that
-     note, the warning is spoken: *"Heads up: the board token expires on 13
-     March — three moves to replace it, now or on the day?"*
-   - **The second, independent check is mechanical**: `gh auth status`
-     prints the token's scopes, and the API answers silently after death.
-     When a board or repo call fails with 401 while the card said the token
-     was fine, the failure *is* the reminder — say so and start the
-     replacement moves.
-   The warning is the agent speaking, because GitHub sends none; and if the
-   date has passed silently, the 401 arrives first, and the same three moves
-   follow from that.
-3. **Load it on the host** — `gh auth login --with-token`, pasted into the
-   terminal. `gh auth status` then confirms account and scopes; that output
-   is the receipt. The token displays only once at creation; paste it
-   straight into the terminal, never into a chat message — treat it like a
-   password the moment it exists.
-4. **SSH for git** — a push asks for a key, not the token. If the remote
-   already uses SSH and pushes work, done. If not: keypair
-   (`ssh-keygen -t ed25519`), the user adds the **public** half under
-   *Settings → SSH and GPG keys*, `ssh -T git@github.com` proves it
-   ("Hi <username>!"), and the remote is `git@github.com:<owner>/<repo>.git`.
-   Deploy keys — per-repository, read-only unless write is ticked — are
-   another way when the key must not be account-wide; they belong in the
-   card's task when the task is what demands them.
-5. **Watch the repository** — the `PUT subscription` call from above, so
-   replies actually arrive.
+| Step | Who | What |
+| --- | --- | --- |
+| 1. Check what exists | agent (terminal) | `gh auth status` — logged in? which account? which scopes? and `git remote -v`. Half of these conversations end here: everything was already configured and nobody remembered. Say what you found and let the user decide to continue. |
+| 2. Create the token | user (browser) | Open `https://github.com/settings/tokens` → *Generate new token (classic)* → name it after the expiry date, like `agent-board-work-2027-03-13` → tick exactly three scopes: `repo`, `project`, `notifications`. Nothing else. Expiry: 90 days. GitHub **never reminds anyone** when it dies — no email, no banner; calls start returning 401. |
+| 3. Hand it over safely | user → agent, terminal | The token displays **once**. The user pastes it into the terminal you are working in — never into a chat message — and you run `gh auth login --with-token` with it. `gh auth status` afterwards is the receipt (account + scopes). From then, the credential store remembers it; nobody sees it again. |
+| 4. SSH for git | user adds key, agent tests | A push wants a key, not the token. If pushes already work, skip. Otherwise: agent runs `ssh-keygen -t ed25519`; user adds the **public** half under *Settings → SSH and GPG keys*; agent runs `ssh -T git@github.com` and expects "Hi \<username>!"; the remote is `git@github.com:<owner>/<repo>.git`. (Deploy keys — per-repo — exist for when the key must not be account-wide; the card's task states them when they are needed.) |
+| 5. Watch the repository | agent (terminal) | The `PUT repos/<owner>/<repo>/subscription` call from above — so replies actually arrive. |
+| 6. Leave the expiry where it will be found | agent (board) | Comment on the project's first card: *"Setup note: token expires \<the date in the token's name>."* Not on a chosen card, not on a random one — on the first card of that project, or the setup card if one exists, because that is the card any progress check of this project reads earliest. |
 
-Say plainly which steps the user does in their browser (token generation,
-adding the SSH key) and which you run in the terminal. The user never needs
-to see the token after the paste, and you never send it anywhere except the
-credential store.
+The user does steps 2 and the key half of 4 — that is all; nothing asked
+them to know architecture, and the agent never touches the token beyond the
+paste, never stores it anywhere except the credential store, and never
+writes it into a card, a file or a message.
+
+**How the agent knows when to warn about expiry** — it does not memorise,
+it reads what it already touches on any progress check of the project:
+
+- **The setup note it wrote in step 6** sits on the project's first card and
+  carries the expiry date. On each progress check the agent reads that card
+  anyway, compares the date against today's host date, and **within seven
+  days of the date speaks first**: *"Heads up: the board token expires on 13
+  March — three moves to replace it, now or on the day?"*
+- **The second check is mechanical**: if a board or repo call fails with 401
+  while the note said the token was fine, the failure *is* the reminder —
+  say that it is, and run the replacement (step 2's three scopes again →
+  paste → `gh auth login --with-token` → delete the old entry, steps 2–3
+  again, nothing else).
+
+GitHub sends nothing for expiry; the agent's spoken warning is the
+notification, generated from the note it left behind.
 
 ## Two jobs
 
