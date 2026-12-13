@@ -2,13 +2,17 @@
 
 A new project differs from a task in exactly one way: **there is no repository
 and no pattern yet**, so before the card is even opened the agent has to know
-which pattern the thing follows. Everything else about starting it is the same
-job as any task — ask what is needed in plain words, open the card, wait for
-the reply. The reply is the approval; see [board.md](board.md).
+which pattern the thing follows. The card itself carries **`Project: new
+project`** — it is a request for approval, not a change to something that
+exists — and once approved it turns into as many concrete cards as the work
+needs in the repository it lands in. Everything else about starting it is the
+same job as any task — ask what is needed in plain words, open the card, wait
+for the reply. The reply is the approval; see [board.md](board.md).
 
 The card goes where the work will land: if a repository exists or will be
-created, the issue does. If nothing exists yet, the card is raised like any
-other and the repository is created when the work is approved.
+created, the issue does. If nothing exists yet, the card is raised with
+`Project: new project` and the repository is created when the work is
+approved.
 
 ## The one question, before the task
 
@@ -33,6 +37,11 @@ Two things to find out, and the agent finds the second mostly by itself:
 
 If the honest answer is a stack with no reference in `references/languages/`,
 say so rather than picking something adjacent because it has rules.
+
+**One thing worth asking before deciding**: does the requester already have a
+project in mind that this should resemble — "like the [name] site"? A
+non-technical requester often has a reference in their head and no way to say
+so unprompted. One plain question, and the pattern picks itself.
 
 ## The questions that follow the reply
 

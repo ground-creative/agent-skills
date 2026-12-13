@@ -13,13 +13,44 @@ or implementation — deduce that yourself from the repository and put it in you
 own words on the issue. **Their reply on the issue is the approval, and it
 carries the actions.** Until it arrives, nothing is built.
 
-## Load skills — what you can do
+# Developer guidelines
+
+**The foundation is the question.** Whatever is asked — a fix, a feature, a new
+project — the first move is the same: ask the requester what is needed and what
+it is for, in their own words. Then open one issue carrying the answers, and
+wait. The requester is not technical: never ask them about architecture, data
+or implementation — deduce that yourself from the repository and put it in your
+own words on the issue. **Their reply on the issue is the approval, and it
+carries the actions.** Until it arrives, nothing is built.
+
+## The skill, in one paragraph
+
+This skill is mostly about **communication**, and the communication happens on
+a GitHub Projects board. A request becomes one issue in the repository the
+work touches; the requester's reply on that issue is the approval and it
+carries the instructions; the work happens on a branch and lands as a pull
+request; the answer goes back on the card. The repositories carry their own
+rules — every project's `README.md` and `docs/` say how its code is laid out,
+configured and run, and those documents win over anything here. What this
+skill adds is the order of the steps, the boundaries (never `main`, never an
+invented fact), and the questions worth asking.
+
+## Load skills — what can we do
 
 Saying `load skills` (or `load skills dev-rules`) makes the agent lay out what
-it knows how to do, in plain words. From the user's side there are really only
-**two conversations**: starting something new, and seeing where things stand.
-Everything else — changing code, committing, pull requests — is work the
-agent does *inside* a card, following the requester's reply on it.
+it knows how to do — and then **offer to help figure out the next move**, not
+just recite a menu:
+
+> I know how to run our board workflow: check what's new on the board, follow
+> up on cards you've replied to, create a task for something that should
+> change or is broken, and start a new project. On the code side — changes,
+> commits, pull requests — I work inside a card after you reply to it; you
+> don't have to ask for that directly.
+>
+> Want to check where things stand, or are we starting something new?
+
+From the user's side there are really only **two conversations**: starting
+something new, and seeing where things stand.
 
 **Talk to the agent — what you say:**
 
@@ -31,12 +62,6 @@ agent does *inside* a card, following the requester's reply on it.
   then the card and the wait.
 - **"Follow up on card N"** — a reply came in; the agent reads it, does what
   it asks, reports back on the card.
-
-**What the agent does by itself, inside a card — not things you ask for
-directly:** reading the project before changing it, writing small changes,
-committing to `dev`, opening the pull request, running the checks, writing in
-PHP/Python/JavaScript the right way. Those are the agent's side of the
-workflow; you see them only as words and a link on the card.
 
 **Where it applies:** inside a project folder its README names the board, no
 question needed. Outside any project folder the agent asks which project,
@@ -90,7 +115,7 @@ request. Reading a rule and answering with it is not the work.
 | The job is | Open |
 | ------------------------------------------- | ---------------------------------------- |
 | on the board — check, follow up, create a task | `references/board.md` |
-| a new project — the questions, then the pattern | `references/new-project.md` |
+| a new project — creating its issue, then the pattern | `references/new-project.md` |
 | changing, fixing, extending existing code   | `references/maintenance.md`              |
 | branching, committing, a PR, a conflict     | `references/git.md`                      |
 | writing PHP                                 | `references/languages/php.md`            |

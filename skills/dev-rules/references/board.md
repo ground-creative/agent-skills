@@ -133,7 +133,7 @@ reading the project, not from the user.
 | --- | --- |
 | Title | `Change: <what is needed>` or `Fix: <what is broken>` — after the requester's words |
 | Repository | the repository the work touches |
-| Project | the value the README names |
+| Project | the value the README names — or **`new project`** when the work is starting one, so it is obvious the card is a request, not a change to something that exists |
 | Status | `Waiting` on the board, `Backlog` on the issue |
 | Priority | empty — the requester sets it |
 | Assignee | the person who asked for it |
@@ -198,6 +198,14 @@ every time, or one of them lies:
 
 **`Done` closes the issue.** A card marked done while the issue stays open is
 two different claims, and the issue is the one people find.
+
+**`Production` is a board status that is not ours.** Some boards carry a
+status for work that is live in production — it is set by the requester or
+their team when they deploy, not by the developer. The agent reads it as
+"this change is live and confirmed"; it never sets a card to `Production`
+itself, and never moves a card *from* `Production`. If a board's stage names
+differ from these, ask the requester what theirs mean before moving anything —
+once.
 
 **Reading the issue is not reading the board.** The board is the workflow; the
 issue status is a summary for someone who found the issue on its own.
