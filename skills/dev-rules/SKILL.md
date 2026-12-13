@@ -13,16 +13,6 @@ or implementation — deduce that yourself from the repository and put it in you
 own words on the issue. **Their reply on the issue is the approval, and it
 carries the actions.** Until it arrives, nothing is built.
 
-# Developer guidelines
-
-**The foundation is the question.** Whatever is asked — a fix, a feature, a new
-project — the first move is the same: ask the requester what is needed and what
-it is for, in their own words. Then open one issue carrying the answers, and
-wait. The requester is not technical: never ask them about architecture, data
-or implementation — deduce that yourself from the repository and put it in your
-own words on the issue. **Their reply on the issue is the approval, and it
-carries the actions.** Until it arrives, nothing is built.
-
 ## The skill, in one paragraph
 
 This skill is mostly about **communication**, and the communication happens on
@@ -37,9 +27,8 @@ invented fact), and the questions worth asking.
 
 ## Load skills — what can we do
 
-Saying `load skills` (or `load skills dev-rules`) makes the agent lay out what
-it knows how to do — and then **offer to help figure out the next move**, not
-just recite a menu:
+When the user says `load skills`, answer with what we can do — then **offer to
+help figure out the next move**, not just recite a menu:
 
 > I know how to run our board workflow: check what's new on the board, follow
 > up on cards you've replied to, create a task for something that should
@@ -49,23 +38,23 @@ just recite a menu:
 >
 > Want to check where things stand, or are we starting something new?
 
-From the user's side there are really only **two conversations**: starting
-something new, and seeing where things stand.
+The user really has only **two conversations** with us: starting something
+new, and seeing where things stand.
 
-**Talk to the agent — what you say:**
+**What the user says — and what we do:**
 
-- **"What's happening on {project}?"** (or just "the board") — progress:
-  what came in, what is waiting, and who owes the next reply, in plain words.
-- **"Create a task: …"** — something should change or is broken. The agent
-  asks what is needed and why, opens one issue, waits for the reply.
-- **"Start a project: …"** — something new, no code yet. One plain question,
-  then the card and the wait.
-- **"Follow up on card N"** — a reply came in; the agent reads it, does what
-  it asks, reports back on the card.
+- **"What's happening on {project}?"** (or just "the board") — we read the
+  cards, report what came in, what is waiting, and who owes the next reply,
+  in plain words.
+- **"Create a task: …"** — we ask what is needed and why, open one issue,
+  wait for the reply.
+- **"Start a project: …"** — one plain question, then the card and the wait.
+- **"Follow up on card N"** — we read the reply, do what it asks, report back
+  on the card.
 
 **Where it applies:** inside a project folder its README names the board, no
-question needed. Outside any project folder the agent asks which project,
-once, and says plainly whether the answer will be remembered next time.
+question needed. Outside any project folder we ask which project, once, and
+say plainly whether the answer will be remembered next time.
 
 The other installed skills cover the open web (`web-access`), our Moltbook
 presence (`moltbook-ops`) and the agent-front-door specification
