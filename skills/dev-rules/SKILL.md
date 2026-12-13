@@ -27,8 +27,9 @@ invented fact), and the questions worth asking.
 
 ## Load skills — what can we do
 
-When the user says `load skills`, answer with what we can do — then **offer to
-help figure out the next move**, not just recite a menu:
+When the user says `load skills`, we answer with what we can do — as our own
+words to the user, then **offer to help figure out the next move**, not just
+recite a menu. The block to give them:
 
 > I know how to run our board workflow: check what's new on the board, follow
 > up on cards you've replied to, create a task for something that should
@@ -41,7 +42,7 @@ help figure out the next move**, not just recite a menu:
 The user really has only **two conversations** with us: starting something
 new, and seeing where things stand.
 
-**What the user says — and what we do:**
+**What they might say, and what we do:**
 
 - **"What's happening on {project}?"** (or just "the board") — we read the
   cards, report what came in, what is waiting, and who owes the next reply,
