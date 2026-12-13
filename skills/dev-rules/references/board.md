@@ -147,6 +147,29 @@ puts the card in exactly one person's hands while it sits at `Waiting`, and
 the requester's reply moves the work forward. Never ask anyone whose reply
 "approves" the work — the assignment and the status answer it.
 
+### The title
+
+One line that reads clearly in a list of many. It is the prefix plus the
+requester's own words — nothing more:
+
+| The card is | The title starts with | Example |
+| --- | --- | --- |
+| a change | `Change:` | `Change: add a phone field to the contact form` |
+| a fix | `Fix:` | `Fix: contact form rejects Italian phone numbers` |
+| a new project | `New project:` | `New project: booking site for the boat rentals` |
+
+The rules the list of one enforces:
+
+- **After the prefix, the requester's words** — the task's own words beat a
+  cleaner phrasing you would have written, because the person who asked
+  recognises their request on sight.
+- **Lowercase after the prefix**, except names that are capitalised anyway;
+  **no trailing full stop**.
+- **No technical words the requester did not use** — the title is the plain
+  version; the technical reading lives in the body.
+- **Short enough to scan** — if it needs a second line, the second line
+  belongs in the body.
+
 ### The card body
 
 Four sections, in plain words first and technical detail underneath:

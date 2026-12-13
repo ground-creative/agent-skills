@@ -96,8 +96,8 @@ it live?** The user has two ways in:
 2. **"load skills I want to do this"** — the task already came with the
    load. Ask whatever the task needs that is still missing, again guided by
    the README when there is one: which project, what is needed, why. Then
-   open the card — `Change:`/`Fix:` at `Waiting`, or the new-project card —
-   and wait for the reply that carries the actions.
+   open the card — `Change:`/`Fix:` at `Waiting`, or `New project:` as a
+   board draft — and wait for the reply that carries the actions.
 
 Either way, the loading question is **one pass, asked once**: what do you
 want to do, and which project is it for? Everything else — the board link,
