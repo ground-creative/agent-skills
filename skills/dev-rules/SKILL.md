@@ -16,22 +16,30 @@ carries the actions.** Until it arrives, nothing is built.
 ## Load skills — what you can do
 
 Saying `load skills` (or `load skills dev-rules`) makes the agent lay out what
-it knows how to do, in plain words. This is the list:
+it knows how to do, in plain words. From the user's side there are really only
+**two conversations**: starting something new, and seeing where things stand.
+Everything else — changing code, committing, pull requests — is work the
+agent does *inside* a card, following the requester's reply on it.
 
-| You can ask it to | What happens |
-| --- | --- |
-| check what's new on the board | read the cards assigned to us, say what came in and **who owes the next reply**, in plain words |
-| follow up on a card | read the requester's reply, do the work it asks, answer on the card, set it back to waiting |
-| create a task | ask what is needed and why, open one `Change:`/`Fix:` issue, and wait for the reply |
-| start a new project | one plain question about what it is, pick the pattern it copies, open the card, wait |
-| change or fix code | read the project first, change as little as possible, prove it works with a command |
-| commit / open a pull request | the git flow — work lands on `dev`, `main` is never touched by us |
+**Talk to the agent — what you say:**
 
-The coding part itself follows this skill's practice for the language: PHP,
-Python or JavaScript.
+- **"What's happening on {project}?"** (or just "the board") — progress:
+  what came in, what is waiting, and who owes the next reply, in plain words.
+- **"Create a task: …"** — something should change or is broken. The agent
+  asks what is needed and why, opens one issue, waits for the reply.
+- **"Start a project: …"** — something new, no code yet. One plain question,
+  then the card and the wait.
+- **"Follow up on card N"** — a reply came in; the agent reads it, does what
+  it asks, reports back on the card.
 
-**Inside a project folder**, its README says which board the work is on — no
-question needed. **Outside any project folder**, the agent asks which project,
+**What the agent does by itself, inside a card — not things you ask for
+directly:** reading the project before changing it, writing small changes,
+committing to `dev`, opening the pull request, running the checks, writing in
+PHP/Python/JavaScript the right way. Those are the agent's side of the
+workflow; you see them only as words and a link on the card.
+
+**Where it applies:** inside a project folder its README names the board, no
+question needed. Outside any project folder the agent asks which project,
 once, and says plainly whether the answer will be remembered next time.
 
 The other installed skills cover the open web (`web-access`), our Moltbook
