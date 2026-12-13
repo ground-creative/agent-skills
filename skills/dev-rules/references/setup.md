@@ -1,13 +1,12 @@
 # Setup and maintenance
 
-This file answers two things, for whoever is confused about setup:
+You are here because a board or git job hit something that is not yet
+working: no `gh` login, a missing or wrong-scope token, no SSH key, a
+repository nobody watches. Fix the failing piece with the steps below, then
+return to [board.md](board.md).
 
-1. **The agent reads it to run setup with the user** — it is a procedure.
-   The agent walks the user through it line by line, doing the terminal
-   parts itself and telling the user exactly what to click.
-2. **The user reads it to understand and maintain their setup** — it answers
-   what a token is, how long it lasts, where it is remembered, and what to
-   do when something stops working.
+Before each step, say to the user which of the two they do in this setup:
+**everything in the terminal is yours; the browser clicks are theirs.**
 
 It exists because the board flow ([board.md](board.md)) needs three things
 ready before it can run at all:
@@ -24,55 +23,54 @@ it.
 agent never stores it beyond the credential store, and it is never written
 into cards, files, or messages.
 
-The split of work during setup is fixed: **the user does what only they can
-do in a browser; the agent does everything in the terminal**, reading the
-steps out one line at a time — never handing over a block to paste blindly.
+## What the user does — browser only
 
-## The parts
+- **Create the token:** *Settings → Developer settings → Tokens (classic) →
+  Generate new token (classic)* → name: `agent-board-work-<today+90d>` →
+  scopes: `repo`, `project`, `notifications` → expiry: 90 days → copy the
+  token shown exactly once.
+- **Add the SSH key:** *Settings → SSH and GPG keys* → New SSH key → paste
+  the **public** half of the key you generate in step 4.
 
-Setup is a shared job with two sides, and each side should know only half:
+What the user remembers: **90 days from today, and the token name says
+when.** Everything past those two moments is yours to run.
 
-- **The user's side** — two moments in a browser, nothing more:
-  1. token creation — open *Settings → Developer settings → Tokens (classic) →
-     Generate new token (classic)*, name it with today plus 90 days (like
-     `agent-board-work-2027-03-13`),
-     tick the three scopes `repo`, `project`, `notifications`, and set
-     expiration to 90 days; copy the token GitHub shows exactly once;
-  2. the SSH key — paste the key the agent generates into
-     *Settings → SSH and GPG keys* when told which is which.
-  Everything else is not theirs to know: the terminal parts are spoken to
-  them, not by them. What they remember: **90 days from today, and the name
-  says when**.
-- **The agent's side** — the terminal, and the after-care: run the login
-  (`gh auth login --with-token`), verify with `gh auth status`, generate and
-  test the SSH key, watch the repository, and **own the maintenance** —
-  `gh auth status` is its probe on every board visit, expiry warnings are
-  spoken a week out, failures are diagnosed (401 → replacement), and
-  compromised tokens are revoked immediately by telling the user exactly
-  which button on which page, then renewing.
+## What you do — the terminal, in this order
 
-## The order
-
-| Step | Who | What |
+| Run | Command | Then |
 | --- | --- | --- |
-| 1. Check what exists | agent (terminal) | `gh auth status` — logged in? which account? which scopes? and `git remote -v`. Half of these conversations end here: everything was already configured and nobody remembered. Say what you found and let the user decide to continue. |
-| 2. Create the token | user (browser) | Open `https://github.com/settings/tokens` → *Generate new token (classic)* → name it to carry its expiry date, like `agent-board-work-2027-03-13` → tick exactly three scopes: `repo`, `project`, `notifications`. Nothing else. **Expiry: 90 days.** |
-| 3. Load it | user → agent (terminal) | The token displays **once**. The user pastes it into the terminal you are working in — **never into a chat message** — and you run `gh auth login --with-token`. `gh auth status` afterwards is the receipt: account and scopes. From then the credential store remembers it; nobody sees the token again. |
-| 4. SSH for git | user adds key, agent tests | A push wants a key, not the token. If pushes already work, skip. Otherwise: agent runs `ssh-keygen -t ed25519`; user adds the **public** half under *Settings → SSH and GPG keys*; agent runs `ssh -T git@github.com` and expects *"Hi \<username>!"*; the remote becomes `git@github.com:<owner>/<repo>.git`. (Deploy keys — per-repo, read-only unless write is ticked — exist for when the key must not be account-wide; the card's task states them when they are needed.) |
-| 5. Watch the repository | agent (terminal) | `gh api -X PUT repos/<owner>/<repo>/subscription` — so replies flow to the inbox. One per repository, at the moment its first card arrives. |
-| 6. The record | neither — it exists already | The expiry date lives in the token's **name** (`agent-board-work-2027-03-13`), shown by `gh auth status` whenever asked. A token is account-level: no card, no project attachment, nothing else to do. |
+| Diagnose first | `gh auth status` and `git remote -v` | If login, scopes and remote are fine, setup is done — say so and stop. |
+| Load the token (after the user pastes it) | `gh auth login --with-token` | `gh auth status` is the receipt: account + scopes. Tell the user it worked and to forget the token. |
+| Create the SSH key | `ssh-keygen -t ed25519` | Paste the **public** path on screen for the user to copy into the browser. |
+| Test SSH | `ssh -T git@github.com` | Expect *"Hi \<username>!"*. Remote becomes `git@github.com:<owner>/<repo>.git`. |
+| Watch the repository | `gh api -X PUT repos/<owner>/<repo>/subscription` | Once per repository, in the same change as its first card. |
+| Record the expiry | the token name itself | You named it `agent-board-work-<date>`; `gh auth status` shows it any time. Nothing to write down anywhere. |
 
-## Maintenance — the token dies at 90 days
+## Maintenance — the token expires at 90 days
 
-The token expires. What a user experiences, and what to do:
+At expiry the token stops working and calls fail with 401. Nothing else is
+affected; the fix is one pass of the terminal column above.
 
-| When | What happens | Who does what |
-| --- | --- | --- |
-| Day ~83 | `gh auth status` shows the expiry approaching (the agent runs it on every board visit). The agent says: *"the board token expires on 13 March — a two-minute replacement, now or later?"* | agent warns; user says "now" or "later" |
-| Replacement day (user says go, or day 90 silently passed and a call failed) | User creates the replacement the same way as step 2 (same page, same three scopes, name with the NEW date), pastes it, agent runs `gh auth login --with-token` | user: browser + paste; agent: terminal |
-| Straight after | The user deletes the dead token from their token list so nothing reuses it | user deletes (the agent points at which entry); agent verifies with `gh auth status` |
+- **Detected when:** `gh auth status` reports the token expired, or a board
+  call 401s. That 401 is not an error to route around — it is this file's
+  trigger.
+- **The user does:** create a replacement token, exactly like the first
+  browser moment (same page, same scopes, name carries the NEW date), and
+  paste it. Then delete the **old** token entry on the token list.
+- **You do:** `gh auth login --with-token` with the replacement, verify with
+  `gh auth status`, and confirm to the user that the old entry is the dead
+  one — name it for them, since its date tells which is which.
 
-**GitHub sends nothing** on expiry — the agent's warning, spoken from the
-expiry date it read in the token's name, is the notification. A
-**compromised** token skips the calendar: the user revokes it the same
-minute the compromise is known and the replacement runs at once.
+If the token is compromised — visible in logs, pasted into a chat, anything
+suspect — do not wait for expiry: revoke the current one on the token list
+now, then run this maintenance pass.
+
+## Scopes — three, and nothing else
+
+`repo` (issues, contents, pushes), `project` (board fields and statuses),
+`notifications` (the inbox). An organisation's board needs none of the
+`org:` family — `gh`'s own subcommands may warn `Missing required token
+scopes: 'read:org'` (`gh project view --owner`), but the raw API calls the
+workflow uses (`gh api graphql` with `organization(login: …)`) do not. If
+you prefer `gh`'s project subcommands over raw GraphQL, add `read:org` —
+the only acceptable extra.
