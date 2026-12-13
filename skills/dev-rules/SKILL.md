@@ -106,7 +106,10 @@ carry. Read it first, every time; the link changes, the README holds it.
 
 The follow-up loop, card creation and statuses are in
 [references/board.md](references/board.md) — open it for any of the three
-conversations.
+conversations. It also carries the setup section: when the user's account,
+token, board access or notifications have never been configured, that is the
+first job, not an error to route around — the steps to walk the user through
+are there, plain enough to read out one line at a time.
 
 ## When asked what the skills can do
 

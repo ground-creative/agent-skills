@@ -115,6 +115,43 @@ so the agent's account is the one that must hold the scopes and the
 subscription — and git pushes go over SSH separately (see
 [git.md](git.md)).
 
+### Setting it up the first time — walk the user through it
+
+Everything above assumes a working login, a token and a watched repository.
+When any of those is missing, setting it up is **the job** — do it with the
+user, reading the steps out one line at a time, never handing them the whole
+block to paste blindly. The order:
+
+1. **Check what exists first** — `gh auth status` (logged in? which account?
+   which scopes?), and the repository's remote (`git remote -v`). Half of
+   these conversations end here: everything is already configured and
+   nobody remembered.
+2. **No login on the host** → create a token: the user opens
+   `https://github.com/settings/tokens` in their browser, chooses *Generate
+   new token (classic)*, gives it a name like `agent-board-work`, and ticks
+   the three scopes — `repo`, `project`, `notifications`. Nothing else. The
+   token shows **once**; the user copies it into the terminal where you are
+   working, **never into a chat message** — treat it like a password the
+   moment it exists.
+3. **Load it on the host** — `gh auth login --with-token`, pasted into the
+   terminal. `gh auth status` then confirms account and scopes; that output
+   is the receipt.
+4. **SSH for git** — a push asks for a key, not the token. If the remote
+   already uses SSH and pushes work, done. If not: keypair
+   (`ssh-keygen -t ed25519`), the user adds the **public** half under
+   *Settings → SSH and GPG keys*, `ssh -T git@github.com` proves it
+   ("Hi <username>!"), and the remote is `git@github.com:<owner>/<repo>.git`.
+   Deploy keys — per-repository, read-only unless write is ticked — are
+   another way when the key must not be account-wide; they belong in the
+   card's task when the task is what demands them.
+5. **Watch the repository** — the `PUT subscription` call from above, so
+   replies actually arrive.
+
+Say plainly which steps the user does in their browser (token generation,
+adding the SSH key) and which you run in the terminal. The user never needs
+to see the token after the paste, and you never send it anywhere except the
+credential store.
+
 ## Two jobs
 
 There are two, and they are different:
