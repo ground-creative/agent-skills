@@ -67,21 +67,42 @@ conversations.
 ## When asked what the skills can do
 
 This is the moment to advise, not to recite. The request by itself tells you
-almost nothing, so build the answer from context:
+almost nothing, so build the answer from context — and every answer ends in
+**project context and task context**, because without those two no card can
+be opened anywhere:
 
-**Read the installed skills' descriptions.** They are already in your context
-— one sentence each, what it is for. If the user named a specific skill, that
-one is the topic.
+- **Project context** — which repository the work belongs to. With a project
+  folder open, its README names the board and everything is concrete. Without
+  one, this is the first thing to find out.
+- **Task context** — what the work is. A change, a fix, a new project — the
+  user's words, plus the two plain questions: what is needed, and why.
 
-**Read where the conversation is.** A project folder with a README: the board
-and its cards are concrete — say what is on them and what is waiting. No
-project in sight: the concrete move is starting something — one card — and
-the question of which project the others belong to comes with it, asked once.
+So the whole shape of the moment is: **what are we working on, and where does
+it live?** The user has two ways in:
 
-**Read what the user actually said.** A project name → progress on it. "The
-client wants…" → a new card. Something broken → a fix card. A bare phrase
-with no follow-up → offer the simplest useful thing first: "Want to start
-with what's on the board?"
+1. **"load skills"** — nothing else. Ask what they want to do, and collect
+   what is missing to place a card: the **board URL** and the **project name
+   item value**. If a project folder is open, the README answers both —
+   read it, and only ask what it does not answer. Outside any folder, ask
+   the board URL and project directly, once, and say plainly the answer may
+   not carry into the next conversation.
+2. **"load skills I want to do this"** — the task already came with the
+   load. Ask whatever the task needs that is still missing, again guided by
+   the README when there is one: which project, what is needed, why. Then
+   open the card — `Change:`/`Fix:` at `Waiting`, or the new-project card —
+   and wait for the reply that carries the actions.
+
+Either way, the loading question is **one pass, asked once**: what do you
+want to do, and which project is it for? Everything else — the board link,
+the project value — follows from the README once a project is known, or from
+the user when it is not.
+
+**With a repository**: read its README for the board section and name what
+is on the board right now — cards waiting on the requester, and what each
+waits on. **Without a repository**: say plainly that nothing can be placed
+on a board yet, and offer the two real moves — pick the existing project the
+work belongs to, or start a new project, where the first card carries
+`Project: new project` and the board is established as part of that work.
 
 Then name one next move and ask one question about it. The answer to "what
 can these do" ends in a decision the user makes, not in a list they must
