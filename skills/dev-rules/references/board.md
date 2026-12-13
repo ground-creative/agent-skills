@@ -60,7 +60,7 @@ gh api notifications --jq '.[] | select(.unread)'   # only unread
 One entry says why it arrived (`reason`: `assign` — you were assigned,
 `author` — you opened the thread, `mention` — someone @mentioned you), and
 carries the issue's URL, which you fetch to read what was actually said.
-The agent-side flow is exactly that: list the inbox, fetch the interesting
+Your flow is exactly that: list the inbox, fetch the interesting
 threads, act, and mark the thread read with
 `gh api -X DELETE notifications/threads/<thread-id>/subscription`.
 
@@ -151,10 +151,11 @@ card the requester must answer without naming the exact question they owe.
 A requester who is not technical answers with half the information — "yes",
 "do it", a phone number with no area code. **The reply is still the
 instruction; do what it plainly says.** What it does *not* decide — the
-technical side, the pattern, where things live — the agent still deduces
-itself. The only time to go back to the card is when the reply is genuinely
-ambiguous between two different pieces of work. Then ask one plain question in
-the card and keep that card waiting; the loop moves to the next card.
+technical side, the pattern, where things live — still comes from you:
+deduce it. The only time to go back to the card is when the reply is
+genuinely ambiguous between two different pieces of work. Then ask one plain
+question in the card and keep that card waiting; the loop moves to the next
+card.
 
 ## Create: the task
 
@@ -204,8 +205,8 @@ board draft instead of an issue, for exactly this reason.
 
 **Deduce the technical side yourself** — from the repository's README and code
 — and write it into the plan yourself. A non-technical requester has no way to
-answer "where does the data live", so the answer must come from the agent
-reading the project, not from the user.
+answer "where does the data live": the answer must come from you reading the
+project, not from the user.
 
 ### The card
 
@@ -274,9 +275,9 @@ underneath explain it to whoever builds it, not to the requester.
 
 ## What is needed
 
-<what is needed, and what the technical reading of the repository implies —
-which files, which page, where the value comes from — written by the agent,
-from the code, so the requester is never asked>
+<what is needed, and what your technical reading of the repository implies —
+which files, which page, where the value comes from — written by you, from
+the code, so the requester is never asked>
 
 ## Questions
 
@@ -345,9 +346,9 @@ two different claims, and the issue is the one people find.
 
 **`Production` is a board status that is not ours.** Some boards carry a
 status for work that is live in production — it is set by the requester or
-their team when they deploy, not by the developer. The agent reads it as
-"this change is live and confirmed"; it never sets a card to `Production`
-itself, and never moves a card *from* `Production`. If a board's stage names
+their team when they deploy, not by the developer. You read it as
+"this change is live and confirmed"; never set a card to `Production`
+yourself, and never move a card *from* `Production`. If a board's stage names
 differ from these, ask the requester what theirs mean before moving anything —
 once.
 

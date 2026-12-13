@@ -17,8 +17,8 @@ the flow, and what happens after the reply, is in
 
 ## The one question, before the task
 
-New projects need a **pattern** — a shape the agent copies rather than invents.
-Two things to find out, and the agent finds the second mostly by itself:
+New projects need a **pattern** — a shape you copy rather than invent.
+Two things to find out, and you find the second mostly by yourself:
 
 1. **What is this, in the requester's words?** One sentence of what somebody
    does with it. That is the only thing you ask.
@@ -64,7 +64,7 @@ matter for a new project:
   them. These block a launch.
 
 Everything else — the stack, the directory layout, the checks — is deduced from
-the pattern and written down by the agent, not asked of the requester.
+the pattern and written down by you, not asked of the requester.
 
 ## The skeleton every pattern produces
 
