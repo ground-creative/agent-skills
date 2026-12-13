@@ -129,13 +129,17 @@ block to paste blindly. The order:
 2. **No login on the host** → create a token: the user opens
    `https://github.com/settings/tokens` in their browser, chooses *Generate
    new token (classic)*, gives it a name like `agent-board-work`, and ticks
-   the three scopes — `repo`, `project`, `notifications`. Nothing else. The
-   token shows **once**; the user copies it into the terminal where you are
-   working, **never into a chat message** — treat it like a password the
-   moment it exists.
+   the three scopes — `repo`, `project`, `notifications`. Nothing else —
+   and **none of the `org:` family even for an organisation's board**: the
+   `project` scope already reads and writes org projects, and the flow never
+   touches org or team membership, never manages runners. An `admin:org`
+   token is full control of the organisation — membership included — and no
+   card workflow justifies carrying that.
 3. **Load it on the host** — `gh auth login --with-token`, pasted into the
    terminal. `gh auth status` then confirms account and scopes; that output
-   is the receipt.
+   is the receipt. The token displays only once at creation; paste it
+   straight into the terminal, never into a chat message — treat it like a
+   password the moment it exists.
 4. **SSH for git** — a push asks for a key, not the token. If the remote
    already uses SSH and pushes work, done. If not: keypair
    (`ssh-keygen -t ed25519`), the user adds the **public** half under
