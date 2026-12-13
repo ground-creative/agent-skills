@@ -112,16 +112,16 @@ terminal), token scopes, expiry, renewal, the expiry reminder, and SSH —
 nothing about the board loop lives there, and nothing about setup lives
 here.
 
-## Views — for the humans; you do not use them
+## The two queries — the executable form of checking the board
 
-A board can carry saved views — named filters over the same cards, made by
-the team for its own roles. **Views are for people; you read the cards
-through the API, which never applies a view filter** — your calls see every
-card in every status, so views change nothing in your work.
+An agent cannot read saved views — they exist only inside the board UI's
+state, which no API call exposes — and does not need to: the API reads
+every card in every status, and filtering happens in the query itself.
+Two queries cover the whole job. Their parameters come from the board's
+README section; the first check of every session runs the first query,
+never from conversation memory and never from the notification inbox.
 
-What you *can* reuse is what a view **stands for**: its filter, translated
-against the API. That is the triage query — the executable version of
-"check the cards assigned to me":
+### The triage query — "which cards are mine to act on?"
 
 ```bash
 gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 10) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name } } } content { ... on Issue { number title assignees(first: 5) { nodes { login } } status { name } state comments(last: 5) { nodes { author { login } createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(.content.state == "OPEN") | select([.fieldValues.nodes[].name] | index("Todo") or index("In Progress") or index("Requires followup") or index("In Review")) | {n: .content.number, board: ([.fieldValues.nodes[].name] | map(select(. != null))), issueStatus: .content.status.name, last: (if (.content.comments.nodes | length) > 0 then (.content.comments.nodes | last | {by: .author.login, at: .createdAt}) else null end)}]'
@@ -157,7 +157,7 @@ before running the query the first time on a new board, read the README, and
 if the stage names there differ from these, correct this list to name that
 board's stages, never the other way round.
 
-### The second query — for asked-about cards, in everyday work
+### The lookup query — "what is happening on card N?"
 
 The triage query answers "what is mine?". The other half of everyday work is
 **"check card N for me", "what's happening on the prices fix?"** — a named
@@ -179,13 +179,28 @@ yours, it's at `Waiting` for the requester"*. Keep both in muscle memory;
 neither needs the board UI.
 
 One rule for reading either result: the two sources of state on a card
-behave differently, and org repos keep them apart. **Board status is always
-live for you to read and, on your own repo, to change. The issue's
-`state` field (open/closed) may lag the board on someone else's repository**
-— closure there is the repository owner's act, not yours. So when both are
-shown, board status is the workflow's truth; issue state is what the person
+behave differently. **Board status is always live for you to read and set;
+the issue's `state` field (open/closed) may lag the board** — closure is
+the repository owner's act, even when the work runs under your account.
+So board status is the workflow's truth; issue state is what the person
 looking at the issue alone sees. Report the board status; mention issue
-state only when they disagree (the drift case below).
+state only when they disagree (the drift case above).
+
+### Views — the human-side counterpart you cannot read
+
+The team's board may carry **saved views** — named filters over the same
+cards, built in the UI for its people. **You never read a view and never
+need to**: no API exposes their definitions, and the triage query above is
+your equivalent of the one view that matters here — a view saved as
+`assignee:@me -status:Done` stands for exactly that query, nothing more.
+
+Two sentences of view knowledge still earn their place. **One:** when the
+user cannot find a card — "where is my card gone?" — the likeliest cause
+is their view filtering it out while your queries still show it. Say what
+you see ("the card is there, in `Production`"), then tell them the fix is
+a view switch, not a missing card. **Two:** views are theirs to create and
+change — help them use what exists, never rename or reorganise their views
+yourself.
 
 When the user cannot find a card — "where is my card gone?", "X is not on
 the board" — remember first that you and they may be seeing different
@@ -287,6 +302,12 @@ right work:
    bakery site's repository, `bakery-owner/bakery-site`"* — and ask once for
    a yes. Wrong-repo issues are expensive to unwind and invisible until
    someone else finds them.
+
+   Worked example from the wild: the ask was "create a site for my new
+   business", the folder was eventually named as `businessinsiam.com` — and
+   that folder's README (its board section exists for exactly this) fixed
+   the pair: issues to `Dangerson77/BiS-Website`, cards carrying
+   `Project: BIS Website`, although the user's own words said neither name.
 4. **If no repository is in sight at all**, see *the new-project case*
    below — or ask which project it belongs to, once, before anything is
    created.
