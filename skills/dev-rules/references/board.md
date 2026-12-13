@@ -136,16 +136,27 @@ block to paste blindly. The order:
    token is full control of the organisation — membership included — and no
    card workflow justifies carrying that.
    **How long it lasts, and renewal.** At creation the page asks for an
-   expiry: 7, 30 or 60 days by default — set **custom: 365 days**, or
-   *No expiration* if a prompt to refresh twice a year is not welcome (the
-   fine-grained token type caps at 1 year regardless). **There is no
-   renewal:** a token cannot be extended, so maintenance is one ceremony —
-   *generate a replacement with the same three scopes, load it with
+   expiry. **Short is the secure choice** — for a first setup, **30 days**:
+   the token is real money-shaped power over the account's repositories, and
+   a leaked one that expires in a month heals itself. A **365-day token is
+   the deliberate trade once the workflow has lived a month and nothing
+   misfired** — fewer expiries, at the price of a longer window if it
+   leaks; treat a choice beyond that (including *No expiration*) as what it
+   is: convenience bought with an unhealing leak window, justified only for
+   a machine that is never shared and never breached. Whichever you pick,
+   write the date on the card or set a reminder — long-lived tokens die of
+   neglect, not of expiry.
+   **There is no renewal:** a token cannot be extended, so maintenance is
+   one ceremony, identical whichever expiry you chose — *generate a
+   replacement with the same three scopes, load it with
    `gh auth login --with-token`, delete the old entry under the token list
-   on the same settings page*. The host's credential store remembers it in
-   between; the only maintenance event anyone ever sees is `gh auth status`
-   printing **expired** months later, which is also the detector that starts
-   the ceremony.
+   on the same settings page (and tick the revocation box offered at
+   expiry, or revoke manually)*. The host's credential store remembers the
+   token in between; the only maintenance event anyone ever sees is
+   `gh auth status` printing **expired** months later, which is also the
+   detector that starts the ceremony. A token that was compromised — or
+   that a terminal history captured — does not wait for expiry: revoke it
+   on the same page immediately and run the ceremony now.
 3. **Load it on the host** — `gh auth login --with-token`, pasted into the
    terminal. `gh auth status` then confirms account and scopes; that output
    is the receipt. The token displays only once at creation; paste it
