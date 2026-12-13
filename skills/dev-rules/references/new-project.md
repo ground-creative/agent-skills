@@ -6,7 +6,31 @@ is the asking, then the skeleton the answers produce.
 The failure this prevents is building something well that should not have been
 built that way: a structure invented on the spot, a value typed in two places, a
 language chosen because it was first in mind.
+## The order of the whole thing
 
+A new project is the one kind of work that always needs a card. The card is
+what carries the plan and the approval; see [board.md](board.md) for what a
+card is and how it moves.
+
+1. **The repository does not exist yet.** It has to, because the plan lives in
+   the repository's issue tracker and the card is an issue in it. Ask who
+   creates it and under which account — a repository is owned by a person or
+   an organisation, and that is their decision, not yours.
+2. **Clone it** once it exists. A new repository has no `dev` branch and no
+   README. Both are created in the same first change — see [git.md](git.md).
+3. **The README names the board**, under *Where the work is planned*. If it
+   does not, ask which board, then write it down once.
+4. **Ask the questions** below, one at a time, and write the answers down.
+5. **Write the plan.** What the project is for and what it must achieve. Not
+   how it will be built — see [board.md](board.md).
+6. **Create the card** as an issue in the new repository, with the plan in the
+   body, and every column set. `Status: Waiting`, assigned to whoever asked
+   for it.
+7. **Wait for approval.** The reviewer approves it or asks for changes, and
+   says so in the card. Until then, nothing is built.
+
+The repository is created before the plan, because the plan lives in it. The
+plan is written before the work, because the work is the expensive part.
 ## Ask first, in this order
 
 Do not begin until there is an answer to each. An answer you cannot get is itself

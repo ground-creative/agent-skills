@@ -90,6 +90,11 @@ Into `dev`, not `main`. The description carries four things:
 One topic per pull request. An unrelated bug you noticed goes in its own change,
 raised separately — not bundled here.
 
+**The pull request names the card it belongs to** — `Closes #N` in the
+description. GitHub then shows the pull request on that card, and the card on
+the pull request. The card holds the plan; the pull request holds the change;
+one line joins them. See [board.md](board.md).
+
 ## When a merge or rebase conflict happens
 
 Update first; the conflict is usually older than it looks:
@@ -119,9 +124,9 @@ git commit -am "WIP: <topic> — blocked on merge conflict"
 git push -u origin conflict/<short-topic>
 ```
 
-Open an issue naming that branch and the conflicted paths, and stop. The work is
+Create a card naming that branch and the conflicted paths, and stop. The work is
 safe on the remote, the conflict is described, and someone who knows the code
-decides.
+decides. See [board.md](board.md) for how a card is made.
 
 ## Never
 

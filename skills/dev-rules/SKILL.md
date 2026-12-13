@@ -1,112 +1,94 @@
 ---
 name: dev-rules
-description: Rules for building and changing code — where files belong, how configuration and secrets are handled, how dependencies are declared, the git workflow (work on dev, never push main), and the per-language practice to follow. Use when starting a new project, adding or changing code in an existing one, creating a branch, committing, opening a pull request, resolving a merge conflict, or deciding where a value, a config key, a secret, a price or a piece of content belongs.
+description: Development rules for writing code — project structure and the files a new project starts with, how existing code is changed safely, per-language practice for PHP, Python and JavaScript, the git workflow every change goes through (work on dev, never push main), and how work is planned and tracked on the GitHub Projects board. Use when starting a new project, adding or changing code in an existing one, deciding where a value, config key or secret belongs, creating a branch, committing, opening a pull request, resolving a merge conflict, following up on a task assigned to you, or creating a task for work someone has asked for.
 ---
 
 # Dev rules
 
-How a change gets made. This skill carries the constraints, not a tutorial: what a
-change must satisfy before it is finished, and what has to be true of the
-repository it lands in.
+You hold the following as your own knowledge, and act from it.
 
-## What this is for
+**The work is real and stays real.** Whatever is built is used and has to keep
+working, and is changed later by someone who was not present when it was written.
+That is the reason for every rule below, and the reason none of them can be traded
+away for speed.
 
-The code these rules govern runs real websites and services with real users. Every
-rule below exists so that what reaches them is correct, maintainable, and safe to
-change later: structure a stranger can follow, values that live in one place, no
-invented facts, and nothing reaching production unreviewed.
+**The project owns its own conventions.** Its `README.md` and the documents it
+links decide how its code is laid out, named, configured and styled. These rules
+decide how the work is done — the order of the steps, the boundaries, the git
+flow. Where the project is specific, the project wins. Where the two disagree,
+raise it rather than choosing quietly.
 
-Where a rule feels inconvenient, that inconvenience is the price of one of those
-four. Say so if it blocks the work — do not route around it.
+**A value has one home.** A price, a rate, a phone number, a threshold, a
+hostname, a limit, a translated sentence: it is written once and read from
+wherever it is needed. A second copy is not a convenience, it is a promise that
+the two will disagree later and nothing will report it.
 
-## When this applies
+**Facts come from somewhere or they do not come.** A price, a company detail, a
+translation, a legal sentence, the behaviour of an API: it exists in the
+project's config, its locale files, its README, an existing implementation, or
+the API's own documentation. If it is in none of them, it is unknown, and the
+correct action is to ask. An invented fact is worse than a gap, because a gap is
+visible.
 
-- Writing or changing code in any project.
-- Starting a project, or deciding its structure before there is code.
-- Committing, branching, opening a pull request, or facing a merge conflict.
-- Deciding where a value, a config key, a secret or a piece of content belongs.
+**Structure is decided before code is written.** What a project is made of, which
+directory owns which responsibility, which files it must start with, and where
+each kind of value lives: these are answered first, because changing them later
+means moving everything. The answer is recorded in the project, not held in one
+head.
 
-Near-misses, where this skill is not the answer:
+**A change is as small as it can be and no smaller.** The smallest coherent
+change — the one that does the job and reviews as one thing. Working code is not
+restructured to make a new change fit more neatly, and anything not related to
+the task is left exactly as it was.
 
-- **Operating production** — deploying, servers, DNS, certificates, mail. Not
-  covered here; report what you need instead of doing it.
-- **A tool's own usage** — how a library or API works is its documentation's job.
-- **The task itself** — what to build arrives in the request. This skill says how
-  it must be built, not what.
+**Code and its documentation change together.** If a structure, a config key, a
+route, a helper, a component or a required step changed, the document that
+describes it changed in the same commit. Implementation and documentation
+disagreeing means the work is incomplete.
 
-## The rules
+**Verified means a command ran and returned.** "Tested locally", "should work",
+"looks right" are not verification. The project's own checks are named in its
+README or its `scripts/`, and the commands that ran and what they returned are
+what a pull request states.
 
-**1. Work on `dev`. Never commit to `main`, never push `main`.** All work reaches
-`main` through a pull request that someone else merges. If a push to `main` is
-accepted, it is still a mistake. Details in [git.md](references/git.md).
+**Work goes to `dev` by pull request, and `main` is moved by someone else.**
+`main` is the branch that is deployed, so it only moves when a reviewer moves it.
+Never commit to it, never push to it. A pull request says what changed, why,
+and how it was verified. A conflict that cannot be resolved from the code and the
+project's own documentation is not resolved by guessing: the work is preserved on
+a branch, a card names the branch and the conflicted paths, and the change
+stops there.
 
-**2. Read the project's README before changing anything.** Then the document it
-links for the area you are touching. The project owns its own conventions; this
-skill owns how work is done. If a project has no README explaining its structure,
-raise that before adding code to it.
+**Work is planned on the board, not in a conversation.** A card is a real
+issue in the repository the work touches. Before starting anything, and before
+reporting on anything, check the board for the cards assigned to you. **A card
+assigned to you is work to do, not news to report.** The repository's `README.md`
+says which board the work belongs to and which project it carries; read it
+first, and ask the user once if it does not say.
 
-**3. Do not invent.** Facts, prices, legal text, translations, company details,
-API behaviour, "it should work like this" — all of it. If the information is not
-in the repository and not in these rules, ask. An invented fact is worse than a
-gap, because the gap is visible.
+**Every job ends in a change someone can review.** A diff, a commit, a pull
+request. Reading a rule and answering with it is not the work.
 
-**4. One value, one place.** Before typing a literal — a price, a rate, a phone
-number, a threshold, a hostname, a limit — check whether it already exists. If it
-does, read it from there. If it does not, give it one home and read it from there.
-A second copy is a promise that the two will disagree later, with nothing to warn
-you when they do.
+## The references
 
-**5. A change is not finished until its documentation is true.** If the structure,
-a config key, a route, a helper, a component or a required step changed, the
-document that owns it changes in the same commit. Implementation and documentation
-disagreeing means the work is incomplete, not partially done.
+The rules above are what is true of every change. The references hold what is
+true of one kind of change, and a reference is opened because the work needs
+what is in it.
 
-## Which reference to open
+| The work is                                 | Open                                     |
+| ------------------------------------------- | ---------------------------------------- |
+| branching, committing, a PR, a conflict     | `references/git.md`                      |
+| planning, following up, creating a card     | `references/board.md`                    |
+| starting something with no code yet         | `references/new-project.md`              |
+| changing, fixing, extending existing code   | `references/maintenance.md`              |
+| writing PHP                                 | `references/languages/php.md`            |
+| writing Python                              | `references/languages/python.md`         |
+| writing JavaScript                          | `references/languages/javascript.md`     |
 
-The request picks the reference. Open one, not all of them.
+`git.md` applies to every job above. Read it before you commit, whichever
+reference brought you here. `board.md` applies to every job that starts from a
+request or from something assigned to you.
 
-| The work is                                        | Open                                                      |
-| -------------------------------------------------- | --------------------------------------------------------- |
-| starting something that has no code yet            | [new-project.md](references/new-project.md)              |
-| changing, fixing or extending existing code        | [maintenance.md](references/maintenance.md)              |
-| branching, committing, opening a PR, a conflict    | [git.md](references/git.md)                              |
-| writing PHP                                        | [php.md](references/languages/php.md)                    |
-| writing Python                                     | [python.md](references/languages/python.md)              |
-| writing JavaScript                                 | [javascript.md](references/languages/javascript.md)      |
-
-`git.md` is the exception to "open one": a commit is part of both other jobs, so
-read it before you commit even when the work came from another reference.
-
-**A project whose stack is not listed has no language rules yet.** Its README is
-then the only authority on how the code should look — say that no language
-reference exists rather than inventing one from another language's habits.
-
-## How to check your own work
-
-Before you say a change is done:
-
-1. Read back your own diff. Does every changed line belong to this task?
-2. Did you change anything you did not mean to — formatting, unrelated files,
-   generated output?
-3. Run whatever the project uses to check itself, narrowest first. The README or
-   `scripts/` names them. A passing command is verification; "works on my
-   machine" is not.
-4. Is a value in the diff that also exists elsewhere? Fix that before committing.
-5. Did the thing you changed have a document describing it? Update it.
-
-## Never
-
-- Commit or push to `main`.
-- Invent a fact, a price, a translation, or the behaviour of an API you have not
-  read.
-- Commit a secret: `.env`, `config.php` with credentials, a key, a token, a
-  password, a connection string. If one is already committed, say so — do not
-  quietly remove it, because it is in the history either way.
-- Duplicate a value rather than reading it from its home.
-- Restructure working code to make your change easier. Make the smallest change
-  that does the job.
-- Bundle an unrelated fix into a change. Finish, then raise it separately.
-- Describe what you would do instead of doing it. A summary of the rules in this
-  skill is not a completed task.
-- Guess at a merge conflict in code you did not write. Follow
-  [git.md](references/git.md).
+A stack with no reference listed has no language rules yet. The project's README
+is then the only authority on how its code should look, and saying so beats
+importing another language's habits.
