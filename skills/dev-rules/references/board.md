@@ -138,10 +138,24 @@ block to paste blindly. The order:
    starts returning 401, and `gh auth status` is where that shows. So the
    reminder is manufactured, twice: once in the token's name, once as a
    short reply on the board's first card — *"Setup note: token expires on
-   13 Mar; replacement is the three moves in this card's comments."* The
-   agent reads that note on every progress check of the project and **warns
-   the user one week before the date** — that spoken warning is the
-   notification, because GitHub sends none.
+   13 Mar; replacement is the three moves in this card's comments."*
+   **How the agent knows when to warn** — from information it already
+   touches, in two places, not from memory:
+   - **The token's name carries the date.** On any board visit, list the
+     token settings via the API is not needed — the name is repeated in the
+     setup note, and the note is what the agent reads: it is a comment on
+     the project's first card, and progress checks read the cards. When
+     today's date (from the host) is within seven days of the date in that
+     note, the warning is spoken: *"Heads up: the board token expires on 13
+     March — three moves to replace it, now or on the day?"*
+   - **The second, independent check is mechanical**: `gh auth status`
+     prints the token's scopes, and the API answers silently after death.
+     When a board or repo call fails with 401 while the card said the token
+     was fine, the failure *is* the reminder — say so and start the
+     replacement moves.
+   The warning is the agent speaking, because GitHub sends none; and if the
+   date has passed silently, the 401 arrives first, and the same three moves
+   follow from that.
 3. **Load it on the host** — `gh auth login --with-token`, pasted into the
    terminal. `gh auth status` then confirms account and scopes; that output
    is the receipt. The token displays only once at creation; paste it
