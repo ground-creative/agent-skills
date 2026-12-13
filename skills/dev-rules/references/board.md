@@ -97,24 +97,18 @@ here.
 
 ## Views — for the humans; you do not use them
 
-A board can carry several saved views (`Devops`, `Developer`, anything the
-team adds), each just a filter over the same cards. **Views are for people;
-you read the cards through the API, which never applies a view filter** —
-your calls see every card in every status, so views change nothing in your
-work.
+A board can carry saved views — named filters over the same cards, made by
+the team for its own roles. **Views are for people; you read the cards
+through the API, which never applies a view filter** — your calls see every
+card in every status, so views change nothing in your work.
 
-When the user is unsure what they see — "where is my card gone?", "I don't
-find X on the board" — first find out which view they are looking at, then
-guide: the **`Developer` view filters out `Production`**, the **`Devops`
-view shows everything**. The fix is as easy as naming the view, not hunting
-a missing card: *"Production cards are hidden in your Developer view —
-switch to Devops and it is there."* If the user's view genuinely hides a
-card they need, tell them which view to switch to — views are theirs to
-choose, and one view per role is their decision, not yours to change.
-
-`Production` is the only status with a dedicated filtered view in common
-use; treat any other status as visible in every view unless a user says
-otherwise.
+When the user cannot find a card — "where is my card gone?", "X is not on
+the board" — remember first that you and they may be seeing different
+things: their view may filter out exactly that card while yours shows it.
+So say what you see ("the card is there, in `Production`"), then ask which
+view they are on and tell them how to switch — the fix is a view switch, not
+a missing card. Views are theirs to create and change; help them use what
+exists, never rename or reorganise their views for them.
 
 ## Two jobs
 
