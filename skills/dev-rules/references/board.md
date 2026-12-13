@@ -95,6 +95,27 @@ terminal), token scopes, expiry, renewal, the expiry reminder, and SSH —
 nothing about the board loop lives there, and nothing about setup lives
 here.
 
+## Views — for the humans; you do not use them
+
+A board can carry several saved views (`Devops`, `Developer`, anything the
+team adds), each just a filter over the same cards. **Views are for people;
+you read the cards through the API, which never applies a view filter** —
+your calls see every card in every status, so views change nothing in your
+work.
+
+When the user is unsure what they see — "where is my card gone?", "I don't
+find X on the board" — first find out which view they are looking at, then
+guide: the **`Developer` view filters out `Production`**, the **`Devops`
+view shows everything**. The fix is as easy as naming the view, not hunting
+a missing card: *"Production cards are hidden in your Developer view —
+switch to Devops and it is there."* If the user's view genuinely hides a
+card they need, tell them which view to switch to — views are theirs to
+choose, and one view per role is their decision, not yours to change.
+
+`Production` is the only status with a dedicated filtered view in common
+use; treat any other status as visible in every view unless a user says
+otherwise.
+
 ## Two jobs
 
 There are two, and they are different:
