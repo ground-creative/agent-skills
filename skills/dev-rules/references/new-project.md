@@ -69,7 +69,8 @@ Two answers that contradict: name both and ask which wins.
 ## Never
 
 - Write code before the reply on the card.
-- Ask the requester a technical question.
+- Ask the requester about a technology, structure, file, library, data
+  store, hosting choice, or who decides one.
 - Create the repository.
 - Invent a structure where an existing project's fits.
 - Add a database, an admin or a cache to a project with no dynamic content.

@@ -39,13 +39,19 @@ Ask, one question at a time:
 - Fix: what is broken, and what should it do instead?
 - Why: what should it do for them?
 
-Do not ask about architecture, data, where things live, how it is built or
-who approves what. Read the repository and code, and write the technical
-side on the card.
+A technical question names a technology, a structure, a file, a library,
+a data store or a hosting choice, or asks who decides one. Do not ask the
+requester one. Read the repository and code, decide the technical side
+yourself, and write it on the card.
+
+Write every question in words the requester used. Test each one: would
+someone who does not code answer it from what they want? If not, do not
+ask it.
 
 ## Never
 
-- Ask the requester a technical question.
+- Ask the requester a question that names a technology, structure, file,
+  library, data store or hosting choice.
 - Invent a fact — a price, a company detail, a legal sentence. Missing means
   ask.
 - Start a change before the reply is on the card.

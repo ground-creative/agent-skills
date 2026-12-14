@@ -140,13 +140,14 @@ Do follow-up before create.
 4. No repository anywhere: the new-project draft below, or ask once.
 5. Never create a repository to host an issue.
 
-- Ask the requester:
+- Ask the requester, one question at a time, in the words they used:
   - Change: what is needed?
   - Fix: what is broken, what should it do instead?
   - Why: what should it do for them?
-  - Anything unclear: one question at a time.
-- Do not ask about architecture, data, how it is built or who approves what.
-  Read the repository and code, and write the technical side on the card.
+  - Anything unclear.
+- Do not ask about a technology, structure, file, library, data store,
+  hosting choice, or who decides one. Read the repository and code, decide
+  the technical side yourself, and write it on the card.
 
 ### The card
 
@@ -248,7 +249,8 @@ there is no repository.
   user choosing it.
 - Work a card from a project the user did not name.
 - Work a card when the newest comment is your own.
-- Ask the requester a technical question, or who approves what.
+- Ask the requester about a technology, structure, file, library, data
+  store, hosting choice, or who decides one.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer without its open questions, or `Questions: none`.
 - Set `Priority`.
