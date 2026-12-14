@@ -1,7 +1,7 @@
 # Starting a new project
 
-A new project has no repository yet. Its card is the one allowed draft on the
-board, `Project: new project`, as in [board.md](board.md). Never create the
+A new project has no repository yet. Its card is a draft item on the board,
+`Project: New Project`, as in [board.md](board.md). Never create the
 repository yourself.
 
 ## Before the card

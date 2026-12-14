@@ -15,6 +15,8 @@
   open. Do not filter by assignee.
 - Treat a card as your turn when the newest comment on it is not yours. Do
   not use the board status to decide this.
+- Treat a draft item as yours when its `Project` is `Miscellaneous` and it is
+  assigned to you.
 
 ## Where the board is
 
@@ -56,6 +58,8 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 ```
 
 - Use the query with no filter to fetch the card wherever it sits.
+- For a draft item, read its body and its `updatedAt` time, not comments.
+  Treat it as your turn when its body changed since your last edit to it.
 - Report the board status. Mention the issue's open/closed state only when
   it differs from the board status.
 - If the board claims work and the issue is closed: note it once in the
@@ -154,8 +158,8 @@ Do follow-up before create.
 | Field | Value |
 | --- | --- |
 | Title | `Change:` / `Fix:` / `New project:` + the requester's words |
-| Repository | the one the work touches (drafts: none) |
-| Project | the README's value, or `new project` |
+| Repository | the one the work touches; none for a draft |
+| Project | the README's value, `New Project`, or `Miscellaneous` |
 | Status | `Waiting` |
 | Priority | empty |
 | Assignee | **the person talking to you** |
@@ -217,15 +221,21 @@ _Waiting. Your reply on this card is what gets done; work starts when it
 arrives._
 ```
 
-### No repository — the new-project draft
+### No repository — draft items
 
-1. Create a draft item on the board: `Project: new project`, the full card
-   body, assignee the person talking to you.
+A draft item is a card with no issue. It has no comment thread. Use drafts for two kinds of request only:
+
+| `Project` value | Use for |
+| --- | --- |
+| `New Project` | work that will get its own repository |
+| `Miscellaneous` | anything else with no project: a note, a question, a request about the developer's setup |
+
+1. Create a draft item on the board with the `Project` value from the table: a title, the full card body, assignee the person talking to you.
 2. Leave it at `Waiting` until the requester replies.
-3. Treat the requester's reply as the instruction.
-4. Wait for the reviewer to create the repository.
-5. Convert the draft into an issue in that repository, carrying the plan
-   and the answers.
+3. The requester answers by editing the draft's body. Read the body, not comments.
+4. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
+5. For `Miscellaneous`: do what the body says, then write your answer into the body, under a heading `## Answer`. Leave the draft on the board.
+6. When the requester's answer leaves a question open, edit the body's `## Questions` list to the questions still open.
 
 ### What says what, not how
 
