@@ -3,7 +3,7 @@
 Work is planned on a projects board and done in repositories. A card holds
 the plan; its issue holds the work.
 
-**Turns**
+## Turns
 
 | Board status | Issue status | Whose turn |
 | --- | --- | --- |
@@ -12,12 +12,10 @@ the plan; its issue holds the work.
 | `In Review` | `In review` | the requester |
 | `Done`, `Production` | — | the requester only |
 
-**Your cards** = on your board, `Project` = the value the README names, issue
-open. Filter by `Project`, never by assignee — cards are assigned to the
-requester. A card on another project is not yours, whatever is said on it.
-
-**Your turn** = the newest comment on your card is not yours. Board status
-does not decide it; a requester's reply under any status is your turn.
+- Find your cards by `Project` — the value the README names — with the issue
+  open. Do not filter by assignee: cards are assigned to the requester.
+- Treat a card as your turn when the newest comment on it is not yours.
+  Do not use the board status to decide this.
 
 ## Where the board is
 
@@ -34,9 +32,8 @@ does not decide it; a requester's reply under any status is your turn.
 
 ## Check the board
 
-Every check — "check the board", "any activity", follow-up work, progress
-reports — starts with the triage query. Not conversation memory, not the
-notification inbox.
+Start every board check, follow-up and progress report with the triage
+query. Do not work from conversation memory or the notification inbox.
 
 ### Triage query — "which of my cards is it my turn on?"
 
@@ -47,9 +44,8 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
   `Project` value; `<me>` from `gh auth status`. Paginate with `endCursor`
   while `hasNextPage`.
-- One project per run: the `<project>` of the repository you are in. Never
-  sweep other projects' cards from this query — another project is another
-  repository, and you switch only when the user names it.
+- Set `<project>` to the repository you are in. Do not query another
+  project's cards. Switch only when the user names it.
 - Returns that project's cards whose newest comment is not yours — your
   turns.
 - Stage names differ on another board: correct the status list to that
@@ -94,58 +90,46 @@ card: run lookup, report what it shows.
 
 | | Follow up | Create |
 | --- | --- | --- |
-| Trigger | your turn on a card | someone asks for something |
-| Action | do the reply, answer, hand back | ask plain questions, place the card, wait |
+| When | a card is your turn | the user asks for something |
+| Do | the loop below | the sections under *Create: the task* |
 
-Follow up first.
+Do follow-up before create.
 
 ## Follow up: the loop
 
-Run triage. It returns every card that is your turn, across the board. Then
-**one card at a time** — never two open, never a batch.
-
-1. Pick one card. Order: `Priority` first — High, Medium, Low, empty last —
-   then the older reply. Never work more than one at once.
-2. Read the last comment. Never act from memory of the card.
-3. The reply is the instruction; do what it plainly says. Ambiguous: one
-   clarifying question in the card, skip that card, take the next.
-4. Do the work — [maintenance.md](maintenance.md) for existing code,
-   [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
-   for every commit and PR. Work inside the repository the card belongs to;
-   read its README first.
-5. Answer in the card:
-   - what you did;
-   - how you verified it;
-   - the questions still open, numbered as on the card — or `Questions: none`.
-6. Set both statuses — board and issue — then ask the user which card to take
-   next, recommending the next in the order above.
-   Answered, no questions open → `In Review` / `In review`.
-   Answered, questions open → `Waiting` / `Todo`.
-   Work unfinished → `In Progress` / `In progress`.
-
-Never move to a second card on your own. Never start a card from a different
-project without the user naming it — each project is its own repository and
-its own README, and switching means switching repositories.
+1. Run triage.
+2. If it returns no card, stop: nothing is your turn. Report that.
+3. If it returns more than one card, list them — number, title, priority, date
+   of the reply — recommend the first by `Priority` (High, Medium, Low, empty
+   last), then the older reply, and wait for the user to choose.
+4. Work the chosen card only:
+   1. Read the last comment. Never act from memory of the card.
+   2. Do what the reply plainly says. Ambiguous: ask one clarifying question
+      in the card, then go to step 5.
+   3. Do the work — [maintenance.md](maintenance.md) for existing code,
+      [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
+      for every commit and PR. Read that repository's README first.
+5. Answer in the card: what you did, how you verified it, and the questions
+   still open numbered as on the card — or `Questions: none`.
+6. Set both statuses:
+   - answered, no questions open → `In Review` / `In review`;
+   - answered, questions open → `Waiting` / `Todo`;
+   - work unfinished → `In Progress` / `In progress`.
+7. Go to step 1.
 
 ### Progress check
 
-A reading job, never a doing job.
-
-| Ask | Report |
-| --- | --- |
-| one project | its cards that are your turns, in the loop's order; state, whose turn, and your recommended first pick |
-| one card | its story: the task, the last reply, what is open |
-
-Table or short list, plain words: card, state, who acts next. Name the exact
-reply the requester owes on each card waiting on them. With more than one
-turn, recommend one card and wait for the user to choose.
+1. Run triage.
+2. List each card it returns: number, title, state, whose turn, the reply the
+   requester owes.
+3. Recommend the first card as in the loop's step 3. Do not start it until
+   the user chooses.
 
 ### Thin replies
 
-"Yes", "do it", half a phone number — still the instruction; do what it
-plainly says. The technical side is yours to deduce from the repository and
-code. Genuinely ambiguous between two different works: one question in the
-card, that card waits, the loop moves to the next.
+"Yes", "do it", half a phone number: do what the reply plainly says; deduce
+the technical side from the repository and code. Ambiguous between two
+different works: ask one question in the card.
 
 ## Create: the task
 
