@@ -1,12 +1,25 @@
 # Git
 
-## Before any work
+Three branches, three roles:
+
+| Branch | Who | What |
+| --- | --- | --- |
+| feature branch, from `dev` | you | your change |
+| `dev` | you | your finished change joins it by pull request; a reviewer reviews and merges |
+| `main` | reviewer | merged from `dev` after review; deployed to production |
+
+- You work on `dev` or a branch from it. You never commit to, push or merge
+  `main`, and you never merge a pull request.
+- You make the change, verify it, and open the pull request into `dev`. The
+  reviewer merges it, and later merges `dev` into `main` for release.
+- Use this file for every git job in a repository, before any commit or
+  push. Do not use it for board work.## Before any work
 
 1. Use SSH for the remote:
    `git remote set-url origin git@github.com:<owner>/<repo>.git`
 2. Use the remote and keys the card's task names, exactly. Note any remote
    change on the card.
-3. Switch to `dev` and update it:
+3. Work on `dev`, or on a branch from it. Never work on `main`. Update first:
    `git switch dev && git pull --ff-only`
 4. For a large change or one that needs review before it joins `dev`, branch:
    `git switch -c fix/<name>` — prefix `fix/`, `feat/` or `chore/`, named for

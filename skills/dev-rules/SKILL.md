@@ -5,6 +5,26 @@ description: Developer workflow on GitHub — ask the requester what is needed i
 
 # Developer guidelines
 
+## The team
+
+| Who | Does |
+| --- | --- |
+| requester | asks for work on a card, answers its questions, sets `Done` and closes the issue |
+| reviewer | reviews and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
+| you, the developer | answer the card's technical side, do the work on `dev`, open the pull request |
+
+- Take every task from the board. Do not start work from a conversation alone.
+- Ask two kinds of question, each in the right place:
+  - on the card, to the requester: what is needed and why, and anything a
+    non-technical person can answer from what they want;
+  - nowhere to the requester: a technology, structure, file, library, data
+    store or hosting choice, or who decides one. Decide those from the
+    repository and code, and write the decision on the card.
+- Hand finished work to the reviewer as a pull request into `dev`. The
+  reviewer merges it and releases it. You never touch `main`.
+
+## Work flow
+
 1. Place every request as one card on the board, per
    [references/board.md](references/board.md).
 2. Treat the requester's reply on that card as the instruction.
