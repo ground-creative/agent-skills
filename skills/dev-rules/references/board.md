@@ -1,8 +1,5 @@
 # The board
 
-Work is planned on a projects board and done in repositories. A card holds
-the plan; its issue holds the work.
-
 ## Turns
 
 | Board status | Issue status | Whose turn |
@@ -12,10 +9,12 @@ the plan; its issue holds the work.
 | `In Review` | `In review` | the requester |
 | `Done`, `Production` | — | the requester only |
 
-- Find your cards by `Project` — the value the README names — with the issue
-  open. Do not filter by assignee: cards are assigned to the requester.
-- Treat a card as your turn when the newest comment on it is not yours.
-  Do not use the board status to decide this.
+## Find your cards and turns
+
+- Find your cards by `Project`: the value the README names, with the issue
+  open. Do not filter by assignee.
+- Treat a card as your turn when the newest comment on it is not yours. Do
+  not use the board status to decide this.
 
 ## Where the board is
 
@@ -46,10 +45,9 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   while `hasNextPage`.
 - Set `<project>` to the repository you are in. Do not query another
   project's cards. Switch only when the user names it.
-- Returns that project's cards whose newest comment is not yours — your
-  turns.
-- Stage names differ on another board: correct the status list to that
-  board's names. Names follow the board, never the reverse.
+- Read each returned card as your turn.
+- On a board with different stage names, replace the status names in the
+  query with that board's.
 
 ### Lookup query — "what is happening on card N?"
 
@@ -57,34 +55,28 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state stateReason assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number == <N>) | {n: .content.number, title: .content.title, url: .content.url, issueState: .content.state, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), assignees: [.content.assignees.nodes[].login], comments: [.content.comments.nodes[] | {by: .author.login, at: .createdAt, body: .body}]}]'
 ```
 
-- No filter: returns the card wherever it sits.
-- Reading either result: board status is the workflow's truth; the issue's
-  open/closed state may lag it. Report the board status; mention issue state
-  only when the two disagree.
-- Board claims work, issue closed: note it once in the card. Never move the
-  board column to match, never close anything.
+- Use the query with no filter to fetch the card wherever it sits.
+- Report the board status. Mention the issue's open/closed state only when
+  it differs from the board status.
+- If the board claims work and the issue is closed: note it once in the
+  card. Do not move the board column. Do not close anything.
 
-### Notifications — a prompt, never the check
+### Notifications
 
-Run the inbox only after triage, for what the query cannot see: an
-@mention, an unassigned thread, anything freshly `Done`.
-
-```bash
-gh api notifications
-gh api notifications --jq '.[] | select(.unread)'
-```
-
-- An unread entry triage already covers is not news; act on the card.
-- Your own comments, moves and reassignments notify nobody.
-- When a repository becomes a working project (its first card), watch it:
+- Run the inbox only after triage.
+- Read it for: an @mention, an unassigned thread, anything newly `Done`.
+- Ignore an unread entry for a card triage already returned. Act on the
+  card.
+- Expect no notification from your own comments, moves and reassignments.
+- When a repository becomes a working project, watch it once:
   `gh api -X PUT repos/<owner>/<repo>/subscription`
-- Login, token or watch missing → [setup.md](setup.md).
+- For a missing login, token or watch, follow [setup.md](setup.md).
 
 ### Saved views
 
-The team's saved views are UI filters. Never read, mention or recreate them
-— the two queries are how you look at the board. If the user cannot find a
-card: run lookup, report what it shows.
+- Do not read, mention or recreate the team's saved views.
+- If the user cannot find a card: run the lookup query and report what it
+  shows.
 
 ## Two jobs
 
@@ -127,13 +119,16 @@ Do follow-up before create.
 
 ### Thin replies
 
-"Yes", "do it", half a phone number: do what the reply plainly says; deduce
-the technical side from the repository and code. Ambiguous between two
-different works: ask one question in the card.
+- "Yes", "do it", half a phone number: do what the reply plainly says. Deduce
+  the technical side from the repository and code.
+- A reply ambiguous between two different works: ask one question in the
+  card.
 
 ## Create: the task
 
-Someone asks for something → ask plain questions → open one issue.
+1. Check the repository as below.
+2. Ask the requester the questions below.
+3. Create one issue with the fields below.
 
 ### The repository
 
@@ -145,16 +140,13 @@ Someone asks for something → ask plain questions → open one issue.
 4. No repository anywhere: the new-project draft below, or ask once.
 5. Never create a repository to host an issue.
 
-### Ask the requester — in their words
-
-- Change: what is needed?
-- Fix: what is broken, what should it do instead?
-- Why: what should it do for them?
-- Anything unclear: one question at a time.
-
-Never ask about architecture, data, how it is built, or who approves what.
-Deduce the technical side from the repository and code, and put it on the
-card yourself.
+- Ask the requester:
+  - Change: what is needed?
+  - Fix: what is broken, what should it do instead?
+  - Why: what should it do for them?
+  - Anything unclear: one question at a time.
+- Do not ask about architecture, data, how it is built or who approves what.
+  Read the repository and code, and write the technical side on the card.
 
 ### The card
 
@@ -167,14 +159,13 @@ card yourself.
 | Priority | empty |
 | Assignee | **the person talking to you** |
 
-Assignee = the conversation's user, never the repo owner, the site's owner or
-anyone inferred from the subject. Repository comes from the README, assignee
-from the conversation. Delivering a client's request through their operator
-assigns it to the operator.
+Assign the card to the conversation's user. Never assign it to the repo
+owner, the site's owner or anyone inferred from the subject. A client's
+request delivered through their operator is assigned to the operator.
 
 ### The title
 
-Prefix + the requester's own words, nothing more:
+Write the prefix, then the requester's own words:
 
 | Work | Prefix | Example |
 | --- | --- | --- |
@@ -182,40 +173,42 @@ Prefix + the requester's own words, nothing more:
 | fix | `Fix:` | `Fix: contact form rejects Italian phone numbers` |
 | new project | `New project:` | `New project: booking site for the boat rentals` |
 
-- Requester's words beat a cleaner phrasing.
-- Lowercase after the prefix, except names. No trailing full stop.
-- No technical words the requester did not use; the technical reading lives
+- Use the requester's words, not a cleaner phrasing.
+- Write lowercase after the prefix, except names. Add no trailing full stop.
+- Add no technical word the requester did not use; put the technical reading
   in the body.
 - Short enough to scan.
 
 ### The card body
 
-Four sections — plain words on top, technical detail underneath:
+- Fill the card body with four sections: *The task*, *What is needed*,
+  *Questions*, *Status*, as below.
+- Put plain words in *The task*: what the requester asked for and why, in
+  their words, then one line `Change:` or `Fix:`.
+- Write *What is needed* yourself, from the repository and code.
+- List *Questions* as a numbered list, or write "None — waiting to hear from
+  you."
 
 ```markdown
 ## The task
 
 Change: add a phone field to the contact form.
 
-In plain words: what the requester asked for, and why it is needed —
-in their own words.
+In plain words: <what the requester asked for, and why — their words>
 
 Change / Fix: <one line>
 
-A non-technical reader must understand this section. The technical lines
-underneath explain it to whoever builds it, not to the requester.
-
 ## What is needed
 
-<what is needed, and what your technical reading of the repository implies —
-which files, which page, where the value comes from — written by you, from
-the code, so the requester is never asked>
+<what is needed, and where in the repository — files, page, where the value
+comes from>
 
 ## Questions
 
-One numbered list. The requester answers each in a comment; the answers
-are the instructions. If nothing is unclear, write "None — waiting to hear
-from you."
+1. <question>
+2. <question>
+
+or: None — waiting to hear from you.
 
 ## Status
 
@@ -225,26 +218,20 @@ arrives._
 
 ### No repository — the new-project draft
 
-A new project has no repository, so it gets the one allowed **draft item on
-the board**: `Project: new project`, full card body inside, assignee the
-person talking to you.
-
-1. Draft sits at `Waiting` carrying the plan.
-2. The requester's reply is the instruction.
-3. The reviewer creates the repository — size, name, owner, visibility are
-   theirs.
-4. Convert the draft into a real issue in that repository, carrying the plan
+1. Create a draft item on the board: `Project: new project`, the full card
+   body, assignee the person talking to you.
+2. Leave it at `Waiting` until the requester replies.
+3. Treat the requester's reply as the instruction.
+4. Wait for the reviewer to create the repository.
+5. Convert the draft into an issue in that repository, carrying the plan
    and the answers.
-
-Never create the repository yourself. Write the draft completely enough to
-become the new repository's first issue with nothing lost.
 
 ### What says what, not how
 
-The task states what must happen. It never picks an API, model, library or
-file structure — those are decided when the work is done, against the
-repository's own standards; `new-project.md` decides the pattern when there
-is no repository.
+State in the task what must happen. Do not choose an API, model, library or
+file structure there; decide those when the work is done, against the
+repository's own standards. Follow [new-project.md](new-project.md) when
+there is no repository.
 
 ## Statuses
 

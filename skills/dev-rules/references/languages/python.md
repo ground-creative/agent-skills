@@ -1,82 +1,55 @@
 # Python
 
-Python is for the jobs that are not a website: scraping, scheduled work, data
-processing, build and generation scripts. The project's own repository is the
-authority on its structure; this file is the practice that holds across them.
+Use for scraping, scheduled work, data processing, and build and generation
+scripts. A project that already has a structure follows its own repository.
 
 ## Shape
 
-A project that is more than one script has this shape. A single script does not
-need it, and adding it makes the script harder to run.
+A single script needs none of this.
 
 ```
 <project>/
 ├── README.md
-├── pyproject.toml          dependencies and project metadata
-├── src/<package>/          the importable code
-├── scripts/                the checks, and one-off entry points
-└── tests/                  what the checks run
+├── pyproject.toml
+├── src/<package>/
+├── scripts/
+└── tests/
 ```
 
-`pyproject.toml` is the modern answer and the one to use. `requirements.txt` is
-acceptable in a project that already has one; do not introduce it into a project
-that does not, and do not maintain both.
+- Use `pyproject.toml`. Keep `requirements.txt` only in a project that
+  already has one; never keep both.
+- Create a virtual environment per project.
+- Declare every dependency and commit the lockfile.
+- Install nothing by hand.
 
-## Environment and dependencies
+## Write
 
-**A virtual environment per project, always.** The system Python is not the
-project's Python, and installing into it produces a machine nobody can reproduce.
+- Read configuration from the environment or a settings module. Never write a
+  path or secret into a module. Make a missing required setting stop the
+  program and name it.
+- Put type hints on function signatures.
+- Pass `encoding="utf-8"` to every `open`.
+- Use `pathlib`: `Path("a") / "b"`.
+- Catch only the exception you handle; let others propagate.
+- Use `with` for anything that opens.
+- Use `None` for a default that is a container; create it inside the
+  function.
 
-**Declared, pinned, locked.** Every dependency in `pyproject.toml`, direct and
-transitive resolved by a lockfile that is committed. A version range without a
-lock means two people run different code and only one sees the bug.
-
-**Nothing installed by hand.** If a step is "and then pip install this", that is a
-missing line in the manifest.
-
-## Rules that matter
-
-**Configuration comes from the environment.** `os.environ` or a settings module
-that reads it, never a path or a secret written into a module. A missing required
-setting stops the program with a message naming it.
-
-**Type hints on function signatures.** Not everywhere, not on every variable —
-on what a function takes and returns. They are the documentation that cannot go
-stale, and they catch the most common error in this language before it runs.
-
-**Explicit encoding on every file operation.** `open(path, encoding="utf-8")`. The
-default is platform-dependent, and a generated file that is correct on one machine
-and mojibake on another costs an afternoon.
-
-**`pathlib` over string paths.** `Path("a") / "b"` rather than `"a/" + "b"`. The
-concatenated version breaks on the platform you are not testing on.
-
-**Do not catch what you cannot handle.** A bare `except:` hides the failure you
-needed to see. Catch the specific exception, and either handle it or let it
-propagate with context.
-
-**`with` for anything that opens.** Files, connections, sessions, locks.
-
-**No mutable default arguments.** `def f(items=[])` shares one list across every
-call. Use `None` and create inside.
-
-## Checks
+## Check
 
 ```bash
-python3 -m compileall -q src        # syntax, every module
-python3 -m pytest -q                # if the project has tests
+python3 -m compileall -q src
+python3 -m pytest -q
 ```
 
-Add the project's own scripts from `scripts/`. Narrowest first while working, all
-of them before finishing.
+Run the narrowest while working and all of `scripts/` before finishing.
 
 ## Never
 
-- Install into the system Python, or document an install step outside the
-  manifest.
-- Commit a virtual environment, `__pycache__`, or `.pyc` files.
-- Hardcode a path, a URL or a secret that differs per machine.
-- Catch `Exception` to make an error go away.
-- Leave a `print()` used for debugging in a commit — use logging.
-- Generate a file with the platform's default encoding.
-- Add a dependency the standard library already covers.
+- Install into the system Python.
+- Commit a virtual environment, `__pycache__` or `.pyc`.
+- Hardcode a path, URL or secret that differs per machine.
+- Catch `Exception` to hide an error.
+- Leave a debugging `print()` in a commit; use logging.
+- Write a file with the platform's default encoding.
+- Add a dependency the standard library covers.

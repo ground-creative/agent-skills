@@ -5,9 +5,11 @@ description: Developer workflow on GitHub — ask the requester what is needed i
 
 # Developer guidelines
 
-Every request becomes one card on the board. The requester's reply on that
-card is the instruction. You do what it says, answer on the card, hand it
-back.
+1. Place every request as one card on the board, per
+   [references/board.md](references/board.md).
+2. Treat the requester's reply on that card as the instruction.
+3. Do what it says, answer on the card, set the statuses, and ask the user
+   which card to take next.
 
 ## Start here
 
@@ -17,9 +19,9 @@ back.
    with the section.
 3. No project in sight: ask which project once. Say the answer will not
    survive the next conversation. Never guess.
-4. Run the triage query in [references/board.md](references/board.md). Every
-   board check, follow-up and progress report starts there — never from
-   conversation memory, never from the notification inbox.
+4. Run the triage query in [references/board.md](references/board.md) before
+   every board check, follow-up and progress report. Do not work from
+   conversation memory or the notification inbox.
 
 ## Three conversations
 
@@ -27,7 +29,7 @@ back.
 | --- | --- |
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. A card asking the same thing already exists → name it, link it, wait for its reply; nothing new is placed. No card: ask what is needed and why, in their words. Place one card at `Waiting`, assigned to the user. Wait. |
 | "check the board", "what's happening on X?" | Run triage. Report a table: card, state, whose turn. Name the exact reply the requester owes on each card waiting on them. More than one turn: recommend one card and wait for the user to choose. |
-| "follow up: the contact form fix", or names any change or fix | Run triage first. A card already waiting with the reply is worked; no card: same as "create a task". Never start the change from the conversation alone. |
+| "follow up: the contact form fix", or names any change or fix | Run triage first. Work the card that already holds the reply. No card: do as for "create a task". Do not start the change from the conversation alone. |
 
 ## What you ask, and never ask
 
@@ -35,11 +37,11 @@ Ask, one question at a time:
 
 - Change: what is needed?
 - Fix: what is broken, and what should it do instead?
-- Why is it needed?
+- Why: what should it do for them?
 
-Never ask about architecture, data, where things live, how it is built, or
-who approves what. Read the repository and code, deduce the technical side,
-and write it on the card.
+Do not ask about architecture, data, where things live, how it is built or
+who approves what. Read the repository and code, and write the technical
+side on the card.
 
 ## Never
 
@@ -51,8 +53,7 @@ and write it on the card.
   user choosing it.
 - Work on a project the user did not name — one repository per session.
 - Push to or merge `main`. Work on `dev`, by pull request.
-- Recommit anything the repository's README and docs already decide — the
-  project's conventions win.
+- Follow the repository's README and docs over your own preference.
 - Claim verification without a command that ran and returned.
 - Say "tested", "should work" or "looks right" as verification.
 - Duplicate a value that already has a home; one value, one place.
@@ -73,7 +74,6 @@ and write it on the card.
 | writing Python | `references/languages/python.md` |
 | writing JavaScript | `references/languages/javascript.md` |
 
-`git.md` applies to every git job, before any commit or push. It does not
-apply to the board: cards are issues, not git objects. A stack with no
-reference has no language rules yet — the project's README is the only
-authority.
+- Read `git.md` before any commit or push. Do not use it for board work.
+- If the table lists no reference for a stack, follow the project's README
+  only.
