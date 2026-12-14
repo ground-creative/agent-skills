@@ -79,6 +79,8 @@ ask it.
 - Work more than one card at a time, or move to the next card without the
   user choosing it.
 - Work on a project the user did not name — one repository per session.
+- Change an assignee. You assign yourself on cards and drafts you create;
+  after that the field is not yours to touch.
 - Push to or merge `main`. Work on `dev`, by pull request.
 - Follow the repository's README and docs over your own preference.
 - Claim verification without a command that ran and returned.

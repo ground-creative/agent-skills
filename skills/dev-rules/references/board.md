@@ -11,14 +11,12 @@
 
 ## Find your cards and turns
 
-- Find your cards by `Project`: the value the README names, with the issue
-  open. Do not filter by assignee.
-- Treat a card as your turn when the newest comment on it is not yours. Do
-  not use the board status to decide this.
-- Treat a draft item as yours when its `Project` is `New Project` or
-  `Miscellaneous` and it is assigned to you.
-- Treat a draft item as your turn when it is assigned to you and its board
-  status is `Requires followup`.
+- Your cards are the cards and drafts assigned to you, among their other
+  assignees, in the `Project` the README names.
+- Your turn: an issue assigned to you, issue open, at `Requires followup`.
+- Your turn: a draft assigned to you, board status `Requires followup`.
+- Never change an assignee. Not to yourself, not to anyone else, not on any
+  card, not on any draft.
 
 ## Where the board is
 
@@ -41,7 +39,7 @@ query. Do not work from conversation memory or the notification inbox.
 ### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Waiting" or .name == "Requires followup" or .name == "In Progress" or .name == "In Review" or .name == "Todo"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}] | map(select(.lastBy != "<me>"))'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and .name == "Requires followup")) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
@@ -49,7 +47,8 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   while `hasNextPage`.
 - Set `<project>` to the repository you are in. Do not query another
   project's cards. Switch only when the user names it.
-- Read each returned card as your turn.
+- Read each returned card as your turn. A requester's reply has set the
+  board status to `Requires followup` on it.
 - On a board with different stage names, replace the status names in the
   query with that board's.
 
@@ -172,11 +171,11 @@ Do follow-up before create.
 | Project | the README's value, `New Project`, or `Miscellaneous` |
 | Status | `Waiting` |
 | Priority | empty |
-| Assignee | **the person talking to you** |
+| Assignee | **you, the developer** — always |
 
-Assign the card to the conversation's user. Never assign it to the repo
-owner, the site's owner or anyone inferred from the subject. A client's
-request delivered through their operator is assigned to the operator.
+Assign yourself on every card and draft you create. The requester never
+holds the assignee field: it stays on the developer for the life of the
+item.
 
 ### The title
 
@@ -269,9 +268,30 @@ there is no repository.
 - For an issue, set board status and issue status together, every move, as in *Turns*.
 - For a draft, set the board status only, as in *No repository — draft items*.
 - `Done` and `Production` are the requester's. Never set either.
+- Never change an assignee, on any card or draft, ever. You assign yourself
+  when you create one; after that the field is not yours to touch.
 - Never close an issue — no close commands, no state mutations, on any
   repository. Closure follows the requester's `Done`.
 - Stage names differ: ask what they mean once, before moving anything.
+
+## Check the fields
+
+1. After creating a card or draft, fetch the item with the lookup query,
+   then check what you set against this table:
+
+| Field | An issue | A draft |
+| --- | --- | --- |
+| Repository | the one the work touches | does not apply |
+| Project | the README's value | `New Project` or `Miscellaneous` |
+| Status | `Waiting`, on board and issue | `Waiting`, on the board |
+| Assignee | yourself | yourself |
+| Priority | not set by you | not set by you |
+
+2. After every status move, fetch the item and check that the fields still
+   hold: status per *Turns* or per *No repository*, assignee unchanged, the
+   rest as this table says.
+3. Correct every field you set that is wrong. Raise the ones you cannot
+   correct as a question on the card or draft.
 
 ## Never
 
@@ -279,6 +299,9 @@ there is no repository.
 - Work more than one card at a time, or move to a second card without the
   user choosing it.
 - Work a card from a project the user did not name.
+- Work a card when the newest comment is your own.
+- Change an assignee, ever — not by adding yourself to an existing card, not
+  by reassigning someone to someone.
 - Work a card when the newest comment is your own.
 - Work a draft that is not assigned to you, or is not at `Requires followup`.
 - Write in a draft body, or a card comment, without a heading or signature
