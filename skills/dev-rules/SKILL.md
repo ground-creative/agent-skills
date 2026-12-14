@@ -50,7 +50,7 @@ description: Developer workflow on GitHub — ask the requester what is needed i
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. A card asking the same thing already exists → name it, link it, wait for its reply; nothing new is placed. No card: ask what is needed and why, in their words. Place one card at `Waiting`, assigned to the user. Wait. |
 | "check the board", "what's happening on X?" | Run triage. Report a table: card, state, whose turn. Name the exact reply the requester owes on each card waiting on them. More than one turn: recommend one card and wait for the user to choose. |
 | "follow up: the contact form fix", or names any change or fix | Run triage first. Work the card that already holds the reply. No card: do as for "create a task". Do not start the change from the conversation alone. |
-| anything about no project: a note, a question, a request with no repository | Place a draft item on the board with `Project: Miscellaneous`, per [references/board.md](references/board.md). |
+| anything about no project: a note, a question, a request with no repository | Place a draft item on the board with `Project: New Project` or `Project: Miscellaneous`, per [references/board.md](references/board.md). A draft's conversation is written in its body: every entry under a heading with the writer's login and the date. |
 
 ## What you ask, and never ask
 

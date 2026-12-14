@@ -15,8 +15,10 @@
   open. Do not filter by assignee.
 - Treat a card as your turn when the newest comment on it is not yours. Do
   not use the board status to decide this.
-- Treat a draft item as yours when its `Project` is `Miscellaneous` and it is
-  assigned to you.
+- Treat a draft item as yours when its `Project` is `New Project` or
+  `Miscellaneous` and it is assigned to you.
+- Treat a draft item as your turn when it is assigned to you and its board
+  status is `Requires followup`.
 
 ## Where the board is
 
@@ -58,8 +60,16 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 ```
 
 - Use the query with no filter to fetch the card wherever it sits.
-- For a draft item, read its body and its `updatedAt` time, not comments.
-  Treat it as your turn when its body changed since your last edit to it.
+- Fetch drafts with the query below. Read each draft at `Requires followup`
+  assigned to you as your turn.
+- For a draft, read its body, not comments.
+
+```bash
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { type fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on DraftIssue { title body updatedAt assignees(first: 5) { nodes { login } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.type == "DRAFT_ISSUE") | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and .name == "Requires followup")) | select(any(.fieldValues.nodes[]; .field.name == "Project" and (.name == "New Project" or .name == "Miscellaneous"))) | {title: .content.title, project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), updatedAt: .content.updatedAt, body: .content.body}]'
+```
+
+- Fill `<org>`, `<nr>` from the README's board link and `<me>` from
+  `gh auth status`. Paginate with `endCursor` while `hasNextPage`.
 - Report the board status. Mention the issue's open/closed state only when
   it differs from the board status.
 - If the board claims work and the issue is closed: note it once in the
@@ -223,19 +233,27 @@ arrives._
 
 ### No repository — draft items
 
-A draft item is a card with no issue. It has no comment thread. Use drafts for two kinds of request only:
+A draft item is a card with no issue. It has no comment thread, so the whole conversation is written in its body.
 
 | `Project` value | Use for |
 | --- | --- |
 | `New Project` | work that will get its own repository |
 | `Miscellaneous` | anything else with no project: a note, a question, a request about the developer's setup |
 
-1. Create a draft item on the board with the `Project` value from the table: a title, the full card body, assignee the person talking to you.
-2. Leave it at `Waiting` until the requester replies.
-3. The requester answers by editing the draft's body. Read the body, not comments.
-4. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
-5. For `Miscellaneous`: do what the body says, then write your answer into the body, under a heading `## Answer`. Leave the draft on the board.
-6. When the requester's answer leaves a question open, edit the body's `## Questions` list to the questions still open.
+| Board status | Whose turn |
+| --- | --- |
+| `Waiting` | the requester |
+| `Requires followup` | you |
+| `In Review` | the requester |
+| `Done` | the requester only |
+
+1. Create a draft item on the board: a title, the `Project` value from the table, the full card body, assignee the person talking to you. Set the status to `Waiting`.
+2. Write every entry in the body under a heading that names who wrote it and when:
+   `### <login> — <YYYY-MM-DD>`. Put the newest entry at the end.
+3. When the requester writes in the body, they set the status to `Requires followup` and assign the draft to you.
+4. When it is your turn, do what the newest entry says. Write your answer as a new entry under your own heading. List the questions still open in it. Set the status: answered with no open question → `In Review`; open questions → `Waiting`; work unfinished → `Requires followup` with the draft still assigned to you. Assign the draft to the requester.
+5. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
+6. Never set `Done`. The requester sets it.
 
 ### What says what, not how
 
@@ -246,7 +264,8 @@ there is no repository.
 
 ## Statuses
 
-- Set board status and issue status together, every move, as in *Turns*.
+- For an issue, set board status and issue status together, every move, as in *Turns*.
+- For a draft, set the board status only, as in *No repository — draft items*.
 - `Done` and `Production` are the requester's. Never set either.
 - Never close an issue — no close commands, no state mutations, on any
   repository. Closure follows the requester's `Done`.
@@ -259,6 +278,9 @@ there is no repository.
   user choosing it.
 - Work a card from a project the user did not name.
 - Work a card when the newest comment is your own.
+- Work a draft that is not assigned to you, or is not at `Requires followup`.
+- Write in a draft body, or a card comment, without a heading or signature
+  that names your login.
 - Ask the requester about a technology, structure, file, library, data
   store, hosting choice, or who decides one.
 - Guess what an ambiguous reply meant — one question in the card.
