@@ -233,9 +233,11 @@ arrives._
 
 ### No repository — draft items
 
-A draft item is a card with no issue. It has no comment thread, so the whole conversation is written in its body.
+A draft item is a card with no issue. It has no comment thread: the whole
+conversation is written in its body. It is a conversation between two
+people, you and the requester. Do not loop in other people.
 
-| `Project` value | Use for |
+| Project value | Use for |
 | --- | --- |
 | `New Project` | work that will get its own repository |
 | `Miscellaneous` | anything else with no project: a note, a question, a request about the developer's setup |
@@ -244,16 +246,16 @@ A draft item is a card with no issue. It has no comment thread, so the whole con
 | --- | --- |
 | `Waiting` | the requester |
 | `Requires followup` | you |
-| `In Review` | the requester |
 | `Done` | the requester only |
 
-1. Create a draft item on the board: a title, the `Project` value from the table, the full card body, assignee the person talking to you. Set the status to `Waiting`.
-2. Write every entry in the body under a heading that names who wrote it and when:
-   `### <login> — <YYYY-MM-DD>`. Put the newest entry at the end.
-3. When the requester writes in the body, they set the status to `Requires followup` and assign the draft to you.
-4. When it is your turn, do what the newest entry says. Write your answer as a new entry under your own heading. List the questions still open in it. Set the status: answered with no open question → `In Review`; open questions → `Waiting`; work unfinished → `Requires followup` with the draft still assigned to you. Assign the draft to the requester.
-5. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
-6. Never set `Done`. The requester sets it.
+1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee the person talking to you. Status `Waiting`.
+2. The assignee stays on the developer for the life of the draft. Do not change it.
+3. Your turn: the draft is assigned to you and at `Requires followup`.
+4. When it is your turn, do what the newest text in the body says. Write your reply as newly typed text at the end of the body. List the questions still open in it.
+5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The requester may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
+6. After replying, set the status to `Waiting`. Always, open questions or not.
+7. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
+8. Never set `Done`. The requester sets it.
 
 ### What says what, not how
 
