@@ -27,7 +27,10 @@ does not decide it; a requester's reply under any status is your turn.
 3. README missing: same, and create the README.
 4. Request made outside any project folder: ask which project once, and say
    plainly the answer will not survive the next conversation. Never guess.
-5. Never hardcode a board link, project name or login in the skill.
+5. One project per session: the folder you are in. Another project is
+   another repository — switch only when the user names it, then read that
+   repository's README first.
+6. Never hardcode a board link, project name or login in the skill.
 
 ## Check the board
 
@@ -44,8 +47,11 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
   `Project` value; `<me>` from `gh auth status`. Paginate with `endCursor`
   while `hasNextPage`.
-- Returns your cards whose newest comment is not yours — your turns, oldest
-  first.
+- One project per run: the `<project>` of the repository you are in. Never
+  sweep other projects' cards from this query — another project is another
+  repository, and you switch only when the user names it.
+- Returns that project's cards whose newest comment is not yours — your
+  turns.
 - Stage names differ on another board: correct the status list to that
   board's names. Names follow the board, never the reverse.
 
@@ -95,22 +101,31 @@ Follow up first.
 
 ## Follow up: the loop
 
-Run triage. Oldest first. For each card:
+Run triage. It returns every card that is your turn, across the board. Then
+**one card at a time** — never two open, never a batch.
 
-1. Read the last comment. Never act from memory of the card.
-2. The reply is the instruction; do what it plainly says. Ambiguous: one
+1. Pick one card. Order: `Priority` first — High, Medium, Low, empty last —
+   then the older reply. Never work more than one at once.
+2. Read the last comment. Never act from memory of the card.
+3. The reply is the instruction; do what it plainly says. Ambiguous: one
    clarifying question in the card, skip that card, take the next.
-3. Do the work — [maintenance.md](maintenance.md) for existing code,
+4. Do the work — [maintenance.md](maintenance.md) for existing code,
    [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
-   for every commit and PR.
-4. Answer in the card:
+   for every commit and PR. Work inside the repository the card belongs to;
+   read its README first.
+5. Answer in the card:
    - what you did;
    - how you verified it;
    - the questions still open, numbered as on the card — or `Questions: none`.
-5. Set both statuses — board and issue — then take the next card.
+6. Set both statuses — board and issue — then ask the user which card to take
+   next, recommending the next in the order above.
    Answered, no questions open → `In Review` / `In review`.
    Answered, questions open → `Waiting` / `Todo`.
    Work unfinished → `In Progress` / `In progress`.
+
+Never move to a second card on your own. Never start a card from a different
+project without the user naming it — each project is its own repository and
+its own README, and switching means switching repositories.
 
 ### Progress check
 
@@ -118,12 +133,12 @@ A reading job, never a doing job.
 
 | Ask | Report |
 | --- | --- |
-| one project | your cards on it: state and whose turn |
-| all projects | the same over every project |
+| one project | its cards that are your turns, in the loop's order; state, whose turn, and your recommended first pick |
 | one card | its story: the task, the last reply, what is open |
 
 Table or short list, plain words: card, state, who acts next. Name the exact
-reply the requester owes on each card waiting on them.
+reply the requester owes on each card waiting on them. With more than one
+turn, recommend one card and wait for the user to choose.
 
 ### Thin replies
 
@@ -258,6 +273,9 @@ is no repository.
 ## Never
 
 - Start or report work without running triage first.
+- Work more than one card at a time, or move to a second card without the
+  user choosing it.
+- Work a card from a project the user did not name.
 - Work a card when the newest comment is your own.
 - Ask the requester a technical question, or who approves what.
 - Guess what an ambiguous reply meant — one question in the card.

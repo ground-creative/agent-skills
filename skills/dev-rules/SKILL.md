@@ -26,7 +26,7 @@ back.
 | The user says | You do |
 | --- | --- |
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. A card asking the same thing already exists → name it, link it, wait for its reply; nothing new is placed. No card: ask what is needed and why, in their words. Place one card at `Waiting`, assigned to the user. Wait. |
-| "check the board", "what's happening on X?" | Run triage. Report a table: card, state, whose turn. Name the exact reply the requester owes on each card waiting on them. |
+| "check the board", "what's happening on X?" | Run triage. Report a table: card, state, whose turn. Name the exact reply the requester owes on each card waiting on them. More than one turn: recommend one card and wait for the user to choose. |
 | "follow up: the contact form fix", or names any change or fix | Run triage first. A card already waiting with the reply is worked; no card: same as "create a task". Never start the change from the conversation alone. |
 
 ## What you ask, and never ask
@@ -47,6 +47,9 @@ and write it on the card.
 - Invent a fact — a price, a company detail, a legal sentence. Missing means
   ask.
 - Start a change before the reply is on the card.
+- Work more than one card at a time, or move to the next card without the
+  user choosing it.
+- Work on a project the user did not name — one repository per session.
 - Push to or merge `main`. Work on `dev`, by pull request.
 - Recommit anything the repository's README and docs already decide — the
   project's conventions win.
