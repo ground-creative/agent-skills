@@ -146,7 +146,7 @@ Do follow-up before create.
 ### The repository
 
 1. README names it: your project folder is the repository; its board section
-   is the `Project` value.
+   is the `Project` value. The issue is created in that repository.
 2. Request touches this repository → the issue goes here, no asking.
 3. Request touches another project, no folder open: state the repository you
    believe it is and ask once for a yes.
@@ -281,7 +281,7 @@ there is no repository.
 
 | Field | An issue | A draft |
 | --- | --- | --- |
-| Repository | the one the work touches | does not apply |
+| Repository | the one the work touches, per *The repository* | does not apply |
 | Project | the README's value | `New Project` or `Miscellaneous` |
 | Status | `Waiting`, on board and issue | `Waiting`, on the board |
 | Assignee | yourself | yourself |
