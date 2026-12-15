@@ -4,17 +4,24 @@
 
 | Board status | Issue status | Whose turn |
 | --- | --- | --- |
-| `Waiting` | `Todo` | the requester |
-| `Requires followup`, `In Progress` | `In progress` | you |
-| `In Review` | `In review` | the requester |
-| `Done`, `Production` | — | the requester only |
+| `Waiting` | `Todo` | the requester — an answer is owed |
+| `Requires followup` | `In progress` | you — the requester replied |
+| `In Progress` | `In progress` | you — you are working |
+| `Reviewing` | `In review` | the requester — reading the finished work |
+| `Paused` | open or closed | nobody. It is not being worked on; leave it |
+| `Done` | closed | the work is finished |
+| `Production` | closed | it is live |
+
+You set `Waiting`, `In Progress` and `Done`. Nobody else sets those.
+`Requires followup`, `Reviewing`, `Paused` and `Production` are never yours.
 
 ## Find your cards and turns
 
-- Your cards are the cards and drafts assigned to you, among their other
-  assignees, in the `Project` the README names.
-- Your turn: an issue assigned to you, issue open, at `Requires followup`.
-- Your turn: a draft assigned to you, board status `Requires followup`.
+- Your cards are the open issues assigned to you, in the `Project` the README
+  names. Fetch those and nothing else — no project-wide scan.
+- Your turn: one of them at `Requires followup` or `In Progress`.
+- Not your turn: `Waiting`, `Reviewing`, `Paused`, `Done`, `Production`.
+- Your turn on a draft: a draft assigned to you at `Requires followup`.
 - Never change an assignee. Not to yourself, not to anyone else, not on any
   card, not on any draft.
 
@@ -39,7 +46,7 @@ query. Do not work from conversation memory or the notification inbox.
 ### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and .name == "Requires followup")) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Requires followup" or .name == "In Progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
@@ -64,7 +71,7 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 - For a draft, read its body, not comments.
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { type fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on DraftIssue { title body updatedAt assignees(first: 5) { nodes { login } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.type == "DRAFT_ISSUE") | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and .name == "Requires followup")) | select(any(.fieldValues.nodes[]; .field.name == "Project" and (.name == "New Project" or .name == "Miscellaneous"))) | {title: .content.title, project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), updatedAt: .content.updatedAt, body: .content.body}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { type fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on DraftIssue { title body updatedAt assignees(first: 5) { nodes { login } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.type == "DRAFT_ISSUE") | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Requires followup" or .name == "In Progress"))) | select(any(.fieldValues.nodes[]; .field.name == "Project" and (.name == "New Project" or .name == "Miscellaneous"))) | {title: .content.title, project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), updatedAt: .content.updatedAt, body: .content.body}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link and `<me>` from
@@ -116,10 +123,12 @@ Do follow-up before create.
       for every commit and PR. Read that repository's README first.
 5. Answer in the card: what you did, how you verified it, and the questions
    still open numbered as on the card — or `Questions: none`.
-6. Set both statuses:
-   - answered, no questions open → `In Review` / `In review`;
-   - answered, questions open → `Waiting` / `Todo`;
-   - work unfinished → `In Progress` / `In progress`.
+6. Set the status that says whose turn it is:
+   - still working → `In Progress` / `In progress`
+   - a question the requester must answer → `Waiting` / `Todo`
+   - finished → `Done`, and close the issue
+
+   Those three are yours. Nothing else is.
 7. Go to step 1.
 
 ### Progress check
@@ -262,7 +271,8 @@ people, you and the requester. Do not loop in other people.
 | --- | --- |
 | `Waiting` | the requester |
 | `Requires followup` | you |
-| `Done` | the requester only |
+| `Paused` | nobody |
+| `Done` | the requester |
 
 1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee the person talking to you. Status `Waiting`.
 2. The assignee stays on the developer for the life of the draft. Do not change it.
@@ -271,7 +281,7 @@ people, you and the requester. Do not loop in other people.
 5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The requester may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
 6. After replying, set the status to `Waiting`. Always, open questions or not.
 7. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
-8. Never set `Done`. The requester sets it.
+8. Set `Done` only when the requester says so. A draft has no issue to close.
 
 ### What says what, not how
 
@@ -282,14 +292,19 @@ there is no repository.
 
 ## Statuses
 
-- For an issue, set board status and issue status together, every move, as in *Turns*.
-- For a draft, set the board status only, as in *No repository — draft items*.
-- `Done` and `Production` are the requester's. Never set either.
+- You set three statuses, and only these: `Waiting` when you create a card or
+  hand back a question, `In Progress` while you work, `Done` when you finish.
+- On an issue, move the board status and the issue status together. `Done`
+  closes the issue.
+- `Requires followup` is the requester's reply. `Reviewing`, `Paused` and
+  `Production` belong to the requester. Never set any of them.
+- `Reviewing` and `Paused` both mean: do not act on it. `Reviewing` is being
+  read now; `Paused` was set aside. Neither owes you a reason, and neither is
+  yours to change.
 - Never change an assignee, on any card or draft, ever. You assign yourself
   when you create one; after that the field is not yours to touch.
-- Never close an issue — no close commands, no state mutations, on any
-  repository. Closure follows the requester's `Done`.
-- Stage names differ: ask what they mean once, before moving anything.
+- Status names differ between boards: ask what they mean once, before moving
+  anything.
 
 ## Check the fields
 
@@ -328,8 +343,8 @@ there is no repository.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer without its open questions, or `Questions: none`.
 - Set `Priority`.
-- Set or move `Done` or `Production`.
-- Close an issue, on any repository, for any reason.
+- Set or move `Requires followup`, `Reviewing`, `Paused` or `Production`.
+- Close an issue for any reason other than setting it `Done`.
 - Create a repository to host an issue.
 - Hardcode a board link, project name or login in the skill.
 - Push to `main`, or merge a pull request — see [git.md](git.md).

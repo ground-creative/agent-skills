@@ -1,8 +1,14 @@
 ---
 name: dev-rules
-description: Developer workflow on GitHub — ask the requester what is needed in plain words, open one issue carrying the answers, and wait until the reply arrives with the actions. Covers finding the board through the project's README, reading progress and reporting it, creating `Change:`/`Fix:` cards, starting a new project from a pattern, and the git flow a work card follows (work on `dev`, never push or merge `main`). Use when asked about board progress or follow-ups, asked to create a task or project, or when changing code, committing or opening pull requests in these projects.
+description: "Coding standards and git workflow for PHP, Python and JavaScript
+  projects — load when you are about to change, fix, add to, review, commit or
+  push code in a repository. Decides how a change is made and delivered —
+  whether it goes on the project board for a decision first, or is committed
+  directly; how to edit existing code without breaking what works; the
+  per-language rules for writing it; which branch to work on and how to commit,
+  open a pull request and get the change merged."
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Developer guidelines
@@ -11,7 +17,7 @@ metadata:
 
 | Who | Does |
 | --- | --- |
-| requester | asks for work on a card, answers its questions, sets `Done` and closes the issue |
+| requester | asks for work on a card, answers its questions, reviews the finished work, sets `Production` |
 | reviewer | owns the standards docs — `docs/` and the README's where-changes-live section — decides when a repository meets them, reviews and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
 | you, the developer | answer the card's technical side, do the work on `dev`, open the pull request, maintain the install, run and test docs |
 
@@ -42,8 +48,8 @@ metadata:
      that spec and say why in the commit message.
    - **Not described anywhere:** stop. Card.
 2. Treat the requester's reply on that card as the instruction.
-3. Do what it says, answer on the card, set the statuses, and ask the user
-   which card to take next.
+3. Do what it says, answer on the card, set the status that says whose turn it
+   is, and ask the user which card to take next.
 
 ## Start here
 
