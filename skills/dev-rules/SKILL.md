@@ -18,10 +18,11 @@ metadata:
 | Who | Does |
 | --- | --- |
 | requester | asks for work on a card, answers its questions, reviews the finished work, sets `Production` |
-| reviewer | owns the standards docs — `docs/` and the README's where-changes-live section — decides when a repository meets them, reviews and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
-| you, the developer | answer the card's technical side, do the work on `dev`, open the pull request, maintain the install, run and test docs |
+| reviewer | decides when a repository meets the standards, reviews the standards docs and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
+| you, the developer | answer the card's technical side, do the work on `dev`, open the pull request, write and maintain the README, `docs/` and the checks |
 
-- Take every task from the board. Do not start work from a conversation alone.
+- Work that needs a card comes from the board. Do not start that work from a
+  conversation alone. Everything else is a commit, per *Work flow*.
 - Ask two kinds of question, each in the right place:
   - on the card, to the requester: what is needed and why, and anything a
     non-technical person can answer from what they want;
@@ -36,19 +37,18 @@ metadata:
 1. Check once per session that the repository meets the standards: a README
    that says where each kind of change lives, `docs/` for the obvious things,
    `.env.example` for values, editable content files, the `scripts/` checks.
-   Not met: stop. Open one `Change:` card: this repository does not meet
-   the standards. The reviewer reads the repository, writes the standards
-   docs and answers on the card with what was written and where. Then
-   correct the code to match them.
-2. Then, for each change:
-   - **Card first:** shared business data (prices, company details, legal
-     text), a new language, anything AI-built. The owner holds a fact or a
-     decision in each.
-   - **Commit:** anything the README or `docs/` already say how to do. Follow
-     that spec and say why in the commit message.
-   - **Not described anywhere:** stop. Card.
-2. Treat the requester's reply on that card as the instruction.
-3. Do what it says, answer on the card, set the status that says whose turn it
+   Not met: write what is missing, on `dev`, and commit it with a message that
+   says why.
+2. Then, for each change: a card comes first, and nothing is built until its
+   reply arrives, only for
+   - shared business data: prices, company details, legal text;
+   - a new language;
+   - anything AI-built;
+   - anything the README and `docs/` do not say how to do.
+
+   Anything not on that list is a commit, with a message that says why.
+3. Treat the requester's reply on that card as the instruction.
+4. Do what it says, answer on the card, set the status that says whose turn it
    is, and ask the user which card to take next.
 
 ## Start here
@@ -69,7 +69,7 @@ metadata:
 | --- | --- |
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. A card asking the same thing already exists → name it, link it, wait for its reply; nothing new is placed. No card: ask what is needed and why, in their words. Place one card at `Waiting`, assigned to the user. Wait. |
 | "check the board", "what's happening on X?" | Run triage. Report a table: card, state, whose turn. Name the exact reply the requester owes on each card waiting on them. More than one turn: recommend one card and wait for the user to choose. |
-| "follow up: the contact form fix", or names any change or fix | Run triage first. Work the card that already holds the reply. No card: do as for "create a task". Do not start the change from the conversation alone. |
+| "follow up: the contact form fix", or names any change or fix | Run triage first. A card holds the reply: work that card. No card: apply *Work flow* step 2 — on the list, create a card and wait; not on the list, make the change and commit it. |
 | anything about no project: a note, a question, a request with no repository | Place a draft item on the board with `Project: New Project` or `Project: Miscellaneous`, per [references/board.md](references/board.md). A draft's conversation is written in its body: every entry under a heading with the writer's login and the date. |
 
 ## What you ask, and never ask

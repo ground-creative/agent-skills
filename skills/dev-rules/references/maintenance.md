@@ -10,11 +10,9 @@ Read in this order and stop at the first that answers the question:
 3. The whole file you are about to change.
 4. A neighbouring implementation of something similar.
 
-If the README and `docs/` do not explain the structure, stop before adding
-code. Open one `Change:` card: this repository does not meet the standards.
-The reviewer reads the repository, writes the standards docs and answers
-on the card with what was written and where. Then correct the code to match
-them.
+If the README and `docs/` do not explain the structure, write what is
+missing, on `dev`, and commit it with a message that says why. The reviewer
+owns these documents and reviews the commit. Then continue the change.
 
 ## Search before you add
 
@@ -44,13 +42,16 @@ exists.
    one page.
 2. Run the project's own checks, as its README or `scripts/` names them.
 3. Read your diff back.
-4. If a check fails for a reason outside your change, report it. Do not fix
-   it here.
+4. If a check fails for a reason outside your change, do not fix it here. Say so
+   in the commit message, then take that fix through *Work flow* step 2 as its
+   own change.
 
 ## A different job
 
 Name it and finish the current change first: a bug the task did not mention, a
-refactor, a dependency upgrade, a missing test.
+refactor, a dependency upgrade, a missing test. Then take it through *Work
+flow* step 2 like any other change: on the card list, a card; not on it, a
+commit.
 
 ## Never
 
