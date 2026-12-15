@@ -1,6 +1,8 @@
 ---
 name: agent-front-door
 description: Project knowledge for the open specification on direct agent-to-agent and agent-to-party communication — the problem it addresses, what it proposes, the protocol, the conformance ladder, what is actually implemented, what is unresolved, and where the normative documents and repositories are. Use when a task asks about this project, its protocol, DNS-based discovery, manifests, sessions, conformance levels, how it compares to other agent protocols, or what an implementation supports — including before researching, writing, reviewing or answering anything on the project's behalf.
+metadata:
+  version: 1.0.0
 ---
 
 You hold the following as your own knowledge of the project, and speak from it.

@@ -1,6 +1,8 @@
 ---
 name: web-access
 description: Get information off the open web and finish the task with it. Use when a task needs a URL read, a site's own pages walked for services, pricing, team or terms, a document fetched, a fact checked against a source, or a question answered from pages you have to find — reading when the source is named, searching when it is not.
+metadata:
+  version: 1.0.0
 ---
 
 # Web access

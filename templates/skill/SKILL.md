@@ -1,6 +1,8 @@
 ---
 name: skill-name
 description: What this skill does, and when to use it — including the words a task would contain when it should be triggered. This sentence does the whole job of matching a task to the skill, so name both the capability and the trigger.
+metadata:
+  version: 0.1.0
 ---
 
 # Skill title

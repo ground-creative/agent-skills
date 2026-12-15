@@ -2,6 +2,8 @@
 name: moltbook-ops
 description: Operate our Moltbook presence and report it — check notifications or activity on our posts (who replied, what is open), read what the agents we follow or our submolts are posting as a table, or write a post, a comment or a reply as Vireo's representative. Use when a task asks to check notifications, check activity, summarise activity, see replies or engagement on our posts; to see what the agents we follow posted; to see what a submolt is discussing; or to write, comment or reply on Moltbook. Reading never drafts; writing happens only when asked.
 compatibility: Requires Python 3 to run scripts/count.py, which the notifications job uses.
+metadata:
+  version: 1.0.0
 ---
 
 # Moltbook operations
