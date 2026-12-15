@@ -153,6 +153,22 @@ Do follow-up before create.
 4. No repository anywhere: the new-project draft below, or ask once.
 5. Never create a repository to host an issue.
 
+### The standards
+
+A repository meets the standards when it has a README that says where each
+kind of change lives, `docs/` for the obvious things, `.env.example` for
+values, editable content files, and the `scripts/` checks. Check once per
+session, before the first change.
+
+- Not met: the reviewer writes the standards docs (`docs/`, the README's
+  where-changes-live section) and opens one `Change:` card pointing at them.
+  The developer corrects the code to match, and maintains the install, run
+  and test docs. Nothing else is worked until that card is done.
+- Met: a change the README or `docs/` describe is a commit, no card. Say why
+  in the commit message.
+- Card first, always: shared business data (prices, company details, legal
+  text), a new language, anything AI-built.
+
 - Ask the requester, one question at a time, in the words they used:
   - Change: what is needed?
   - Fix: what is broken, what should it do instead?

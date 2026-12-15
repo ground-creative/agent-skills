@@ -10,8 +10,9 @@ Read in this order and stop at the first that answers the question:
 3. The whole file you are about to change.
 4. A neighbouring implementation of something similar.
 
-If the README does not explain the structure, say so and stop before adding
-code.
+If the README and `docs/` do not explain the structure, say so and stop
+before adding code. The reviewer writes the standards docs and opens one card
+to bring the repository up to them; nothing else is worked until it is done.
 
 ## Search before you add
 

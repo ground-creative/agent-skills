@@ -2,7 +2,7 @@
 name: dev-rules
 description: Developer workflow on GitHub — ask the requester what is needed in plain words, open one issue carrying the answers, and wait until the reply arrives with the actions. Covers finding the board through the project's README, reading progress and reporting it, creating `Change:`/`Fix:` cards, starting a new project from a pattern, and the git flow a work card follows (work on `dev`, never push or merge `main`). Use when asked about board progress or follow-ups, asked to create a task or project, or when changing code, committing or opening pull requests in these projects.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Developer guidelines
@@ -12,8 +12,8 @@ metadata:
 | Who | Does |
 | --- | --- |
 | requester | asks for work on a card, answers its questions, sets `Done` and closes the issue |
-| reviewer | reviews and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
-| you, the developer | answer the card's technical side, do the work on `dev`, open the pull request |
+| reviewer | owns the standards docs — `docs/` and the README's where-changes-live section — decides when a repository meets them, reviews and merges pull requests into `dev`, merges `dev` into `main` for release, creates repositories for new projects |
+| you, the developer | answer the card's technical side, do the work on `dev`, open the pull request, maintain the install, run and test docs |
 
 - Take every task from the board. Do not start work from a conversation alone.
 - Ask two kinds of question, each in the right place:
@@ -27,8 +27,18 @@ metadata:
 
 ## Work flow
 
-1. Place every request as one card on the board, per
-   [references/board.md](references/board.md).
+1. Check once per session that the repository meets the standards: a README
+   that says where each kind of change lives, `docs/` for the obvious things,
+   `.env.example` for values, editable content files, the `scripts/` checks.
+   Not met: stop. The reviewer writes the standards docs and opens one card;
+   nothing else is worked until it is done.
+2. Then, for each change:
+   - **Card first:** shared business data (prices, company details, legal
+     text), a new language, anything AI-built. The owner holds a fact or a
+     decision in each.
+   - **Commit:** anything the README or `docs/` already say how to do. Follow
+     that spec and say why in the commit message.
+   - **Not described anywhere:** stop. Card.
 2. Treat the requester's reply on that card as the instruction.
 3. Do what it says, answer on the card, set the statuses, and ask the user
    which card to take next.
@@ -77,7 +87,10 @@ ask it.
   library, data store or hosting choice.
 - Invent a fact — a price, a company detail, a legal sentence. Missing means
   ask.
-- Start a change before the reply is on the card.
+- Start a card-first change before the reply is on the card.
+- Change shared business data, add a language or build anything AI from a
+  commit alone.
+- Commit without a message that says why, in one line.
 - Work more than one card at a time, or move to the next card without the
   user choosing it.
 - Work on a project the user did not name — one repository per session.
