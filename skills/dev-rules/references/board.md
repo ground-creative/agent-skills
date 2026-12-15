@@ -2,18 +2,22 @@
 
 ## Turns
 
-| Board status | Issue status | Whose turn |
-| --- | --- | --- |
-| `Waiting` | `Todo` | the requester — an answer is owed |
-| `Requires followup` | `In progress` | you — the requester replied |
-| `In Progress` | `In progress` | you — you are working |
-| `Reviewing` | `In review` | the requester — reading the finished work |
-| `Paused` | open or closed | nobody. It is not being worked on; leave it |
-| `Done` | closed | the work is finished |
-| `Production` | closed | it is live |
+The board has one `Status` field. You change that field and nothing else.
 
-You set `Waiting`, `In Progress` and `Done`. Nobody else sets those.
-`Requires followup`, `Reviewing`, `Paused` and `Production` are never yours.
+| Status | Whose turn |
+| --- | --- |
+| `Todo` | yours — the work has not been started |
+| `Requires followup` | yours — the requester has replied |
+| `In Progress` | yours — you are working on it |
+| `Waiting` | the requester's — an answer is owed |
+| `Reviewing` | the requester's — the finished work is being read |
+| `Paused` | nobody's. It is not being worked on; leave it |
+| `Done` | the work is finished |
+| `Production` | it is live |
+
+The GitHub issue's own state — open or closed — is not yours to change. It is not
+tied to the `Status` field, and setting a status never closes or reopens an issue.
+The requester handles that.
 
 ## Find your cards and turns
 
@@ -123,12 +127,12 @@ Do follow-up before create.
       for every commit and PR. Read that repository's README first.
 5. Answer in the card: what you did, how you verified it, and the questions
    still open numbered as on the card — or `Questions: none`.
-6. Set the status that says whose turn it is:
-   - still working → `In Progress` / `In progress`
-   - a question the requester must answer → `Waiting` / `Todo`
-   - finished → `Done`, and close the issue
+6. Set the `Status` that says whose turn it is:
+   - still working → `In Progress`
+   - a question the requester must answer → `Waiting`
+   - finished → `Done`
 
-   Those three are yours. Nothing else is.
+   You never change the issue's own state. The requester does.
 7. Go to step 1.
 
 ### Progress check
@@ -289,10 +293,9 @@ there is no repository.
 
 - You set three statuses, and only these: `Waiting` when you create a card or
   hand back a question, `In Progress` while you work, `Done` when you finish.
-- On an issue, move the board status and the issue status together. `Done`
-  closes the issue.
 - `Requires followup` is the requester's reply. `Reviewing`, `Paused` and
   `Production` belong to the requester. Never set any of them.
+- You never close or reopen an issue. Its state is the requester's to change.
 - `Reviewing` and `Paused` both mean: do not act on it. `Reviewing` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
   yours to change.
@@ -310,7 +313,7 @@ there is no repository.
 | --- | --- | --- |
 | Repository | the one the work touches, per *The repository* | does not apply |
 | Project | the README's value | `New Project` or `Miscellaneous` |
-| Status | `Waiting`, on board and issue | `Waiting`, on the board |
+| Status | `Waiting` | `Waiting` |
 | Assignee | yourself | yourself |
 | Priority | not set by you | not set by you |
 
@@ -339,7 +342,8 @@ there is no repository.
 - End an answer without its open questions, or `Questions: none`.
 - Set `Priority`.
 - Set or move `Requires followup`, `Reviewing`, `Paused` or `Production`.
-- Close an issue for any reason other than setting it `Done`.
+- Close or reopen an issue, on any repository, for any reason. Its state is
+  the requester's to change.
 - Create a repository to host an issue.
 - Hardcode a board link, project name or login in the skill.
 - Push to `main`, or merge a pull request — see [git.md](git.md).

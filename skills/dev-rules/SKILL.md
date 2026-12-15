@@ -8,7 +8,7 @@ description: "Coding standards and git workflow for PHP, Python and JavaScript
   per-language rules for writing it; which branch to work on and how to commit,
   open a pull request and get the change merged."
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # Developer guidelines
