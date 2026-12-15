@@ -30,8 +30,10 @@ metadata:
 1. Check once per session that the repository meets the standards: a README
    that says where each kind of change lives, `docs/` for the obvious things,
    `.env.example` for values, editable content files, the `scripts/` checks.
-   Not met: stop. The reviewer writes the standards docs and opens one card;
-   nothing else is worked until it is done.
+   Not met: stop. Open one `Change:` card: this repository does not meet
+   the standards. The reviewer reads the repository, writes the standards
+   docs and answers on the card with what was written and where. Then
+   correct the code to match them.
 2. Then, for each change:
    - **Card first:** shared business data (prices, company details, legal
      text), a new language, anything AI-built. The owner holds a fact or a

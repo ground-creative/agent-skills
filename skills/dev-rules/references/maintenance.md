@@ -10,9 +10,11 @@ Read in this order and stop at the first that answers the question:
 3. The whole file you are about to change.
 4. A neighbouring implementation of something similar.
 
-If the README and `docs/` do not explain the structure, say so and stop
-before adding code. The reviewer writes the standards docs and opens one card
-to bring the repository up to them; nothing else is worked until it is done.
+If the README and `docs/` do not explain the structure, stop before adding
+code. Open one `Change:` card: this repository does not meet the standards.
+The reviewer reads the repository, writes the standards docs and answers
+on the card with what was written and where. Then correct the code to match
+them.
 
 ## Search before you add
 

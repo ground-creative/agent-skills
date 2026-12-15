@@ -160,10 +160,11 @@ kind of change lives, `docs/` for the obvious things, `.env.example` for
 values, editable content files, and the `scripts/` checks. Check once per
 session, before the first change.
 
-- Not met: the reviewer writes the standards docs (`docs/`, the README's
-  where-changes-live section) and opens one `Change:` card pointing at them.
-  The developer corrects the code to match, and maintains the install, run
-  and test docs. Nothing else is worked until that card is done.
+- Not met: open one `Change:` card: this repository does not meet the
+  standards. The reviewer reads the repository, writes the standards docs
+  (`docs/`, the README's where-changes-live section) and answers on the card
+  with what was written and where. The developer corrects the code to match
+  them, and maintains the install, run and test docs.
 - Met: a change the README or `docs/` describe is a commit, no card. Say why
   in the commit message.
 - Card first, always: shared business data (prices, company details, legal
