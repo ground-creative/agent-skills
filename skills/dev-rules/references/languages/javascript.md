@@ -1,4 +1,4 @@
-# JavaScript
+# Node
 
 Use for services and interactive front ends. A page that needs only markup
 belongs in a server-rendered project.
