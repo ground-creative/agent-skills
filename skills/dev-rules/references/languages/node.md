@@ -1,48 +1,31 @@
 # Node
 
-## Shape
-
-```
-<project>/
-├── package.json
-├── package-lock.json    committed
-├── src/
-├── test/
-└── README.md
-```
-
-- State the Node version in `package.json` `engines` and in the README.
-- A project that already has a different shape follows its own README.
-
 ## Write
 
-- `import`/`export`; `"type": "module"` in a new project. Never `require`.
-- Named exports over default exports.
-- `const` by default, `let` when reassigned. Never `var`.
-- `===`. Never `==`.
-- `async`/`await`. Await or return every promise; never leave one floating.
-- Read configuration from the environment once, into a settings module.
-- Validate at the boundary: request, file, API, environment.
-- Throw `new Error` with what was being done and the value. Never a bare
-  throw or a string.
-- Give every `fetch` a timeout.
+| Practice | Why |
+| --- | --- |
+| `"type": "module"`; `import`/`export`. Never `require` in new code | ESM is the standard |
+| State the Node version in `package.json` `engines` and the README | reproducible runtime |
+| `const` by default, `let` when reassigned; never `var` | `var` hoists and leaks |
+| `===` always, never `==` | no silent coercion |
+| `async`/`await`; await or return every promise | no floating promises |
+| Read configuration from the environment once, into a settings module | single place, no scattered `process.env` |
+| Validate at the boundary: request, file, API, environment | untrusted data enters here |
+| `throw new Error("...")` with context and value | never a bare throw or a string |
+| Every `fetch` gets a timeout | no hanging requests |
+| Commit the lockfile; never commit `node_modules/` | reproducible installs |
 
 ## Check
 
-1. Read `package.json` `scripts`; run what the project defines.
-2. Otherwise:
-   ```bash
-   npm run lint
-   npm test
-   node --check src/*.js
-   ```
+```bash
+node --check <file>     # syntax on every changed file
+```
+
+Then run the project's own lint/test scripts as its package.json defines them. Never claim "tested" without the command and its output.
 
 ## Never
 
-- Commit `node_modules/`.
-- Commit a lockfile resolution you did not understand.
-- Leave an unawaited promise or an empty `catch`.
-- Use `==` across number and string.
+- `require` in new ESM projects; `==`; floating promises; empty `catch`.
 - Hardcode a URL, port or key that differs per environment.
-- Add a dependency the standard library or an existing dependency covers.
+- Add a dependency the standard library or an existing one covers.
 - Ship without the Node version stated.

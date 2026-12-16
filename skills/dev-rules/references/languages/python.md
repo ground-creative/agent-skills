@@ -1,53 +1,31 @@
 # Python
 
-## Shape
-
-A single script needs none of this.
-
-```
-<project>/
-├── README.md
-├── pyproject.toml
-├── src/<package>/
-├── scripts/
-└── tests/
-```
-
-- Use `pyproject.toml`. Keep `requirements.txt` only in a project that
-  already has one; never keep both.
-- Create a virtual environment per project.
-- Declare every dependency and commit the lockfile.
-- Install nothing by hand.
-- A project that already has a structure follows its own repository.
-
 ## Write
 
-- Read configuration from the environment or a settings module. Never write a
-  path or secret into a module. Make a missing required setting stop the
-  program and name it.
-- Put type hints on function signatures.
-- Pass `encoding="utf-8"` to every `open`.
-- Use `pathlib`: `Path("a") / "b"`.
-- Catch only the exception you handle; let others propagate.
-- Use `with` for anything that opens.
-- Use `None` for a default that is a container; create it inside the
-  function.
+| Practice | Why |
+| --- | --- |
+| Type hints on every function signature | caught by `mypy`, self-documenting |
+| `pathlib.Path` for paths: `Path("a") / "b"` | no string path bugs, cross-platform |
+| `encoding="utf-8"` on every `open()` | never platform default |
+| `with` for anything that opens a resource | guarantees close |
+| Catch only the exception you handle | bare `except Exception` hides bugs |
+| `None` as default for container params; create inside the function | avoids shared mutable default |
+| Read config from environment/settings module; missing required key stops the program and names it | no silent defaults, no secrets in code |
+| `logging`, never `print()` for diagnostics | `print` in commits is debug litter |
+| Virtual environment per project; `pyproject.toml`; commit the lockfile | reproducible installs |
 
 ## Check
 
 ```bash
-python3 -m compileall -q src
-python3 -m pytest -q
+python3 -m compileall -q src    # syntax
 ```
 
-Run the narrowest while working and all of `scripts/` before finishing.
+Then run the project's own tests as its README names them (e.g. `pytest`). Never claim "tested" without the command and its output.
 
 ## Never
 
-- Install into the system Python.
-- Commit a virtual environment, `__pycache__` or `.pyc`.
+- Install into system Python.
+- Commit a virtualenv, `__pycache__` or `.pyc`.
 - Hardcode a path, URL or secret that differs per machine.
-- Catch `Exception` to hide an error.
-- Leave a debugging `print()` in a commit; use logging.
-- Write a file with the platform's default encoding.
-- Add a dependency the standard library covers.
+- `except Exception` to hide an error.
+- Leave a `print()` in a commit; use logging.

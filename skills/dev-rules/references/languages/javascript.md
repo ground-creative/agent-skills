@@ -1,48 +1,31 @@
 # JavaScript
 
-## Shape
+## Write
 
-```
-<project>/
-├── index.html
-├── src/
-│   ├── main.js
-│   ├── components/
-│   ├── styles/
-│   └── utils/
-├── package.json
-├── package-lock.json    committed
-├── vite.config.js       or webpack.config.js, esbuild.js
-└── README.md
-```
-
-- Use ES modules (`"type": "module"` in package.json, or `<script type="module">`).
-- Named exports over default exports.
-- `const` by default, `let` when reassigned. Never `var`.
-- `===`. Never `==`.
-- `async`/`await`. Await or return every promise; never leave one floating.
-- Validate at the boundary: DOM events, fetch responses, user input.
-- Throw `new Error` with what was being done and the value. Never a bare throw or a string.
-- Give every `fetch` a timeout.
+| Practice | Why |
+| --- | --- |
+| ES modules: `"type": "module"` or `<script type="module">` | standard, tree-shakeable |
+| `import`/`export`; named exports over default | clearer dependencies |
+| `const` by default, `let` when reassigned; never `var` | `var` hoists and leaks |
+| `===` always, never `==` | no silent type coercion |
+| `async`/`await`; await or return every promise | no floating promises |
+| Validate at the boundary: DOM events, fetch responses, user input | untrusted data enters here |
+| `throw new Error("...")` with what was being done and the value | never a bare throw or a string |
+| Every `fetch` gets a timeout | no hanging requests |
+| Commit the lockfile; never commit `node_modules/` or build output | reproducible installs |
 
 ## Check
 
-1. Read `package.json` `scripts`; run what the project defines.
-2. Otherwise:
-   ```bash
-   npm run lint
-   npm test
-   npm run build
-   ```
+```bash
+node --check <file>     # syntax on every changed file
+```
+
+Then run the project's own lint/test/build scripts as its package.json defines them. Never claim "tested" without the command and its output.
 
 ## Never
 
-- Commit `node_modules/`.
-- Commit `dist/` or `build/` output.
-- Commit a lockfile resolution you did not understand.
-- Leave an unawaited promise or an empty `catch`.
-- Use `==` across number and string.
+- `==` across number and string.
+- `var`; floating promises; empty `catch`.
+- `eval()` or `document.write()`.
 - Hardcode a URL, port or key that differs per environment.
-- Add a dependency the standard library or an existing dependency covers.
-- Manipulate DOM outside component lifecycle.
-- Use `document.write` or `eval`.
+- Add a dependency the standard library or an existing one covers.

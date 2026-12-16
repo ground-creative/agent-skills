@@ -97,7 +97,7 @@ Write every question so a non-coder can answer from what they want. Card title =
 | a new project — its card, then the pattern | `references/new-project.md` | there is no repository yet |
 | changing, fixing or extending existing code | `references/maintenance.md` | read-first rules for code that already works |
 | `gh` login, token scopes, SSH keys, repo watch | `references/setup.md` | when a board or git call fails on login |
-| writing a language | `references/languages/<lang>.md` | the standard for that language |
+| writing a language | `references/languages/<lang>.md` — php, python, javascript, node | practice, check commands and anti-patterns for that language |
 
 - Read `git.md` before any commit or push. Do not use it for board work.
 - If the table lists no reference for a stack, follow the project's README only.
