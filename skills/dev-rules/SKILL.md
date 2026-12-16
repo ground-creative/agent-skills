@@ -92,12 +92,16 @@ Write every question so a non-coder can answer from what they want. Card title =
 
 | The job is | Open | Why you open it |
 | --- | --- | --- |
-| the board — triage, follow-ups, creating cards, statuses | `references/board.md` | every board job starts here |
-| any git work — branching, committing, a PR, a conflict | `references/git.md` | before any commit or push; also holds the no-repository-issues rule |
-| a new project — its card, then the pattern | `references/new-project.md` | there is no repository yet |
-| changing, fixing or extending existing code | `references/maintenance.md` | read-first rules for code that already works |
-| `gh` login, token scopes, SSH keys, repo watch | `references/setup.md` | when a board or git call fails on login |
-| writing a language | `references/languages/<lang>.md` — php, python, javascript, node | practice, check commands and anti-patterns for that language |
+| the board — triage, follow-ups, creating cards, statuses | [references/board.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/board.md) | every board job starts here |
+| any git work — branching, committing, a PR, a conflict | [references/git.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/git.md) | before any commit or push; also holds the no-repository-issues rule |
+| a new project — its card, then the pattern | [references/new-project.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/new-project.md) | there is no repository yet |
+| changing, fixing or extending existing code | [references/maintenance.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/maintenance.md) | read-first rules for code that already works |
+| `gh` login, token scopes, SSH keys, repo watch | [references/setup.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/setup.md) | when a board or git call fails on login |
+| writing PHP | [references/languages/php.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/php.md) | practice, checks, anti-patterns |
+| writing Python | [references/languages/python.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/python.md) | practice, checks, anti-patterns |
+| writing JavaScript (browser) | [references/languages/javascript.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/javascript.md) | practice, checks, anti-patterns |
+| writing Node | [references/languages/node.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/node.md) | practice, checks, anti-patterns |
+| writing HTML/CSS | [references/languages/html.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/html.md) | semantic markup, accessibility, styling rules |
 
-- Read `git.md` before any commit or push. Do not use it for board work.
+- Read [git.md](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/git.md) before any commit or push. Do not use it for board work.
 - If the table lists no reference for a stack, follow the project's README only.

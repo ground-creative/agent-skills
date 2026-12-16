@@ -1,8 +1,26 @@
 # PHP
 
+## Values: config vs env — never hardcode
+
+Anything that can change between environments or that someone outside the code needs to see must live outside the code:
+
+| Kind of value | Where it lives | Example |
+| --- | --- | --- |
+| Secret (API key, DB password, token) | `.env` (never committed) + `.env.example` documenting every key | `DB_PASSWORD=` |
+| Environment-specific setting (URL, port, debug flag, feature toggle) | `.env` | `APP_URL=https://example.com` |
+| Business fact / content the site displays (prices, company details, feature list) | a config file the project reads, not a PHP literal | `config/company.php` |
+| User-visible text, translations | a locale/copy file, read through a helper — never a string typed into a template | `locales/en/messages.json` |
+
+Rules:
+
+- **Never hardcode** a value that belongs in any of the rows above. Not in PHP, not in any language. One value, one place.
+- A missing required `.env` key throws an error that names the key. Never silently default a secret or a URL.
+- `.env` is in `.gitignore`. `.env.example` has every key, empty values, and what each does.
+- When in doubt which one: env = per-environment/secret, config file = business data the code reads. If it changes often and feeds other apps, it is shared business data → board card, one maintained source outside the code.
+
 ## Write
 
-| Practice | Example |
+| Practice | Example / why |
 | --- | --- |
 | `declare(strict_types=1);` at the top of every file | catches silent type coercion |
 | Type-hint parameters, returns, properties | `function foo(string $x): int` |
@@ -17,14 +35,12 @@
 | `json_encode(..., JSON_THROW_ON_ERROR)` (7.3+) | silent failure corrupts data |
 | Catch specific exceptions only | never swallow unexpected errors |
 | `DateTimeImmutable`, never mutate `DateTime` | bug magnet |
-| `.env` never committed; `.env.example` lists every key | secrets leak |
 | Composer autoload, no manual `require` chains | |
-| Read config from environment; missing key = error naming it | never silently default |
 
 ## Check
 
 ```bash
-find . -name '*.php' -print0 | xargs -0 -n1 php -l   # syntax, every changed file
+find . -name '*.php' -print0 | xargs -0 -n1 php -l   # syntax on every changed file
 ```
 
 Then run the project's own tests as its README names them. Never claim "tested" without the command and its output.
@@ -33,6 +49,6 @@ Then run the project's own tests as its README names them. Never claim "tested" 
 
 - Concatenate SQL. Use prepared statements.
 - `eval()` or `include` of user input. RCE vector.
-- Hardcode a secret, path, URL or key in PHP.
+- Hardcode any value from the table above (secret, env setting, business fact, user-visible text) in PHP.
 - Close a pure-PHP file with `?>`.
 - Leave `var_dump`, `print_r` or debug statements in a commit.

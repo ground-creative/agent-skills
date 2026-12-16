@@ -1,5 +1,13 @@
 # JavaScript
 
+## Values: config vs env — never hardcode
+
+In the browser there is no `.env`. Rules:
+
+- **Never hardcode** an API URL, port, key or any environment-specific value in JS. Read it from one settings module (e.g. `import.meta.env` with Vite, or a single `config.js` the build injects).
+- Business data and user-visible text live in data/copy files the code imports — never as literals typed into components.
+- Secrets never ship to the browser at all — anything the client sees is public.
+
 ## Write
 
 | Practice | Why |
@@ -27,5 +35,5 @@ Then run the project's own lint/test/build scripts as its package.json defines t
 - `==` across number and string.
 - `var`; floating promises; empty `catch`.
 - `eval()` or `document.write()`.
-- Hardcode a URL, port or key that differs per environment.
+- Hardcode a URL, port, key, secret or business value that belongs in config.
 - Add a dependency the standard library or an existing one covers.

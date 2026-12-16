@@ -1,5 +1,15 @@
 # Python
 
+## Values: config vs env — never hardcode
+
+| Kind of value | Where it lives |
+| --- | --- |
+| Secret (API key, DB password, token) | environment variable, never in code; document in `.env.example` |
+| Environment-specific setting (URL, port, debug flag) | environment / settings module |
+| Business data the script processes or displays | a data/config file the project reads — never a literal in a module |
+
+Rules: same as every language — **never hardcode** secrets, env-specific values, or business data. A missing required setting stops the program and names it. Never silently default.
+
 ## Write
 
 | Practice | Why |
@@ -26,6 +36,6 @@ Then run the project's own tests as its README names them (e.g. `pytest`). Never
 
 - Install into system Python.
 - Commit a virtualenv, `__pycache__` or `.pyc`.
-- Hardcode a path, URL or secret that differs per machine.
+- Hardcode a path, URL, secret or business value that belongs in env/config.
 - `except Exception` to hide an error.
 - Leave a `print()` in a commit; use logging.
