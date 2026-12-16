@@ -97,10 +97,10 @@ Write every question so a non-coder can answer from what they want. Card title =
 | a new project — its card, then the pattern | `references/new-project.md` | there is no repository yet |
 | changing, fixing or extending existing code | `references/maintenance.md` | read-first rules for code that already works |
 | `gh` login, token scopes, SSH keys, repo watch | `references/setup.md` | when a board or git call fails on login |
-| writing PHP | `references/languages/php.md` | coding patterns, shape, write rules, checks, and Never rules for PHP |
-| writing Python | `references/languages/python.md` | coding patterns, shape, write rules, checks, and Never rules for Python |
-| writing JavaScript | `references/languages/javascript.md` | coding patterns, shape, write rules, checks, and Never rules for JavaScript (client) |
-| writing Node | `references/languages/node.md` | coding patterns, shape, write rules, checks, and Never rules for Node.js |
+| writing PHP | `references/languages/php.md` | [Shape, Write, Check, Never](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/php.md) |
+| writing Python | `references/languages/python.md` | [Shape, Write, Check, Never](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/python.md) |
+| writing JavaScript | `references/languages/javascript.md` | [Shape, Write, Check, Never](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/javascript.md) |
+| writing Node | `references/languages/node.md` | [Shape, Write, Check, Never](https://github.com/ground-creative/agent-skills/blob/main/skills/dev-rules/references/languages/node.md) |
 
 - Read `git.md` before any commit or push. Do not use it for board work.
 - If the table lists no reference for a stack, follow the project's README only.
