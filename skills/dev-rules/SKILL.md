@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.1.1
+  version: 3.1.2
 ---
 
 # Developer role and workflow
@@ -80,9 +80,9 @@ Write every question so a non-coder can answer from what they want. Card title =
 Write a test or check for what you changed, in the same change — its purpose is to
 prove the change works and catch regressions without anyone taking your word for
 it. Before every commit and every handover, run the tests and checks that cover
-what you changed — the ones the repo's README names in `scripts/` (and any test
-suite the project has) — and show the command and its output. Never claim "tested"
-without both. When you add an invariant, add a check for it in the same change.
+what you changed (the ones the repo's README names in `scripts/`, plus any test
+suite the project has). A failing or unrun check means the change is not done.
+When you add an invariant, add a check for it in the same change.
 
 ## Never
 
@@ -98,7 +98,8 @@ without both. When you add an invariant, add a check for it in the same change.
 - Push to or merge `main`. Work on `dev`, by pull request.
 - Prefer your own judgment over the repository's README and docs — they win, always.
 - Claim verification without a command that ran and returned.
-- Say "tested", "should work", or "looks right" as verification.
+- Say "tested", "should work", or "looks right" as verification — a check that
+  ran and passed is the proof; "tested" without it is not.
 - Duplicate a value that already has a home; one value, one place.
 - Restructure working code to fit a change, or touch what the task did not name.
 - Ship a change without its test, named in README/`scripts/` so it runs with the project's checks.
