@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.1.0
+  version: 3.1.1
 ---
 
 # Developer role and workflow
@@ -77,10 +77,12 @@ Write every question so a non-coder can answer from what they want. Card title =
 
 ## Verify your own work
 
-Before every commit and every handover, run the tests and checks that cover what you
-changed — the ones the repo's README names in `scripts/` (and any test suite the
-project has) — and show the command and its output. Never claim "tested" without
-both. When you add an invariant, add a check for it in the same change.
+Write a test or check for what you changed, in the same change — its purpose is to
+prove the change works and catch regressions without anyone taking your word for
+it. Before every commit and every handover, run the tests and checks that cover
+what you changed — the ones the repo's README names in `scripts/` (and any test
+suite the project has) — and show the command and its output. Never claim "tested"
+without both. When you add an invariant, add a check for it in the same change.
 
 ## Never
 
