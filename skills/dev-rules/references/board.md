@@ -8,9 +8,9 @@ The board has one `Status` field. You change that field and nothing else.
 | --- | --- |
 | `Todo` | yours — the work has not been started |
 | `Requires followup` | yours — the Reviewer has replied |
-| `In Progress` | yours — you are working on it |
+| `In progress` | yours — you are working on it |
 | `Waiting` | the Reviewer's — an answer is owed |
-| `In Review` | the Reviewer's — the finished work is being read |
+| `In review` | the Reviewer's — the finished work is being read |
 | `Paused` | nobody's. It is not being worked on; leave it |
 | `Done` | the work is finished |
 | `Production` | it is live |
@@ -23,8 +23,8 @@ The Reviewer handles that.
 
 - Your cards are the open items assigned to you, in the `Project` the README
   names. Fetch those and nothing else — no project-wide scan.
-- Your turn: one of them at `Todo`, `Requires followup` or `In Progress`.
-- Not your turn: `Waiting`, `In Review`, `Paused`, `Done`, `Production`.
+- Your turn: one of them at `Todo`, `Requires followup` or `In progress`.
+- Not your turn: `Waiting`, `In review`, `Paused`, `Done`, `Production`.
 - Your turn on a draft: a draft assigned to you at `Requires followup`.
 - Never change an assignee. Not to yourself, not to anyone else, not on any
   card, not on any draft.
@@ -49,7 +49,7 @@ query. Do not work from conversation memory or the notification inbox.
 ### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Todo" or .name == "Requires followup" or .name == "In Progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Todo" or .name == "Requires followup" or .name == "In progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
@@ -74,7 +74,7 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 - For a draft, read its body, not comments.
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { type fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on DraftIssue { title body updatedAt assignees(first: 5) { nodes { login } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.type == "DRAFT_ISSUE") | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Requires followup" or .name == "In Progress"))) | select(any(.fieldValues.nodes[]; .field.name == "Project" and (.name == "New Project" or .name == "Miscellaneous"))) | {title: .content.title, project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), updatedAt: .content.updatedAt, body: .content.body}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { type fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on DraftIssue { title body updatedAt assignees(first: 5) { nodes { login } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.type == "DRAFT_ISSUE") | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Requires followup" or .name == "In progress"))) | select(any(.fieldValues.nodes[]; .field.name == "Project" and (.name == "New Project" or .name == "Miscellaneous"))) | {title: .content.title, project: ([.fieldValues.nodes[] | select(.field.name == "Project") | .name][0]), updatedAt: .content.updatedAt, body: .content.body}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link and `<me>` from
@@ -126,7 +126,7 @@ Do follow-up before create.
 5. Answer in the card: what you did, how you verified it, and the questions
    still open numbered as on the card — or `Questions: none.`.
 6. Set the `Status` that says whose turn it is:
-   - still working → `In Progress`
+   - still working → `In progress`
    - a question the Reviewer must answer → `Waiting`
    - finished → `Done`
 
@@ -278,10 +278,10 @@ there is no repository.
 ## Statuses
 
 - You set three statuses, and only these: `Waiting` when you create a card or
-  hand back a question, `In Progress` while you work, `Done` when you finish.
-- `Requires followup` is the Reviewer's reply. `In Review`, `Paused` and `Production` belong to the Reviewer. Never set any of them.
+  hand back a question, `In progress` while you work, `Done` when you finish.
+- `Requires followup` is the Reviewer's reply. `In review`, `Paused` and `Production` belong to the Reviewer. Never set any of them.
 - You never close or reopen an issue. Its state is the Reviewer's to change.
-- `In Review` and `Paused` both mean: do not act on it. `In Review` is being
+- `In review` and `Paused` both mean: do not act on it. `In review` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
   yours to change.
 - Never change an assignee, on any card or draft, ever. You assign yourself
@@ -324,7 +324,7 @@ there is no repository.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer without its open questions, or `Questions: none.`
 - Set `Priority`.
-- Set or move `Requires followup`, `In Review`, `Paused` or `Production`.
+- Set or move `Requires followup`, `In review`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
   the Reviewer's to change.
 - Create a repository to host a board item, or create/use a repository issue
