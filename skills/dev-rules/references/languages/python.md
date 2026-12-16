@@ -18,6 +18,7 @@ A single script needs none of this.
 - Create a virtual environment per project.
 - Declare every dependency and commit the lockfile.
 - Install nothing by hand.
+- A project that already has a structure follows its own repository.
 
 ## Write
 
