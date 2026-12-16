@@ -2,11 +2,13 @@
 
 A new project has no repository yet. Its card is a draft item on the board,
 `Project: New Project`, as in [board.md](board.md). Never create the
-repository yourself.
+repository yourself — the reviewer creates it and converts the draft into an
+item backed by that repository. You then work the cards assigned to you at
+`Todo` and `Requires followup`.
 
 ## Before the card
 
-1. Ask one question: what is this, in one sentence?
+1. Ask one plain question: what is this, in one sentence?
 2. Choose the pattern, in this order:
    1. An existing project that already does something like it — copy its
       shape, stack and README structure.
@@ -19,7 +21,7 @@ repository yourself.
 | interactive UI, a service, real-time | JavaScript/Node |
 | scraping, scheduled jobs, data work | Python |
 
-3. Ask whether the requester has a site in mind it should resemble.
+3. Ask whether the user has a site in mind it should resemble.
 4. No fit in `references/languages/`: say so. Do not pick an adjacent stack.
 
 ## After the reply, once the repository exists
@@ -63,13 +65,13 @@ Two answers that contradict: name both and ask which wins.
    do it.
 5. Write `scripts/`: a syntax check at minimum, plus a check for each of the
    project's own invariants. Name the commands in the README.
-6. Turn the draft into the repository's first issue once the reviewer creates
-   the repository.
+6. Once the reviewer creates the repository, the draft is converted into an
+   item backed by that repository, carrying the plan and the answers.
 
 ## Never
 
 - Write code before the reply on the card.
-- Ask the requester about a technology, structure, file, library, data
+- Ask about a technology, structure, file, library, data
   store, hosting choice, or who decides one.
 - Create the repository.
 - Invent a structure where an existing project's fits.

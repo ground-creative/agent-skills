@@ -1,7 +1,8 @@
 # PHP
 
-Use for server-rendered sites. A project that already has a different shape
-follows its own README.
+Open this when picking the pattern for a new project or when writing PHP in an
+existing one, so the code matches the standard shape. Use for server-rendered
+sites. A project that already has a different shape follows its own README.
 
 ## Shape
 

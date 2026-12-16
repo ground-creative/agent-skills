@@ -10,9 +10,11 @@ Read in this order and stop at the first that answers the question:
 3. The whole file you are about to change.
 4. A neighbouring implementation of something similar.
 
-If the README and `docs/` do not explain the structure, write what is
-missing, on `dev`, and commit it with a message that says why. The reviewer
-owns these documents and reviews the commit. Then continue the change.
+If the README and `docs/` do not explain the structure, do not write the
+docs yourself: open one `Change:` card — the reviewer writes the standards
+docs and the README specs and answers on the card with what was written and
+where, then you correct the code to match them (see *Work flow* step 1 of
+[SKILL.md](../SKILL.md)). Then continue the change.
 
 ## Search before you add
 

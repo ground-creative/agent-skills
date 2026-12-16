@@ -44,8 +44,10 @@ Three branches, three roles:
 3. Put four things in the description: what changed; why; how it was verified,
    with the commands and what they returned; what a reviewer must know —
    config key, migration, deploy step, deliberate follow-up.
-4. Put `Closes #N` for the card the pull request belongs to.
-5. Keep one topic per pull request. Raise an unrelated bug as its own card.
+4. Name the board card the pull request belongs to (its title and, when the
+   board links one, its number) in the description. Never a repository issue —
+   see the rule below.
+5. Keep one topic per pull request. Raise an unrelated bug as its own board card.
 
 ## Conflict
 
@@ -71,3 +73,4 @@ Three branches, three roles:
 - `git reset --hard` or `git clean -fdx` to tidy up.
 - Rebase a shared branch.
 - Invent a conflict resolution in code you did not write.
+- Create, edit, comment on, close or otherwise use repository issues (`gh issue ...`) to track work. All work is tracked as items on the project board, per [board.md](board.md). When a PR description or commit needs to reference the work, name the board card instead.

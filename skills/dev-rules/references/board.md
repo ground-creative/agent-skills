@@ -7,23 +7,23 @@ The board has one `Status` field. You change that field and nothing else.
 | Status | Whose turn |
 | --- | --- |
 | `Todo` | yours — the work has not been started |
-| `Requires followup` | yours — the requester has replied |
+| `Requires followup` | yours — the reviewer has replied |
 | `In Progress` | yours — you are working on it |
-| `Waiting` | the requester's — an answer is owed |
-| `Reviewing` | the requester's — the finished work is being read |
+| `Waiting` | the reviewer's — an answer is owed |
+| `Reviewing` | the reviewer's — the finished work is being read |
 | `Paused` | nobody's. It is not being worked on; leave it |
 | `Done` | the work is finished |
 | `Production` | it is live |
 
 The GitHub issue's own state — open or closed — is not yours to change. It is not
 tied to the `Status` field, and setting a status never closes or reopens an issue.
-The requester handles that.
+The reviewer handles that.
 
 ## Find your cards and turns
 
-- Your cards are the open issues assigned to you, in the `Project` the README
+- Your cards are the open items assigned to you, in the `Project` the README
   names. Fetch those and nothing else — no project-wide scan.
-- Your turn: one of them at `Requires followup` or `In Progress`.
+- Your turn: one of them at `Todo`, `Requires followup` or `In Progress`.
 - Not your turn: `Waiting`, `Reviewing`, `Paused`, `Done`, `Production`.
 - Your turn on a draft: a draft assigned to you at `Requires followup`.
 - Never change an assignee. Not to yourself, not to anyone else, not on any
@@ -35,8 +35,7 @@ The requester handles that.
    planned* section names the board link and the `Project` value cards carry.
 2. Section missing: ask which board once, then write the section in.
 3. README missing: same, and create the README.
-4. Request made outside any project folder: ask which project once, and say
-   plainly the answer will not survive the next conversation. Never guess.
+4. Request made outside any project folder: ask which project once. Never guess.
 5. One project per session: the folder you are in. Another project is
    another repository — switch only when the user names it, then read that
    repository's README first.
@@ -50,7 +49,7 @@ query. Do not work from conversation memory or the notification inbox.
 ### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Requires followup" or .name == "In Progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Todo" or .name == "Requires followup" or .name == "In Progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
@@ -58,7 +57,7 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   while `hasNextPage`.
 - Set `<project>` to the repository you are in. Do not query another
   project's cards. Switch only when the user names it.
-- Read each returned card as your turn. A requester's reply has set the
+- Read each returned card as your turn. A reviewer's reply has set the
   board status to `Requires followup` on it.
 - On a board with different stage names, replace the status names in the
   query with that board's.
@@ -89,8 +88,7 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 
 - Run the inbox only after triage.
 - Read it for: an @mention, an unassigned thread, anything newly `Done`.
-- Ignore an unread entry for a card triage already returned. Act on the
-  card.
+- Ignore an unread entry for a card triage already returned. Act on the card.
 - Expect no notification from your own comments, moves and reassignments.
 - When a repository becomes a working project, watch it once:
   `gh api -X PUT repos/<owner>/<repo>/subscription`
@@ -126,45 +124,44 @@ Do follow-up before create.
       [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
       for every commit and PR. Read that repository's README first.
 5. Answer in the card: what you did, how you verified it, and the questions
-   still open numbered as on the card — or `Questions: none`.
+   still open numbered as on the card — or `Questions: none.`.
 6. Set the `Status` that says whose turn it is:
    - still working → `In Progress`
-   - a question the requester must answer → `Waiting`
+   - a question the reviewer must answer → `Waiting`
    - finished → `Done`
 
-   You never change the issue's own state. The requester does.
+   You never change the issue's own state. The reviewer does.
 7. Go to step 1.
 
 ### Progress check
 
 1. Run triage.
-2. List each card it returns: number, title, state, whose turn, the reply the
-   requester owes.
+2. List each card it returns: number, title, status, whose turn, the reply
+   the reviewer owes.
 3. Recommend the first card as in the loop's step 3. Do not start it until
    the user chooses.
 
 ### Thin replies
 
-- "Yes", "do it", half a phone number: do what the reply plainly says. Deduce
-  the technical side from the repository and code.
-- A reply ambiguous between two different works: ask one question in the
-  card.
+- "Yes", "do it", half a phone number: do what the reply plainly says. Deduce the technical side from the repository and code.
+- A reply ambiguous between two different works: ask one question in the card.
 
 ## Create: the task
 
 1. Check the repository as below.
-2. Ask the requester the questions below.
-3. Create one issue with the fields below.
+2. Ask the plain-words questions below.
+3. Create one board item with the fields below.
 
 ### The repository
 
 1. README names it: your project folder is the repository; its board section
-   is the `Project` value. The issue is created in that repository.
-2. Request touches this repository → the issue goes here, no asking.
+   is the `Project` value. The item is placed for that project.
+2. Request touches this repository → the item carries its `Project` value, no asking.
 3. Request touches another project, no folder open: state the repository you
    believe it is and ask once for a yes.
 4. No repository anywhere: the new-project draft below, or ask once.
-5. Never create a repository to host an issue.
+5. Never create a repository to host a board item, and never create or use a
+   repository issue for tracking — items on the board only, per [git.md](git.md).
 
 ### The standards
 
@@ -173,12 +170,13 @@ kind of change lives, `docs/` for the obvious things, `.env.example` for
 values, editable content files, and the `scripts/` checks. Check once per
 session, before the first change.
 
-- Not met: write what is missing, on `dev`, and commit it with a message that
-  says why. No card.
+- Not met: open one `Change:` card. The reviewer writes the standards docs and
+  answers on the card with what was written and where; then you correct the
+  code to match. See *Work flow* step 1 of [SKILL.md](../SKILL.md).
 - Whether a change needs a card is decided by one list, the one in *Work flow*
   step 2 of [SKILL.md](../SKILL.md). It is not repeated here.
 
-- Ask the requester, one question at a time, in the words they used:
+- Ask, one question at a time, in plain words:
   - Change: what is needed?
   - Fix: what is broken, what should it do instead?
   - Why: what should it do for them?
@@ -191,20 +189,18 @@ session, before the first change.
 
 | Field | Value |
 | --- | --- |
-| Title | `Change:` / `Fix:` / `New project:` + the requester's words |
-| Repository | the one the work touches; none for a draft |
+| Title | `Change:` / `Fix:` / `New project:` + the task in plain words |
 | Project | the README's value, `New Project`, or `Miscellaneous` |
 | Status | `Waiting` |
 | Priority | empty |
 | Assignee | **you, the developer** — always |
 
-Assign yourself on every card and draft you create. The requester never
-holds the assignee field: it stays on the developer for the life of the
-item.
+Assign yourself on every card and draft you create. The assignee field stays
+on the developer for the life of the item. Never change it after.
 
 ### The title
 
-Write the prefix, then the requester's own words:
+Write the prefix, then the task in plain words:
 
 | Work | Prefix | Example |
 | --- | --- | --- |
@@ -212,30 +208,25 @@ Write the prefix, then the requester's own words:
 | fix | `Fix:` | `Fix: contact form rejects Italian phone numbers` |
 | new project | `New project:` | `New project: booking site for the boat rentals` |
 
-- Use the requester's words, not a cleaner phrasing.
+- Say what the task is in plain words, not a quote of the user's message.
 - Write lowercase after the prefix, except names. Add no trailing full stop.
-- Add no technical word the requester did not use; put the technical reading
-  in the body.
+- Add no technical word the user did not need to make their point; put the technical reading in the body.
 - Short enough to scan.
 
 ### The card body
 
-- Fill the card body with four sections: *The task*, *What is needed*,
-  *Questions*, *Status*, as below.
-- Put plain words in *The task*: what the requester asked for and why, in
-  their words, then one line `Change:` or `Fix:`.
+Three sections: *The task*, *What is needed*, *Questions*.
+
+- Put plain words in *The task*: what is needed and why — the task itself makes this clear, so do not restate who asked for it.
 - Write *What is needed* yourself, from the repository and code.
-- List *Questions* as a numbered list, or write "None — waiting to hear from
-  you."
+- List *Questions* as a numbered list, or write `Questions: none.` The board `Status` field already says whose turn it is — no status footer in the body.
 
 ```markdown
 ## The task
 
 Change: add a phone field to the contact form.
 
-In plain words: <what the requester asked for, and why — their words>
-
-Change / Fix: <one line>
+<what is needed and why, in plain words>
 
 ## What is needed
 
@@ -247,19 +238,14 @@ comes from>
 1. <question>
 2. <question>
 
-or: None — waiting to hear from you.
-
-## Status
-
-_Waiting. Your reply on this card is what gets done; work starts when it
-arrives._
+or: Questions: none.
 ```
 
 ### No repository — draft items
 
-A draft item is a card with no issue. It has no comment thread: the whole
-conversation is written in its body. It is a conversation between two
-people, you and the requester. Do not loop in other people.
+A draft item is a board item with no backing issue. It has no comment thread: the whole
+conversation is written in its body. It is a conversation between two people, you and the
+reviewer. Do not loop in other people.
 
 | Project value | Use for |
 | --- | --- |
@@ -268,24 +254,24 @@ people, you and the requester. Do not loop in other people.
 
 | Board status | Whose turn |
 | --- | --- |
-| `Waiting` | the requester |
+| `Waiting` | the reviewer |
 | `Requires followup` | you |
 | `Paused` | nobody |
-| `Done` | the requester |
+| `Done` | the reviewer |
 
-1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee the person talking to you. Status `Waiting`.
-2. The assignee stays on the developer for the life of the draft. Do not change it.
+1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee you. Status `Waiting`.
+2. The assignee stays on you for the life of the draft. Do not change it.
 3. Your turn: the draft is assigned to you and at `Requires followup`.
 4. When it is your turn, do what the newest text in the body says. Write your reply as newly typed text at the end of the body. List the questions still open in it.
-5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The requester may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
+5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The reviewer may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
 6. After replying, set the status to `Waiting`. Always, open questions or not.
-7. For `New Project`: wait for the reviewer to create the repository, then convert the draft into an issue in that repository, carrying the plan and the answers.
-8. Set `Done` only when the requester says so. A draft has no issue to close.
+7. For `New Project`: the reviewer creates the repository and converts the draft into an item backed by that repository, carrying the plan and the answers. From then on you work your cards at `Todo` and `Requires followup`.
+8. Set `Done` only when the reviewer says so.
 
 ### What says what, not how
 
 State in the task what must happen. Do not choose an API, model, library or
-file structure there; decide those when the work is done, against the
+file structure there; decide those when the work starts, against the
 repository's own standards. Follow [new-project.md](new-project.md) when
 there is no repository.
 
@@ -293,9 +279,8 @@ there is no repository.
 
 - You set three statuses, and only these: `Waiting` when you create a card or
   hand back a question, `In Progress` while you work, `Done` when you finish.
-- `Requires followup` is the requester's reply. `Reviewing`, `Paused` and
-  `Production` belong to the requester. Never set any of them.
-- You never close or reopen an issue. Its state is the requester's to change.
+- `Requires followup` is the reviewer's reply. `Reviewing`, `Paused` and `Production` belong to the reviewer. Never set any of them.
+- You never close or reopen an issue. Its state is the reviewer's to change.
 - `Reviewing` and `Paused` both mean: do not act on it. `Reviewing` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
   yours to change.
@@ -309,9 +294,8 @@ there is no repository.
 1. After creating a card or draft, fetch the item with the lookup query,
    then check what you set against this table:
 
-| Field | An issue | A draft |
+| Field | A board item | A draft |
 | --- | --- | --- |
-| Repository | the one the work touches, per *The repository* | does not apply |
 | Project | the README's value | `New Project` or `Miscellaneous` |
 | Status | `Waiting` | `Waiting` |
 | Assignee | yourself | yourself |
@@ -332,18 +316,18 @@ there is no repository.
 - Work a card when the newest comment is your own.
 - Change an assignee, ever — not by adding yourself to an existing card, not
   by reassigning someone to someone.
-- Work a card when the newest comment is your own.
 - Work a draft that is not assigned to you, or is not at `Requires followup`.
 - Write in a draft body, or a card comment, without a heading or signature
   that names your login.
-- Ask the requester about a technology, structure, file, library, data
+- Ask about a technology, structure, file, library, data
   store, hosting choice, or who decides one.
 - Guess what an ambiguous reply meant — one question in the card.
-- End an answer without its open questions, or `Questions: none`.
+- End an answer without its open questions, or `Questions: none.`
 - Set `Priority`.
 - Set or move `Requires followup`, `Reviewing`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
-  the requester's to change.
-- Create a repository to host an issue.
+  the reviewer's to change.
+- Create a repository to host a board item, or create/use a repository issue
+  for tracking work — see [git.md](git.md).
 - Hardcode a board link, project name or login in the skill.
 - Push to `main`, or merge a pull request — see [git.md](git.md).
