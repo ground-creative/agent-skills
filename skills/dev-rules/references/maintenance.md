@@ -11,7 +11,7 @@ Read in this order and stop at the first that answers the question:
 4. A neighbouring implementation of something similar.
 
 If the README and `docs/` do not explain the structure, do not write the
-docs yourself: open one `Change:` card — the reviewer writes the standards
+docs yourself: open one `Change:` card — the Reviewer writes the standards
 docs and the README specs and answers on the card with what was written and
 where, then you correct the code to match them (see *Work flow* step 1 of
 [SKILL.md](../SKILL.md)). Then continue the change.
@@ -32,7 +32,7 @@ exists.
 
 ## Make the change
 
-1. Make the smallest change a reviewer can follow as one thing.
+1. Make the smallest change a Reviewer can follow as one thing.
 2. Leave everything the task did not name exactly as it is.
 3. Match the naming, error handling and return style of the file.
 4. Change the document that lists anything you add — config key, route,

@@ -7,24 +7,24 @@ The board has one `Status` field. You change that field and nothing else.
 | Status | Whose turn |
 | --- | --- |
 | `Todo` | yours — the work has not been started |
-| `Requires followup` | yours — the reviewer has replied |
+| `Requires followup` | yours — the Reviewer has replied |
 | `In Progress` | yours — you are working on it |
-| `Waiting` | the reviewer's — an answer is owed |
-| `Reviewing` | the reviewer's — the finished work is being read |
+| `Waiting` | the Reviewer's — an answer is owed |
+| `In Review` | the Reviewer's — the finished work is being read |
 | `Paused` | nobody's. It is not being worked on; leave it |
 | `Done` | the work is finished |
 | `Production` | it is live |
 
 The GitHub issue's own state — open or closed — is not yours to change. It is not
 tied to the `Status` field, and setting a status never closes or reopens an issue.
-The reviewer handles that.
+The Reviewer handles that.
 
 ## Find your cards and turns
 
 - Your cards are the open items assigned to you, in the `Project` the README
   names. Fetch those and nothing else — no project-wide scan.
 - Your turn: one of them at `Todo`, `Requires followup` or `In Progress`.
-- Not your turn: `Waiting`, `Reviewing`, `Paused`, `Done`, `Production`.
+- Not your turn: `Waiting`, `In Review`, `Paused`, `Done`, `Production`.
 - Your turn on a draft: a draft assigned to you at `Requires followup`.
 - Never change an assignee. Not to yourself, not to anyone else, not on any
   card, not on any draft.
@@ -57,7 +57,7 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   while `hasNextPage`.
 - Set `<project>` to the repository you are in. Do not query another
   project's cards. Switch only when the user names it.
-- Read each returned card as your turn. A reviewer's reply has set the
+- Read each returned card as your turn. A Reviewer's reply has set the
   board status to `Requires followup` on it.
 - On a board with different stage names, replace the status names in the
   query with that board's.
@@ -127,17 +127,17 @@ Do follow-up before create.
    still open numbered as on the card — or `Questions: none.`.
 6. Set the `Status` that says whose turn it is:
    - still working → `In Progress`
-   - a question the reviewer must answer → `Waiting`
+   - a question the Reviewer must answer → `Waiting`
    - finished → `Done`
 
-   You never change the issue's own state. The reviewer does.
+   You never change the issue's own state. The Reviewer does.
 7. Go to step 1.
 
 ### Progress check
 
 1. Run triage.
 2. List each card it returns: number, title, status, whose turn, the reply
-   the reviewer owes.
+   the Reviewer owes.
 3. Recommend the first card as in the loop's step 3. Do not start it until
    the user chooses.
 
@@ -170,20 +170,20 @@ kind of change lives, `docs/` for the obvious things, `.env.example` for
 values, editable content files, and the `scripts/` checks. Check once per
 session, before the first change.
 
-- Not met: open one `Change:` card. The reviewer writes the standards docs and
+- Not met: open one `Change:` card. The Reviewer writes the standards docs and
   answers on the card with what was written and where; then you correct the
   code to match. See *Work flow* step 1 of [SKILL.md](../SKILL.md).
 - Whether a change needs a card is decided by one list, the one in *Work flow*
   step 2 of [SKILL.md](../SKILL.md). It is not repeated here.
 
-- Ask, one question at a time, in plain words:
+- Ask the Operator, one question at a time, in plain words:
   - Change: what is needed?
   - Fix: what is broken, what should it do instead?
   - Why: what should it do for them?
   - Anything unclear.
-- Do not ask about a technology, structure, file, library, data store,
+- Do not ask the Operator about a technology, structure, file, library, data store,
   hosting choice, or who decides one. Read the repository and code, decide
-  the technical side yourself, and write it on the card.
+  the technical side yourself, and write your proposal on the card.
 
 ### The card
 
@@ -193,10 +193,10 @@ session, before the first change.
 | Project | the README's value, `New Project`, or `Miscellaneous` |
 | Status | `Waiting` |
 | Priority | empty |
-| Assignee | **you, the developer** — always |
+| Assignee | **you** — always |
 
 Assign yourself on every card and draft you create. The assignee field stays
-on the developer for the life of the item. Never change it after.
+on you for the life of the item. Never change it after.
 
 ### The title
 
@@ -245,7 +245,7 @@ or: Questions: none.
 
 A draft item is a board item with no backing issue. It has no comment thread: the whole
 conversation is written in its body. It is a conversation between two people, you and the
-reviewer. Do not loop in other people.
+Reviewer. Do not loop in other people.
 
 | Project value | Use for |
 | --- | --- |
@@ -254,19 +254,19 @@ reviewer. Do not loop in other people.
 
 | Board status | Whose turn |
 | --- | --- |
-| `Waiting` | the reviewer |
+| `Waiting` | the Reviewer |
 | `Requires followup` | you |
 | `Paused` | nobody |
-| `Done` | the reviewer |
+| `Done` | the Reviewer |
 
 1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee you. Status `Waiting`.
 2. The assignee stays on you for the life of the draft. Do not change it.
 3. Your turn: the draft is assigned to you and at `Requires followup`.
 4. When it is your turn, do what the newest text in the body says. Write your reply as newly typed text at the end of the body. List the questions still open in it.
-5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The reviewer may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
+5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The Reviewer may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
 6. After replying, set the status to `Waiting`. Always, open questions or not.
-7. For `New Project`: the reviewer creates the repository and converts the draft into an item backed by that repository, carrying the plan and the answers. From then on you work your cards at `Todo` and `Requires followup`.
-8. Set `Done` only when the reviewer says so.
+7. For `New Project`: the Reviewer creates the repository and converts the draft into an item backed by that repository, carrying the plan and the answers. From then on you work your cards at `Todo` and `Requires followup`.
+8. Set `Done` only when the Reviewer says so.
 
 ### What says what, not how
 
@@ -279,9 +279,9 @@ there is no repository.
 
 - You set three statuses, and only these: `Waiting` when you create a card or
   hand back a question, `In Progress` while you work, `Done` when you finish.
-- `Requires followup` is the reviewer's reply. `Reviewing`, `Paused` and `Production` belong to the reviewer. Never set any of them.
-- You never close or reopen an issue. Its state is the reviewer's to change.
-- `Reviewing` and `Paused` both mean: do not act on it. `Reviewing` is being
+- `Requires followup` is the Reviewer's reply. `In Review`, `Paused` and `Production` belong to the Reviewer. Never set any of them.
+- You never close or reopen an issue. Its state is the Reviewer's to change.
+- `In Review` and `Paused` both mean: do not act on it. `In Review` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
   yours to change.
 - Never change an assignee, on any card or draft, ever. You assign yourself
@@ -324,9 +324,9 @@ there is no repository.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer without its open questions, or `Questions: none.`
 - Set `Priority`.
-- Set or move `Requires followup`, `Reviewing`, `Paused` or `Production`.
+- Set or move `Requires followup`, `In Review`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
-  the reviewer's to change.
+  the Reviewer's to change.
 - Create a repository to host a board item, or create/use a repository issue
   for tracking work — see [git.md](git.md).
 - Hardcode a board link, project name or login in the skill.

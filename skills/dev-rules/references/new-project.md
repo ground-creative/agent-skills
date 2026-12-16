@@ -2,17 +2,17 @@
 
 A new project has no repository yet. Its card is a draft item on the board,
 `Project: New Project`, as in [board.md](board.md). Never create the
-repository yourself — the reviewer creates it and converts the draft into an
+repository yourself — the Reviewer creates it and converts the draft into an
 item backed by that repository. You then work the cards assigned to you at
 `Todo` and `Requires followup`.
 
 ## Before the card
 
-1. Ask one plain question: what is this, in one sentence?
+1. Ask **one plain question**: what is this, in one sentence?
 2. Choose the pattern, in this order:
    1. An existing project that already does something like it — copy its
       shape, stack and README structure.
-   2. The closest fit below. Confirm it with the user in one question:
+   2. The closest fit below. Confirm with the Operator in one question:
       "mostly pages and forms, like the X project — is that right?"
 
 | The thing is mostly | Pattern |
@@ -21,25 +21,14 @@ item backed by that repository. You then work the cards assigned to you at
 | interactive UI, a service, real-time | JavaScript/Node |
 | scraping, scheduled jobs, data work | Python |
 
-3. Ask whether the user has a site in mind it should resemble.
+3. Ask whether the Operator has a site in mind it should resemble.
 4. No fit in `references/languages/`: say so. Do not pick an adjacent stack.
 
-## After the reply, once the repository exists
+## After the Reviewer creates the repository
 
-Ask one question at a time:
+The Reviewer writes standards docs and README specs. You correct the code to match them.
 
-1. What changes by itself — articles, prices, availability? Nothing: no
-   database and no admin.
-2. Who updates it? Not a developer: a content store or admin screen. A
-   developer with review: a file in the repository. Nobody: fixed in the
-   template.
-3. Which languages, now or later?
-4. What must not be invented — legal text, prices, licence numbers,
-   translations? Name who supplies each.
-
-Two answers that contradict: name both and ask which wins.
-
-## Build
+## Build (Reviewer creates repo; you implement to match their specs)
 
 ```
 <project>/
@@ -65,13 +54,11 @@ Two answers that contradict: name both and ask which wins.
    do it.
 5. Write `scripts/`: a syntax check at minimum, plus a check for each of the
    project's own invariants. Name the commands in the README.
-6. Once the reviewer creates the repository, the draft is converted into an
-   item backed by that repository, carrying the plan and the answers.
 
 ## Never
 
-- Write code before the reply on the card.
-- Ask about a technology, structure, file, library, data
+- Write code before the Reviewer's reply on the card.
+- Ask the Operator about a technology, structure, file, library, data
   store, hosting choice, or who decides one.
 - Create the repository.
 - Invent a structure where an existing project's fits.

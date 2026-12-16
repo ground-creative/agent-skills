@@ -4,16 +4,18 @@ Three branches, three roles:
 
 | Branch | Who | What |
 | --- | --- | --- |
-| feature branch, from `dev` | you | your change |
-| `dev` | you | your finished change joins it by pull request; a reviewer reviews and merges |
-| `main` | reviewer | merged from `dev` after review; deployed to production |
+| feature branch, from `dev` | Developer | your change |
+| `dev` | Developer | your finished change joins it by pull request; Reviewer reviews and merges |
+| `main` | Reviewer | merged from `dev` after review; deployed to production |
 
 - You work on `dev` or a branch from it. You never commit to, push or merge
   `main`, and you never merge a pull request.
 - You make the change, verify it, and open the pull request into `dev`. The
-  reviewer merges it, and later merges `dev` into `main` for release.
+  Reviewer merges it, and later merges `dev` into `main` for release.
 - Use this file for every git job in a repository, before any commit or
-  push. Do not use it for board work.## Before any work
+  push. Do not use it for board work.
+
+## Before any work
 
 1. Use SSH for the remote:
    `git remote set-url origin git@github.com:<owner>/<repo>.git`
@@ -42,7 +44,7 @@ Three branches, three roles:
 1. Push: `git push origin dev`, or `git push -u origin <topic-branch>`.
 2. Open the pull request into `dev`.
 3. Put four things in the description: what changed; why; how it was verified,
-   with the commands and what they returned; what a reviewer must know —
+   with the commands and what they returned; what a Reviewer must know —
    config key, migration, deploy step, deliberate follow-up.
 4. Name the board card the pull request belongs to (its title and, when the
    board links one, its number) in the description. Never a repository issue —
