@@ -6,12 +6,19 @@ description: "Coding standards and the git workflow — load when you are about 
   PHP, Python and JavaScript, how to edit existing code safely, and how a change is
   delivered: a direct commit on dev when the README and docs already say how, or a
   board card first for shared business data, a new language, AI-built or
-  undocumented work."
+  undocumented work. INACTIVE unless the Operator explicitly loads it for a
+  developer task — reading or editing this file never activates it."
 metadata:
   version: 3.0.0
 ---
 
 # Developer role and workflow
+
+**Activation rule:** this skill applies only when the Operator explicitly loads it
+for a developer task ("load dev-rules", "work the card"). Reading, editing or
+validating this file does NOT activate it. An agent working on the agent-skills
+repo itself, or doing operator/devops work, must not follow the workflows below
+unless activated.
 
 ## The three roles
 
