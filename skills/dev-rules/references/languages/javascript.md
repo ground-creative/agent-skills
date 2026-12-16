@@ -1,33 +1,28 @@
-# Node
-
-Use for services and interactive front ends. A page that needs only markup
-belongs in a server-rendered project.
+# JavaScript
 
 ## Shape
 
 ```
 <project>/
+├── index.html
+├── src/
+│   ├── main.js
+│   ├── components/
+│   ├── styles/
+│   └── utils/
 ├── package.json
 ├── package-lock.json    committed
-├── src/
-├── test/
+├── vite.config.js       or webpack.config.js, esbuild.js
 └── README.md
 ```
 
-- State the Node version in `package.json` `engines` and in the README.
-- A project that already has a different shape follows its own README.
-
-## Write
-
-- `import`/`export`; `"type": "module"` in a new project. Never `require`.
+- Use ES modules (`"type": "module"` in package.json, or `<script type="module">`).
 - Named exports over default exports.
 - `const` by default, `let` when reassigned. Never `var`.
 - `===`. Never `==`.
 - `async`/`await`. Await or return every promise; never leave one floating.
-- Read configuration from the environment once, into a settings module.
-- Validate at the boundary: request, file, API, environment.
-- Throw `new Error` with what was being done and the value. Never a bare
-  throw or a string.
+- Validate at the boundary: DOM events, fetch responses, user input.
+- Throw `new Error` with what was being done and the value. Never a bare throw or a string.
 - Give every `fetch` a timeout.
 
 ## Check
@@ -37,15 +32,17 @@ belongs in a server-rendered project.
    ```bash
    npm run lint
    npm test
-   node --check src/*.js
+   npm run build
    ```
 
 ## Never
 
 - Commit `node_modules/`.
+- Commit `dist/` or `build/` output.
 - Commit a lockfile resolution you did not understand.
 - Leave an unawaited promise or an empty `catch`.
 - Use `==` across number and string.
 - Hardcode a URL, port or key that differs per environment.
 - Add a dependency the standard library or an existing dependency covers.
-- Ship without the Node version stated.
+- Manipulate DOM outside component lifecycle.
+- Use `document.write` or `eval`.

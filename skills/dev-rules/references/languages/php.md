@@ -1,7 +1,5 @@
 # PHP
 
-Use for server-rendered sites. A project that already has a different shape follows its own README.
-
 ## Shape
 
 ```

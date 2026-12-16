@@ -1,8 +1,5 @@
 # Python
 
-Use for scraping, scheduled work, data processing, and build and generation
-scripts. A project that already has a structure follows its own repository.
-
 ## Shape
 
 A single script needs none of this.

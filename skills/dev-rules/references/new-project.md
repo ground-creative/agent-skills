@@ -18,7 +18,8 @@ item backed by that repository. You then work the cards assigned to you at
 | The thing is mostly | Pattern |
 | --- | --- |
 | pages, forms, content a browser reads | PHP server site |
-| interactive UI, a service, real-time | JavaScript/Node |
+| interactive UI, SPA, browser scripts | JavaScript (client) |
+| services, APIs, scheduled jobs, CLI | Node |
 | scraping, scheduled jobs, data work | Python |
 
 3. Ask whether the Operator has a site in mind it should resemble.
