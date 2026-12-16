@@ -1,14 +1,14 @@
 ---
 name: dev-rules
-description: "Developer guidelines for a team repository and its project board — load when
-  you are about to change, fix, add to, review, commit or push code, or check, create or
-  work board cards. Decides whether a change needs a board card or is a direct commit on
-  dev, how to work the cards assigned to you (Todo, Requires followup, In Progress) and
-  how to create cards and drafts, the git workflow (dev branch and pull requests, never
-  main, never repository issues for tracking), and the per-language standards for PHP,
-  Python and JavaScript."
+description: "Coding standards and the git workflow — load when you are about to
+  change, fix, add to, commit or push code, or open a pull request into dev (never
+  main, never repository issues for tracking). Sets the per-language standards for
+  PHP, Python and JavaScript, how to edit existing code safely, and how a change is
+  delivered: a direct commit on dev when the README and docs already say how, or a
+  board card first for shared business data, a new language, AI-built or
+  undocumented work."
 metadata:
-  version: 2.0.0
+  version: 2.0.1
 ---
 
 # Developer guidelines
