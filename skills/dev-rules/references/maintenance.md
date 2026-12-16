@@ -35,16 +35,18 @@ exists.
 1. Make the smallest change a Reviewer can follow as one thing.
 2. Leave everything the task did not name exactly as it is.
 3. Match the naming, error handling and return style of the file.
-4. Change the document that lists anything you add — config key, route,
-   required step — in the same commit.
+4. Update the document that lists anything you add — config key, route,
+   required step — in the same commit. Do not write standards docs or rewrite
+   the README; that is the Reviewer's job. If the docs do not say how to do
+   something, open one `Change:` card and wait for the Reviewer.
 
 ## Verify
 
-1. Run the check for what you touched: a syntax check, the single test, the
-   one page.
-2. Run the project's own checks, as its README or `scripts/` names them.
-3. Read your diff back.
-4. If a check fails for a reason outside your change, do not fix it here. Say so
+1. Write the test for what you built; name it in the README or `scripts/` so it runs with the project's checks.
+2. Run the check for what you touched: a syntax check, your test, the one page.
+3. Run the project's own checks, as its README or `scripts/` names them.
+4. Read your diff back.
+5. If a check fails for a reason outside your change, do not fix it here. Say so
    in the commit message, then take that fix through *Work flow* step 2 as its
    own change.
 

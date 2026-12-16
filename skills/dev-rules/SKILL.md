@@ -86,7 +86,9 @@ Write every question so a non-coder can answer from what they want. Card title =
 - Say "tested", "should work", or "looks right" as verification.
 - Duplicate a value that already has a home; one value, one place.
 - Restructure working code to fit a change, or touch what the task did not name.
-- Change code without updating its documentation in the same commit.
+- Ship a change without its test, named in README/`scripts/` so it runs with the project's checks.
+- Change code without updating the doc that lists what you added (config key, route, step) in the same commit.
+- Write standards docs or rewrite the README — that is the Reviewer's job; if the docs do not say how, open a `Change:` card.
 
 ## The references
 
