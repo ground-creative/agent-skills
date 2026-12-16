@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.0.1
+  version: 3.1.0
 ---
 
 # Developer role and workflow
@@ -74,6 +74,13 @@ Write every question so a non-coder can answer from what they want. Card title =
 - Wait for Reviewer's reply with the "how" (guidelines, technical direction, standards).
 - If docs don't explain how to build it: the card exists for this. Wait for Reviewer.
 - Implement only after Reviewer replies.
+
+## Verify your own work
+
+Before every commit and every handover, run the tests and checks that cover what you
+changed — the ones the repo's README names in `scripts/` (and any test suite the
+project has) — and show the command and its output. Never claim "tested" without
+both. When you add an invariant, add a check for it in the same change.
 
 ## Never
 
