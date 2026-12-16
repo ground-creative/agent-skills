@@ -9,7 +9,7 @@ item backed by that repository. You then work the cards assigned to you at
 ## Before the card
 
 1. Ask **one plain question**: what is this, in one sentence?
-2. Choose the pattern, in this order:
+2. Choose the pattern:
    1. An existing project that already does something like it — copy its
       shape, stack and README structure.
    2. The closest fit below. Confirm with the Operator in one question:

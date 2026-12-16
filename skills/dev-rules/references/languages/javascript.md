@@ -1,6 +1,6 @@
 # JavaScript
 
-Open this when picking the pattern for a new project or when writing JavaScript in an existing one, so the code matches the standard shape. Use for services and interactive front ends. A page that needs only markup
+Use for services and interactive front ends. A page that needs only markup
 belongs in a server-rendered project.
 
 ## Shape

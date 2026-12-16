@@ -1,6 +1,6 @@
 # Python
 
-Open this when picking the pattern for a new project or when writing Python in an existing one, so the code matches the standard shape. Use for scraping, scheduled work, data processing, and build and generation
+Use for scraping, scheduled work, data processing, and build and generation
 scripts. A project that already has a structure follows its own repository.
 
 ## Shape
