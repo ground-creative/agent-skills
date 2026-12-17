@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.9.0
+   version: 3.0.0
 ---
 
 # Devops rules
@@ -134,30 +134,52 @@ The rules that keep it useful:
 
 ## Where environment knowledge lives
 
-Two homes, and each has one job.
+On the host, in the host's own document. Not on the board, not in a draft, not in
+this skill, not in a chat.
 
-**The board, as a draft with `Project: Miscellaneous`** — decisions, history, and why.
-A machine's note lives here, not on the machine: a note about a host that dies with
-the host is gone exactly when it is needed.
+The board is for work: a card someone will pick up and finish. Environment
+knowledge is not work — it is a fact about a machine, and a fact belongs next to
+the machine where whoever touches it next will read it.
 
-- One draft per host. Title starts with the hostname, then what it is:
-  `<hostname> (<provider>, <ip>) — scheduling, storage, backups`.
-- Entries are dated, newest first — it reads as a log, not a document that rots.
-- A second host gets its own draft. Never append one machine's facts to another's.
-- When a decision is made, add a dated entry in the same session. A decision
-  recorded a week later is a guess.
-- Read it before proposing anything infrastructure-shaped. The answer is usually
-  already there, and "we decided this yesterday" is the failure it prevents.
+Four files, each with one job:
 
-**A file on the host** — procedure you need in your hand while working: deploy
-steps, commands, paths. Readable over SSH, offline, versioned with the config it
-describes.
+| What it is | Where | Example |
+| --- | --- | --- |
+| How to work on the machine — paths, ports, do-not-edit, procedures | the host's `AGENTS.md` | `/srv/containers/AGENTS.md` |
+| How to do one job on it | the stack's own doc | `webhosting/DEPLOY.md` |
+| What was decided, and why | **Decisions** in the same `AGENTS.md`, dated, newest first | "site schedules go inside the container" |
+| What the machine looked like on a date | `<dir>/routine/<date>.md`, one file per check | `routine/2026-12-17.md` |
 
-A check *result* is a dated file on the host, because it describes that machine at
-that moment. A *decision* is a board draft, because it must outlive the machine.
+The **Decisions** section is the one that must outlive the machine, and the reason
+the host repo needs a remote. A decision recorded in a chat is lost when the chat
+closes; recorded on the machine alone, it dies with the machine.
 
-Neither goes in a skill. A skill holds rules true on every host; a hostname, a port
-or a path is not a rule.
+### Where you remember what was last run
+
+One table, in the host document, under *Scheduled work*: every recurring job, when
+it last ran, when it is next due.
+
+| Job | Runs | Last run | Next |
+| --- | --- | --- | --- |
+
+Update the row when you run a job or change its schedule. It is the only place that
+answers "did this run?" — a dated file answers "was this checked", not "is the job
+alive".
+
+### Rules
+
+- **One host, one document.** A second machine gets its own; never append one
+  machine's facts to another's.
+- **One file per routine check, named by date.** Written once, never edited. Not one
+  growing log — that has to be prepended to and grows without bound.
+- **Keep it small.** A doc that grows forever is never read. Routine files are a few
+  lines each and are deleted on age; the decisions section is a paragraph per
+  decision.
+- **Nothing here goes in a skill.** A skill holds rules true on every host; a
+  hostname, a port or a path is not a rule.
+- **Never make a card for it.** A card per machine fact is a board full of drafts
+  nobody closes. If a decision turns into work, that work gets a card — the fact
+  stays on the host.
 
 ## Work with no card gets a card
 
@@ -211,7 +233,7 @@ covered.
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
-| Record what was decided about a host | this section |
+| Record what was decided about a host | this section — into that host's `AGENTS.md` |
 | The standard to measure against | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
 
 ## Deploy
@@ -278,3 +300,4 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
 - Report from memory.
+- Track a machine's facts, decisions or check results on the board.

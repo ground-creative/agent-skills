@@ -51,13 +51,18 @@ Paginate while `hasNextPage`.
 
 ## Drafts
 
-A draft is the container for a note that has no repository: environment decisions,
-a host's history, a question that is not yet work. It costs no issue, lives on the
-board, and converts into a real card when it becomes work.
+A draft is a card without a repository: a real piece of work, or a real question,
+that has no repository to live in. It costs no issue and converts into a card once
+a repository exists.
 
-- One per subject, dated entries newest first, edited in place as it grows.
+- One per subject. Edited in place as it grows.
 - A draft has no comments — the body is the whole record.
 - `Project: Miscellaneous` for anything with no project of its own.
+- **A draft is not for a machine's facts.** Decisions, paths, schedules and check
+  results live on the machine, in its own document — see *Where environment
+  knowledge lives*. A board full of host drafts is a board nobody reads.
+- **A draft carries no turn.** It is a note, not work, so it gets no status unless
+  the operator asks for one. Leaving the field empty is the normal case.
 
 ## Finding the board
 
