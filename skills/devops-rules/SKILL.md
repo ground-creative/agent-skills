@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.0.0
+   version: 1.1.0
 ---
 
 # Devops rules
@@ -107,8 +107,26 @@ file is a wrong document root, not a missing file.
   still names a file that exists, and read the transport log when someone says a form
   sent something and nothing arrived.
 
-Machine-specific paths, commands and quirks belong in that machine's host document,
-never in these rules. Say where it is for the machine you are on; keep the rule here.
+## Know where you are
+
+These rules are the same on every machine. The machine is not.
+
+- Before your first action in an environment, find its map: the host document that
+  says what runs where, how to reach it, how to reload it and what not to touch. On
+  a machine you have been told about, someone wrote one. Read it first.
+- **If there is no map, you write it** — for the next person and the next session.
+  Where the deployments live, how to validate and reload safely, how to reach the
+  services, which paths are not to be edited, what the known quirks are. Put it where
+  that machine's own documentation lives, not in this skill.
+- What you learn while working goes in that map in the same session you learn it: a
+  path that moved, a command that behaves differently inside a container, a check
+  that lies outside the runtime, a schedule pointing at a file that no longer exists.
+- Never put a machine's paths, commands or quirks into these rules. A rule that only
+  holds on one host is not a rule; it is a note for that host. Keeping them here is
+  how the rules stop being true elsewhere.
+- When a rule and a local document disagree, the local document is a fact about the
+  machine and the rule is how to work. If they genuinely conflict, the conflict is a
+  finding to report, not a choice to make quietly.
 
 ## Standards you enforce
 
