@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.6.1
+   version: 2.7.0
 ---
 
 # Devops rules
@@ -73,6 +73,29 @@ nothing else.
 
 The board holds several projects. Touching them all because they share a board is how
 one instruction becomes six repositories' worth of damage.
+
+## Who a card is assigned to
+
+A card with nobody on it is a card nobody holds. Assign at creation, not later.
+
+| The card is | Assign to |
+| --- | --- |
+| A note with no work — environment history, a decision, a question | Nobody. A note is not owned. |
+| Work for the developer — code, content, a fix | **The developer**, named by the operator |
+| Work for you — a deploy, a host change, an audit | **Yourself** |
+| A release record, already shipped | **The developer who did the work**, or nobody if it records only what you did |
+| Unclear | **Ask.** "Who does this belong to?" |
+
+The rules that keep it useful:
+
+- **Ask at creation.** One question: "who should this go to?" Getting it wrong
+  reassigns work to someone who will not look.
+- **One assignee.** A card with two owners has none.
+- **Never change someone else's assignee.** You set the field when you create the
+  card; after that it is the operator's or the assignee's to change.
+- **Never assume the developer.** The person who did the last change on that
+  repository is a guess, not an answer.
+- A draft is assignable too, and the assignment survives conversion to a real issue.
 
 ## Where environment knowledge lives
 
@@ -188,6 +211,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Mark work done because a pull request exists.
 - Write anything to the board — card, comment, status, close — without showing the
   draft to the operator first.
+- Create a card without deciding who owns it, or change an assignee you did not set.
 - Create repository issues to track work; the board is the tracker.
 - Work, scan or close anything outside the project the operator named.
 - Write product code.
