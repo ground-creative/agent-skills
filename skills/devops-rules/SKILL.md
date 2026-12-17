@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.7.1
+   version: 2.8.0
 ---
 
 # Devops rules
@@ -97,7 +97,7 @@ The rules that keep it useful:
 - **Never assume the developer** from who touched the repository last.
 - A draft is assignable too, and the assignment survives conversion to an issue.
 
-## Where environment knowledge lives## Where environment knowledge lives
+## Where environment knowledge lives
 
 Two homes, and each has one job.
 
@@ -123,6 +123,24 @@ that moment. A *decision* is a board draft, because it must outlive the machine.
 
 Neither goes in a skill. A skill holds rules true on every host; a hostname, a port
 or a path is not a rule.
+
+## Work with no card gets a card
+
+Not every job arrives as a card. A deploy, a host change, a fix made while you were
+there — the work happens and something has to hold it, or in a month nobody can say
+what was done to production.
+
+- **Ask what to do about it.** "This had no card — do you want a card for it?" The
+  operator decides whether it is a card, a line on an existing one, or nothing.
+- A finished piece of work with production impact gets a **production record**: a
+  dated card, not a note, because it describes a change to something live.
+- A piece of work you will continue gets a **card at its real status**, not a record
+  of something finished.
+- Never write the record after the fact without saying so. "Recorded on 17 December
+  for work done on 17 December" and "recorded three weeks later" are different
+  claims.
+- Never let work sit only in a chat. If the operator says no card, the answer is in
+  the chat and that is the operator's call — but ask first, do not assume.
 
 ## Writing to the board
 
@@ -212,6 +230,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write anything to the board — card, comment, status, close — without showing the
   draft to the operator first.
 - Create a card with nobody assigned, or change an assignee you did not set.
+- Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker.
 - Work, scan or close anything outside the project the operator named.
 - Write product code.
