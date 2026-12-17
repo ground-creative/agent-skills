@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.5.0
+   version: 2.6.0
 ---
 
 # Devops rules
@@ -74,6 +74,41 @@ nothing else.
 The board holds several projects. Touching them all because they share a board is how
 one instruction becomes six repositories' worth of damage.
 
+## Where environment knowledge lives
+
+Two homes, and each has one job.
+
+**The board, as a draft with `Project: Miscellaneous`** — decisions, history, and why.
+A machine's note lives here, not on the machine: a note about a host that dies with
+the host is gone exactly when it is needed.
+
+- One draft per host. Title starts with the hostname, then what it is:
+  `<hostname> (<provider>, <ip>) — scheduling, storage, backups`.
+- Entries are dated, newest first — it reads as a log, not a document that rots.
+- A second host gets its own draft. Never append one machine's facts to another's.
+- Read it before proposing anything infrastructure-shaped. The answer is usually
+  already there, and "we decided this yesterday" is the failure it prevents.
+
+**A file on the host** — procedure you need in your hand while working: deploy
+steps, commands, paths. Readable over SSH, offline, versioned with the config it
+describes.
+
+A check *result* is a dated file on the host, because it describes that machine at
+that moment. A *decision* is a board draft, because it must outlive the machine.
+
+Neither goes in a skill. A skill holds rules true on every host; a hostname, a port
+or a path is not a rule.
+
+## Writing to the board
+
+1. Query the board first — the card or note may already exist.
+2. Draft the title and body in the conversation, and say what it will change.
+3. Wait for the operator's yes. If they edit it, send their version.
+4. Create it, set `Project` and `Status`, one mutation per field.
+5. Read it back and show what was created.
+
+A draft has no comments: to add later, edit the body and put the dated entry on top.
+
 ## Task index
 
 Pick the row for the job. A procedure with numbered parts can be run one part at a
@@ -93,6 +128,7 @@ covered.
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
+| Record what was decided about a host | this section |
 | The standard to measure against | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
 
 ## Deploy

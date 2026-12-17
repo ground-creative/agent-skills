@@ -49,6 +49,16 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 
 Paginate while `hasNextPage`.
 
+## Drafts
+
+A draft is the container for a note that has no repository: environment decisions,
+a host's history, a question that is not yet work. It costs no issue, lives on the
+board, and converts into a real card when it becomes work.
+
+- One per subject, dated entries newest first, edited in place as it grows.
+- A draft has no comments — the body is the whole record.
+- `Project: Miscellaneous` for anything with no project of its own.
+
 ## Finding the board
 
 In this order. Stop at the first that answers.
