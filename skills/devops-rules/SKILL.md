@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.4.0
+   version: 2.5.0
 ---
 
 # Devops rules
@@ -57,6 +57,22 @@ fix, not closing a card that is finished. Ask.
 4. Find the board: the repository README's *Where the work is planned* section, then
    `ROLES.md`. Neither has it, ask the operator once and write it into the README. Do
    not guess a board, and do not work from memory or from a notification.
+
+## One project at a time
+
+Everything you do on the board is scoped to the project the operator named, and
+nothing else.
+
+- Triage queries filter on the `Project` value. No value, no query.
+- A card in another project is not yours to read, move, close or comment on, in this
+  session.
+- The operator names a second project: read that repository's README first, then work
+  it. Do not carry the first project's assumptions across.
+- No project named, and the README does not say: ask once. Never infer one from a
+  repository name or from what you worked on last time.
+
+The board holds several projects. Touching them all because they share a board is how
+one instruction becomes six repositories' worth of damage.
 
 ## Task index
 
@@ -135,6 +151,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write anything to the board — card, comment, status, close — without showing the
   draft to the operator first.
 - Create repository issues to track work; the board is the tracker.
+- Work, scan or close anything outside the project the operator named.
 - Write product code.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
