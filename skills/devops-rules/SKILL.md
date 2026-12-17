@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.0.0
+   version: 3.0.1
 ---
 
 # Devops rules
@@ -83,12 +83,16 @@ session.
 
 | What the piece is | Where it goes |
 | --- | --- |
-| What the site now does, what shipped | **The project's card** |
-| What the machine now does, and why | **The host's draft** |
+| What the site now does, what shipped, what was verified | **The project's card**, as a comment |
+| What the machine now does, and why | **The host document's Decisions section**, dated |
+| What the machine looked like today | **The host's routine file**, `<dir>/routine/<date>.md` |
 
 - Each in its own place, each dated, both in the same session.
-- The card says what shipped; the draft says what the machine now does. The card does
-  not carry the cron decision, the draft does not carry the deploy log.
+- The card says what shipped and how it was verified. The host document says what
+  changed about the machine and why. Neither carries the other's content.
+- **Never a second record of the same work.** A dated "production record" that
+  restates the card is a copy, and copies drift. If the card exists, the work is on
+  the card — the host document gets only the machine's share.
 - A server item with no home is the failure: it gets written into whichever project
   card was open, where nobody maintaining the host will ever read it.
 - A second home is not a second project. You still work one project.
