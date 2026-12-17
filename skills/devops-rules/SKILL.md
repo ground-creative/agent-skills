@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.8.0
+   version: 2.8.1
 ---
 
 # Devops rules
@@ -132,6 +132,11 @@ what was done to production.
 
 - **Ask what to do about it.** "This had no card — do you want a card for it?" The
   operator decides whether it is a card, a line on an existing one, or nothing.
+- **A card exists? Update it.** Work done for a project goes on that project's card,
+  as a comment, in the same session. A separate record card for the same work is a
+  second home for one fact, and the two drift from the moment the next change lands.
+  The production record is for work that genuinely had no card — never a parallel
+  record of work that did.
 - A finished piece of work with production impact gets a **production record**: a
   dated card, not a note, because it describes a change to something live.
 - A piece of work you will continue gets a **card at its real status**, not a record
