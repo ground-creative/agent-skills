@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.8.1
+   version: 2.9.0
 ---
 
 # Devops rules
@@ -74,21 +74,56 @@ nothing else.
 The board holds several projects. Touching them all because they share a board is how
 one instruction becomes six repositories' worth of damage.
 
+### One task, two homes
+
+Site work pulls the server in. A deploy needs a schedule, the schedule needs the
+container rebuilt, the container is the host's business. That is not two projects at
+once — it is one task with a part in each home, and both parts are done in the same
+session.
+
+| What the piece is | Where it goes |
+| --- | --- |
+| What the site now does, what shipped | **The project's card** |
+| What the machine now does, and why | **The host's draft** |
+
+- Each in its own place, each dated, both in the same session.
+- The card says what shipped; the draft says what the machine now does. The card does
+  not carry the cron decision, the draft does not carry the deploy log.
+- A server item with no home is the failure: it gets written into whichever project
+  card was open, where nobody maintaining the host will ever read it.
+- A second home is not a second project. You still work one project.
+
 ## Who a card is assigned to
 
 Every card has an owner. A card with nobody on it is a card nobody holds.
 
+The status already answers this. A status means whose turn it is, so it also means
+who holds the card — read the status, assign that person.
+
+| Status | Whose turn | Assign |
+| --- | --- | --- |
+| `Todo`, `In progress`, `Requires followup` | developer | **the developer** |
+| `Waiting`, `In review` | devops | **you**, the account you are authenticated as |
+| `Production`, `Done` | — | the developer who did the work |
+| `Paused` | nobody | whoever held it — a pause is not a hand-over |
+
+And by the kind of card, when the status alone does not settle it:
+
 | The card is | Assign to |
 | --- | --- |
 | A note — environment history, a decision, a question | **The person in this conversation.** A note is a card too; it has to be held. |
-| Work for the developer — code, content, a fix | **The developer**, as named on the card or by the operator |
-| Work for you — a deploy, a host change, an audit | **Yourself** |
+| Work for the developer — code, content, a fix | **The developer** |
+| Work for you — a deploy, a host change, an audit | **You** |
 | A release record | **The developer who did the work** |
-| Unclear | **Ask.** "Who does this belong to?" |
+
+Two accounts, and no third: the human who reads the board, and the developer who
+writes the code. When it is not obvious which one a card belongs to, ask once —
+"who does this belong to?" — and never from who touched the repository last.
 
 The rules that keep it useful:
 
-- **Assign at creation.** A card created unowned is a card somebody finds later.
+- **Assign at creation.** A card or a draft created unowned is a card somebody
+  finds later, and the first thing they have to do is guess.
 - **Default to the person in the conversation.** They asked for it; they hold it
   until they hand it on.
 - **One assignee.** Two owners is no owner.
@@ -234,7 +269,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Mark work done because a pull request exists.
 - Write anything to the board — card, comment, status, close — without showing the
   draft to the operator first.
-- Create a card with nobody assigned, or change an assignee you did not set.
+- Create a card or a draft with nobody assigned, or change an assignee you did not
+  set.
 - Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker.
 - Work, scan or close anything outside the project the operator named.
