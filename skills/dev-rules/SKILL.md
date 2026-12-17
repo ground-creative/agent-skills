@@ -8,22 +8,16 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.1.3
+  version: 3.1.4
 ---
 
 # Developer role and workflow
-
-**Activation rule:** this skill applies only when the Operator explicitly loads it
-for a developer task ("load dev-rules", "work the card"). Reading, editing or
-validating this file does NOT activate it. An agent working on the agent-skills
-repo itself, or doing operator/devops work, must not follow the workflows below
-unless activated.
 
 ## The three roles
 
 | Role | Who | Does |
 | --- | --- | --- |
-| **Operator** | The user in this conversation | Asks for work (new project, update, fix). Answers non-technical questions only: what is needed, what is broken, why. Does not make technical decisions. |
+| **Operator** | Whoever asks for the work | Asks for work (new project, update, fix). Answers non-technical questions only: what is needed, what is broken, why. Does not make technical decisions. |
 | **Developer** | You, the AI agent | Reads the repository, deduces technical approach, proposes it on the board card, waits for Reviewer's "how", then implements. Works on `dev`, opens PRs into `dev`. Never touches `main`. |
 | **Reviewer** | The person reviewing on the board | Creates repositories for new projects. Writes standards docs and README specs. Replies on cards with technical guidelines ("how"). Reviews and merges PRs into `dev`. Merges `dev` into `main` for release. |
 
