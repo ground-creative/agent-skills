@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.1.0
+   version: 1.2.0
 ---
 
 # Devops rules
@@ -69,6 +69,7 @@ Near-misses — not this role:
 | Run the board: triage, statuses, reports, closing | [references/board.md](references/board.md) |
 | Deploy, back up, roll back, smoke test | [references/deploy.md](references/deploy.md) |
 | Preview unreleased work before its domain moves | [references/preview.md](references/preview.md) |
+| Git from the operations side: branches, deploying from git, history, recovery | [references/git.md](references/git.md) |
 | The standard a change must meet | [references/standards/repo.md](references/standards/repo.md) |
 
 ## Deploy, in order
@@ -131,11 +132,18 @@ These rules are the same on every machine. The machine is not.
 ## Standards you enforce
 
 One file per pattern. Never one file for everything: a new stack gets its own file,
-and the site file does not grow sideways to hold a Python service.
+and the site file does not grow sideways to hold a Python service. A pattern we have
+not written yet gets its file when the first project needs it.
 
 - [references/standards/repo.md](references/standards/repo.md) — every repository,
   any stack: the files it carries, roles, secrets, configuration, checks, git flow,
   dependencies.
+- [references/standards/server.md](references/standards/server.md) — the machine:
+  the map, privilege, names not addresses, secrets on the host, TLS and the proxy,
+  reloads, logs, backups, scheduled work, capacity, updates, what not to edit.
+- [references/standards/container.md](references/standards/container.md) — the
+  container pattern: one image one job, pinning, secrets at run time, volumes and
+  state, networking, lifecycle, the stack description, observability.
 - [references/standards/site.md](references/standards/site.md) — the server-rendered
   site pattern: structure, output encoding, headers, the form, navigation, locales,
   discoverability, performance, accessibility, privacy, data.
