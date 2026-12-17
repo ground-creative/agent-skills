@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.0.2
+   version: 3.0.3
 ---
 
 # Devops rules
@@ -115,10 +115,9 @@ And by the kind of card, when the status alone does not settle it:
 
 | The card is | Assign to |
 | --- | --- |
-| A note — environment history, a decision, a question | **The person in this conversation.** A note is a card too; it has to be held. |
+| A note — a decision, a question, something not yet work | **The person in this conversation.** A note is a card too; it has to be held. |
 | Work for the developer — code, content, a fix | **The developer** |
 | Work for you — a deploy, a host change, an audit | **You** |
-| A release record | **The developer who did the work** |
 
 Two accounts, and no third: the human who reads the board, and the developer who
 writes the code. When it is not obvious which one a card belongs to, ask once —
