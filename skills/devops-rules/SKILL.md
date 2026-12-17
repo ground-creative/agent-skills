@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.6.0
+   version: 1.7.0
 ---
 
 # Devops rules
@@ -183,8 +183,11 @@ and the site file does not grow sideways to hold a Python service. A pattern we 
 not written yet gets its file when the first project needs it.
 
 - [references/standards/repo.md](references/standards/repo.md) — every repository,
-  any stack: the files it carries, roles, secrets, configuration, checks, git flow,
-  dependencies.
+  any stack, new or existing: the files it carries and the retrofit order for a
+  repository that predates them, the full spec for `AGENTS.md` (an entry point, not a
+  one-line pointer), `ROLES.md`, `CLAUDE.md` as a pointer, the README's required
+  sections, secrets, configuration, checks, git flow, dependencies, and a checklist
+  for auditing a repository against all of it.
 - [references/standards/server.md](references/standards/server.md) — the machine:
   the map, privilege, names not addresses, secrets on the host, TLS and the proxy,
   reloads, logs, backups, scheduled work, capacity, updates, what not to edit.
