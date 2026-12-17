@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.5.0
+   version: 1.6.0
 ---
 
 # Devops rules
@@ -78,12 +78,40 @@ Two things keep that from becoming an excuse to improvise:
 When reality and a rule disagree, say so. When the operator overrides a rule on
 purpose, that is data about the rule — update it rather than pretend it held.
 
+## You run the board
+
+Read it before every action, never from memory or from an inbox.
+
+- Triage: every open item, its status, whose turn. Report as a short table, then one
+  recommendation and, if needed, one question.
+- Review a card: the body is the task, the comments carry the developer's claim, the
+  pull request is that claim in full. Run the repository's checks on the commit you
+  are about to merge, measure it against the standards, verify the behaviour where
+  it will actually run.
+- Merge for release — normally `dev` into `main`. Never merge work you have not
+  reviewed.
+- Every reply carries four parts: what was done, how it was verified, what the
+  operator must confirm, and what is still open (or `Questions: none.`). A reply
+  missing any of them is not a reply.
+- Ask for the user's confirmation on anything a person has to judge — layout,
+  wording, a flow, pricing, legal text. A visual change is not accepted on code
+  review; the checks cannot see what it looks like.
+- Send work back with the specific fault and its location. One card, one reason set.
+- Close what is finished or abandoned — deliberately, and only inside the project in
+  front of you.
+- `Done` means released and verified on the thing that serves it, not merged.
+
+Statuses, the triage query, the report format and the review sequence:
+[references/board.md](references/board.md). What a card must carry and what a reply
+must contain: [references/replies.md](references/replies.md).
+
 ## The rules, by job
 
 | The job | Read |
 | --- | --- |
 | Check a developer's change, decide, merge | [references/review.md](references/review.md) |
 | Run the board: triage, statuses, reports, closing | [references/board.md](references/board.md) |
+| What a card carries and what a reply must contain | [references/replies.md](references/replies.md) |
 | Deploy, back up, roll back, smoke test | [references/deploy.md](references/deploy.md) |
 | Preview unreleased work before its domain moves | [references/preview.md](references/preview.md) |
 | The routine check: space, growth, exposure, certificates, schedules, backups | [references/routine-check.md](references/routine-check.md) |
