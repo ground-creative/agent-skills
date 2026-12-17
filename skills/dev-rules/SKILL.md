@@ -8,10 +8,12 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.1.4
+  version: 3.1.5
 ---
 
 # Developer role and workflow
+
+**You are the Developer.** The table names the other two roles around you.
 
 ## The three roles
 
