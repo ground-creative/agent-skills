@@ -1,0 +1,109 @@
+# The board, from the reviewer's side
+
+The board is the project. A card is a real issue once it exists in a repository; a
+draft card lives only on the board. One `Status` field drives everything.
+
+## Statuses
+
+| Status | Whose turn | What it means |
+| --- | --- | --- |
+| `Todo` | developer | not started |
+| `Requires followup` | developer | you replied, they act |
+| `In progress` | developer | being worked on |
+| `Waiting` | you | you owe an answer |
+| `In review` | you | finished work is being read |
+| `Paused` | nobody | set aside; do not act, do not move |
+| `Done` | — | finished and released |
+| `Production` | — | live |
+
+The issue's own open/closed state is separate from the field. Closing is your act.
+Setting a status never closes an issue.
+
+## Read the project, every time
+
+Never work from memory or from an inbox. The query below returns every open item in
+the project with its status, assignee and last comment, which is everything a
+triage needs.
+
+```bash
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
+  projectV2(number: <nr>) { items(first: 50, after: $cursor) {
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      fieldValues(first: 20) { nodes {
+        ... on ProjectV2ItemFieldSingleSelectValue { name field {
+          ... on ProjectV2SingleSelectField { name } } } } }
+      content { ... on Issue {
+        number title url state
+        assignees(first: 5) { nodes { login } }
+        comments(last: 3) { nodes { author { login } createdAt } } } }
+    } } } } }' -F 'cursor=' \
+  --jq '.data.organization.projectV2.items.nodes[] | select(.content.number) |
+    {n: .content.number, title: .content.title, state: .content.state,
+     status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
+     who: ([.content.assignees.nodes[].login] | join(",")),
+     lastBy: (.content.comments.nodes | last | .author.login)}'
+```
+
+Paginate while `hasNextPage`. The org, project number and `Project` value come from
+the repository README's *Where the work is planned* section.
+
+## Report to the operator
+
+A triage report is a table, then one sentence of recommendation:
+
+| # | Card | Status | Whose turn |
+|---|---|---|---|
+| 7 | Change: chatbot answers questions outside office hours | `In review` | you |
+
+Then: which card you propose to act on, and the one question you need answered if
+any. Keep it to what changes their next decision.
+
+## Reviewing a card
+
+1. Read the card's body for the task and the comments for the developer's report.
+2. Open the pull request. The diff is the claim; the card is the summary.
+3. Run the repository's checks on the commit you are about to merge.
+4. Check the change against the repository's standards document.
+5. Verify the behaviour — on a preview ([preview.md](preview.md)), not on a local
+   server that ignores `.htaccess`.
+6. Merge `dev` into `main` for release, then deploy
+   ([deploy.md](deploy.md)).
+7. Answer on the card: what you verified, what is live, what remains.
+
+Merging is never the delivery. The card moves to `Done` when the site serves it.
+
+## Sending work back
+
+Say precisely what is wrong and where, and move the card to `Requires followup`.
+One card, one reason set — not a lecture. If the same class of mistake appears
+twice, the fix belongs in the repository's standards document, not in the card.
+
+## Where answers go
+
+An answer that must be seen from the board goes in the **issue body** — the board
+shows the body and never the comments. A conversation goes in comments. Do not
+rewrite a task description to add a report; that destroys the thing the card exists
+to record.
+
+## Adding an issue to the board
+
+Auto-add is off by design; a board that pulls every issue from every repository
+becomes noise. Add deliberately:
+
+```bash
+gh issue create --repo <owner>/<repo> --title "…" --body-file body.md --project "<project title>"
+gh project item-add <nr> --owner <owner> --url <issue-url>
+```
+
+`gh` needs the `project` scope: `gh auth refresh -s project`.
+
+## What not to do
+
+- Do not create repository issues to track work; that is a second tracker beside
+  the board.
+- Do not move a card you did not review.
+- Do not touch `Paused`.
+- Do not close issues outside the project in front of you.
+- Do not change assignees.
+- Do not report from memory. Query.
