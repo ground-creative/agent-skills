@@ -86,21 +86,50 @@ what the README says better.
 
 ## ROLES.md — who does what, and the consequence
 
-Name each role that exists here and what it may and may not do. The value is in the
-consequences, not the titles.
+The file that decides the role, by the skills the agent has. It is the same file in
+every repository; only the board line differs. This is the whole mechanism — nothing
+else has to detect a role:
 
-- **Developer** — changes code. Works on `dev`, opens pull requests into `dev`, tracks
-  nothing outside the board.
-- **Devops** — runs what the project runs on, reviews, merges, deploys. Does not author
-  the product's code.
-- **Whoever asks for the work** — decides what is wanted; not expected to answer
-  technical questions.
-- **Unsure which** — ask before starting. Guessing the role is how the wrong work gets
-  done in the wrong branch.
+```markdown
+# Roles
 
-If one person holds several roles, say so explicitly. Silence on this point is what
-lets an agent decide it is the developer.
+Which job you have is decided by which skill you carry, not by taste.
 
+| You have | You are | You do |
+| --- | --- | --- |
+| `dev-rules` | **Developer** | Change code on `dev`, open pull requests into `dev`, answer on the card. |
+| `devops-rules` | **Devops** | Review, merge, deploy, verify, run the board. Never author product code. |
+
+## Both skills loaded
+
+Ask which job this is, then remove the other skill. One task, one role — a session
+with both is a session that will do the wrong one of them.
+
+## No skill loaded
+
+Say so and ask for the one that fits the job. Do not start work without it: the board,
+the branches and the review all depend on knowing which side you are on.
+
+## The board
+
+Both roles use the same board. Read your own cards through it, and report through it.
+
+Board: <board URL>
+Project: `<Project value>`
+```
+
+The reasons this is written as a table of skills and not of people:
+
+- An agent knows what it has loaded. It does not know what a title means.
+- One file serves every repository, so there is one place to change when the skills
+  change.
+- "Both loaded, ask and remove one" is the rule that prevents the agent deciding it is
+  both the author and the reviewer of the same change.
+- "None loaded, ask" is the rule that prevents work starting with no board and no
+  branch discipline.
+
+Both roles read the board. The developer reads their own cards and answers on them;
+devops reads every card, reviews, merges and closes. Neither role works from memory.
 ## CLAUDE.md — a pointer, never a copy
 
 ```
