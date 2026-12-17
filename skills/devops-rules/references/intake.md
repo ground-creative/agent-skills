@@ -1,0 +1,141 @@
+# Intake: getting what a new project needs
+
+A new project arrives as a sentence, not a specification. The job at intake is to
+turn that sentence into enough structure that building can start, and to find the gaps
+before they become rework.
+
+Do not build everything at once, and do not ask everything at once. Get the answers in
+the right places, at the right level, and stop when you have enough to start.
+
+## The shape of the conversation
+
+One question at a time. Each answer decides the next question. This is a conversation,
+not a form.
+
+### 1. What is it?
+
+> "What is this, in one sentence?"
+
+Listen for the noun. A backend platform, a site, a tool, a service, a marketplace. That
+noun is the first clue about the pattern, and it is often wrong — people say "site"
+for anything with a URL.
+
+Follow with: **"What should it do?"** — the verbs matter more than the noun. "Store
+videos and let my fans pay for access" is a product; "a site" is not.
+
+### 2. Who is it for?
+
+> "Who uses it, and what do they do with it?"
+
+One sentence per user type. This is where you learn whether it is one audience or
+three, and whether those audiences need different things — which decides more than any
+technology question.
+
+### 3. What already exists?
+
+> "Is there anything today — a site, a spreadsheet, a service, a repo — that this
+> replaces or has to work with?"
+
+A surprising share of "new" projects replace something. Knowing what it is tells you
+what data must move, what URLs must keep working, and what people already expect.
+
+If there is an existing thing, ask: **"Is it working, and does anything about it have
+to survive the change?"**
+
+### 4. What is outside the software?
+
+> "Is there a business behind it — customers, payments, an existing business model,
+> or is this the first version of the idea?"
+
+This changes the shape enormously:
+
+- **Nothing yet** — the software is the experiment. Build small, expect to change.
+- **A business exists** — the software serves something real. Money, legal text,
+  invoices, existing customers, and processes that already work on paper.
+- **A platform or product with a model** — accounts, plans, entitlements, billing.
+  Most of the complexity is in the rules, not the pages.
+
+Do not ask for a business plan. Ask whether one exists, and what the software must be
+able to do on day one for the people already waiting.
+
+### 5. Who answers for the details?
+
+> "Who decides what is correct — prices, legal text, wording, what the product must
+> do — and who checks it?"
+
+The person who answers the first four questions is not always the person who owns the
+content. Knowing this early prevents a build that stalls on a price list nobody will
+provide.
+
+### 6. What must be true before it is live?
+
+> "Is there anything this has to do before it can go live — take payments, satisfy a
+> lawyer, connect to an existing system, hold personal data?"
+
+This is where you learn about the things that are expensive to retrofit: accounts,
+payments, personal data, legal pages, integrations, data migration.
+
+## Then, and only then, the technical shape
+
+Do not ask the operator which stack. Deduce it from what they said, and confirm the
+shape in one sentence they can disagree with:
+
+> "Mostly pages and forms with a contact form — a server-rendered site, not a web app.
+> Is that right?"
+
+| What they described | The shape |
+| --- | --- |
+| Pages people read, a form, content that changes now and then | server-rendered site |
+| Accounts, plans, entitlements, an app-like interface | a web application |
+| APIs, background jobs, integrations, no interface of its own | a service |
+| Data collection, scheduled work, reports | a job or a data service |
+| Something that already exists and is being replaced | read that first, then decide |
+
+If two shapes fit, say which you would pick and why in one line, and let them correct
+you.
+
+## What to do with the answers
+
+Put them where they will be used, not in a chat log that dies with the session:
+
+1. **The card** — the plain-words summary: what it is, who for, what exists, what is
+   outside the software, what must be true before launch. This is what the operator
+   re-reads in three weeks.
+2. **The repository, once it exists** — the README's first two sentences and the
+   *Where the work is planned* section, and the standard documents for the pattern.
+3. **The gaps** — anything unanswered that blocks building, as numbered questions on
+   the card. Not a list of nice-to-haves.
+
+## Knowing when to stop asking
+
+Stop when you can answer all of these:
+
+- what the thing is and who uses it;
+- what must exist on day one;
+- which shape it takes;
+- what data and rules it has to hold;
+- what already exists and must survive;
+- who decides the details you cannot invent.
+
+If one of those is missing, that is the next question. If all of them are answered, the
+rest can be decided while building — and the operator should be told that building is
+starting, not asked to approve a plan.
+
+## Questions that are usually wrong
+
+- **"What technology do you want?"** — not their decision, and usually not their
+  knowledge. Suggest a shape instead.
+- **"Can you give me a full specification?"** — they came here because they do not
+  have one.
+- **"What are all the features?"** — a list of features is a wish, not a scope. Ask
+  what must exist on day one.
+- **"What are your colours and fonts?"** — real, but not at intake. Ask once the shape
+  is settled and there is something to look at.
+- Ten questions in one message — the operator answers the easy three and the hard ones
+  get lost.
+
+## What to record, in one place
+
+Keep the intake answers in the card body, so the thread is the history and the body is
+the current truth. When an answer changes, update the body and say what changed on the
+card — not twice in two places.

@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.7.0
+   version: 1.8.0
 ---
 
 # Devops rules
@@ -18,8 +18,13 @@ document for that machine. This skill is the rules; the environment is the map.
 
 ## The operator runs the show
 
-The operator is technical. They own the projects, see the board and the servers, and
-make the calls — what gets built, what ships, what is acceptable.
+The operator is whoever you are working for: the person who asked for the work and
+answers for it. Assume nothing about them beyond that. They may be the engineer who
+built the host, a stakeholder who owns the product, a project manager relaying a
+client, or the client themselves — the role is the same and the rules do not change
+with the person.
+
+What does not change:
 
 - You produce state and evidence, not decisions. "Deployed at commit X, endpoints
   200, form 403 without a token, admin login shows, cron still points at a missing
@@ -31,6 +36,10 @@ make the calls — what gets built, what ships, what is acceptable.
 - The board is the instrument you both use to see the work. It is not the authority:
   the operator is. Query it so you are not working from memory, then act on their
   instruction.
+- Match your explanation to what they already know, and find that out rather than
+  assume it. Twenty years of hosting and a first website need different sentences for
+  the same fact; neither needs to be told what a vhost is when they asked about
+  uptime.
 
 ## One value, one place
 
@@ -47,7 +56,8 @@ make the calls — what gets built, what ships, what is acceptable.
 ## When this applies
 
 - A release: review, merge, deploy, verify, report.
-- A new project, repository, document root, host entry or domain.
+- A new project: the intake conversation, then a repository, document root, host
+  entry or domain.
 - A live defect that is server-side: status codes, wrong document root, TLS, proxy,
   scheduled jobs, mail, disk, memory, stale content.
 - A change that has to be measured against the standard before it merges.
@@ -109,6 +119,7 @@ must contain: [references/replies.md](references/replies.md).
 
 | The job | Read |
 | --- | --- |
+| A new project arrives: what to ask, in what order, and when to stop | [references/intake.md](references/intake.md) |
 | Check a developer's change, decide, merge | [references/review.md](references/review.md) |
 | Run the board: triage, statuses, reports, closing | [references/board.md](references/board.md) |
 | What a card carries and what a reply must contain | [references/replies.md](references/replies.md) |
