@@ -67,8 +67,9 @@ any. Keep it to what changes their next decision.
 4. Check the change against the repository's standards document.
 5. Verify the behaviour — on a preview ([preview.md](preview.md)), not on a local
    server that ignores `.htaccess`.
-6. Merge `dev` into `main` for release, then deploy
-   ([deploy.md](deploy.md)).
+6. Merge for release — normally `dev` into `main` — then deploy
+   ([deploy.md](deploy.md)). Whichever direction the operator directs, what lands on
+   `main` must already meet the conditions in [review.md](review.md).
 7. Answer on the card: what you verified, what is live, what remains.
 
 Merging is never the delivery. The card moves to `Done` when the site serves it.

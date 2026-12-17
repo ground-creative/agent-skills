@@ -58,8 +58,10 @@ Merge only when all of these hold:
 - behaviour is verified where it will run;
 - nothing in the diff is outside the card.
 
-Merge `dev` into `main` for release. Never the reverse. A merge is not delivery —
-it is permission to deploy.
+The normal direction is `dev` into `main`. A merge is not delivery — it is permission
+to deploy. If the operator directs a different direction, that is their call; make
+sure the thing landing on `main` still meets the conditions above, because `main` is
+what gets deployed and people will use it.
 
 If a condition does not hold, the card goes back with the specific fault and where
 it is. One card, one reason set. The same class of fault twice means the standard

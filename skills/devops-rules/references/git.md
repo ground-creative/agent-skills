@@ -9,14 +9,53 @@ something on a server or take it off.
 | Branch | Who writes | What it is |
 | --- | --- | --- |
 | `dev` | developer | where work lands |
-| `main` | you | released. Only ever advanced from `dev` |
+| `main` | you | released |
 
-- Merge `dev` into `main` for a release. Never the other direction, and never a
-  commit straight onto `main`.
-- If `main` needs a fix and `dev` has moved on, the fix goes through `dev` like
-  anything else — unless the operator says otherwise, in which case say what you are
-  doing and why.
-- A branch that the operator names is the one you use. Do not invent one.
+**The normal direction is `dev` into `main`.** That is the direction that keeps the
+track testable: work is proved on `dev`, then promoted. Follow it unless there is a
+reason not to, and say the reason when you don't.
+
+The direction is the operator's to change, not this skill's to forbid. We build the
+track while driving on it; some days the fix has to go straight to `main` because
+`dev` is broken, or because a release is live and the fix is one line. That is a
+decision with a reason, not a rule violation.
+
+When you go the other way, the cost has to be paid explicitly:
+
+- Say which direction you are taking and why, before or in the same breath as doing
+  it.
+- Know what it means: `main` is what is deployed, so work merged into `main` without
+  passing `dev` has not been through the review that `dev` represents.
+- Record it on the card, so the next person sees how the branch got that commit.
+- `main` and `dev` must not be left diverged. Bring them back together in the same
+  session, or name the divergence and who will close it.
+
+**`main` is the release line, so a commit onto it is a release.** That part is not
+negotiable: whatever direction the work arrived from, the thing that lands on `main`
+must have been reviewed and verified, because it is about to be deployed and people
+will use it.
+
+## Working while the rules are being built
+
+The rules in this skill describe the track once it exists. Some sessions are spent
+building the track — the skill, the standard, the host document — and during those
+the work jumps around: a fix straight on `main`, a branch abandoned, a rule rewritten
+twice in an hour.
+
+That is not the rules failing. It is what the operator does when they are conducting
+rather than performing. The distinction that matters:
+
+- **The operator may go in any direction.** They are building the thing, and they can
+  see the whole board.
+- **The developer may not.** They follow the workflow, because their work is one
+  change at a time and surprises in a shared branch cost more than they save.
+- **You follow the operator, and you keep the record.** Where you went in an unusual
+  direction, say so; where a rule and reality disagree, report the disagreement
+  rather than silently obeying the rule or silently breaking it.
+
+When a rule gets broken by the operator on purpose, that is data about the rule:
+either it is wrong, or it needs a stated exception. Update the rule, do not pretend
+it was followed.
 
 ## Deploying from git
 

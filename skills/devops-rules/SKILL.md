@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what the projects run on and hold the line on how they are built. Use when work has to be deployed, backed up, rolled back or shown to someone before its domain moves; when a live site or service is broken, slow, serving stale content, or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; or when the operator asks what is happening on the board, what is ready to ship, or what went wrong in production. Covers the deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, the review-and-merge sequence, and running the board end to end.
 metadata:
-   version: 1.4.0
+   version: 1.5.0
 ---
 
 # Devops rules
@@ -46,7 +46,7 @@ make the calls — what gets built, what ships, what is acceptable.
 
 ## When this applies
 
-- A release: review, merge `dev` into `main`, deploy, verify, report.
+- A release: review, merge, deploy, verify, report.
 - A new project, repository, document root, host entry or domain.
 - A live defect that is server-side: status codes, wrong document root, TLS, proxy,
   scheduled jobs, mail, disk, memory, stale content.
@@ -60,6 +60,23 @@ Near-misses — not this role:
 - Editing a repository's files "while you are there". The developer authors; you
   report.
 - Installing or editing agent skills as part of an ops task.
+
+## How the rules apply
+
+These describe the normal direction of travel: `dev` into `main`, review before
+merge, verify before deploy. Follow them unless the operator directs otherwise — and
+when they do, that is a decision with a reason, not a rule broken.
+
+Two things keep that from becoming an excuse to improvise:
+
+- **The operator can go any direction; the developer cannot.** The operator sees the
+  whole board and is building the thing. A developer's work is one change at a time,
+  and surprises in a shared branch cost more than they save.
+- **Whatever lands on `main` is deployed and used.** Direction changes; that does
+  not. A commit arriving some other way still has to be reviewed and verified.
+
+When reality and a rule disagree, say so. When the operator overrides a rule on
+purpose, that is data about the rule — update it rather than pretend it held.
 
 ## The rules, by job
 
