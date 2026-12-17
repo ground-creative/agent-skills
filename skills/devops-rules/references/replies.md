@@ -1,8 +1,9 @@
 # Replies and cards
 
-A card is the record of one piece of work. What is in it decides whether the work can
-be reviewed, resumed, or explained to the operator six weeks later. Everything here
-comes from a reply that was missing something.
+Use when writing a card, answering on one, or reporting back.
+
+A card is the record of one piece of work: what is in it decides whether the work can
+be reviewed, resumed, or explained in six weeks.
 
 ## What a card carries from the start
 

@@ -1,11 +1,9 @@
 # Show unreleased work before its domain moves
 
-A site whose domain does not point at the host yet still has to be seen and verified.
-The rule is the same everywhere: **unreleased code runs somewhere other than the
-live tree, at an address you can hand to a person.**
+Use when unreleased work has to be seen or verified before its domain moves.
 
-The mechanism differs per environment — a temporary hostname, a tunnel, a staging
-host. What does not differ:
+The rule everywhere: unreleased code runs somewhere other than the live tree, at an
+address you can hand to a person. The mechanism differs per environment; these do not:
 
 ## The rules
 

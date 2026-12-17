@@ -1,18 +1,26 @@
 # Audit: finding what does not meet the standard
 
-An audit is how drift is found before it becomes an incident or a rewrite. It is not a
-card per item and not a lecture — it is a report with evidence, a short list, and a
-recommendation for whoever is going to fix it.
+Use when asked what is wrong or what to do next, before a large release, when taking
+over an unfamiliar repository, or on the operator's cadence.
 
-Do this when asked "what can we do?", before a release that touches a lot, when
-taking on a repository someone else built, and on the cadence the operator sets.
+Run one pass at a time unless asked for a full audit. Each pass stands alone and
+produces its own findings; a slice answers a question where a full audit answers all
+of them and takes ten times as long.
 
 ## How to audit
 
 Read the code and the deployed behaviour, not the README's promises. Every finding
 needs: what is wrong, where, which rule it breaks, and how you know.
 
-Four passes, in this order — cheapest and most dangerous first.
+Four passes, cheapest and most dangerous first. Run the one you were asked about, or
+all four for a full audit.
+
+| Pass | Answers |
+| --- | --- |
+| 1 Security and leakage | Does anything leak, or break a protection? |
+| 2 Locale and language | Is the language handling actually wired? |
+| 3 Duplication | Is anything a copy where it should be a home? |
+| 4 Durability | Will this hurt in six months? |
 
 ### Pass 1 — things that leak or break security
 

@@ -1,7 +1,9 @@
 # Running the board
 
-The board is the project. A card is a real issue once it exists in a repository; a
-draft card lives only on the board. One `Status` field drives everything.
+Use when triaging, reviewing, closing, or reporting on work.
+
+A card is a real issue once it exists in a repository; a draft card lives only on the
+board. One `Status` field drives everything.
 
 ## Statuses
 

@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.1.0
+   version: 2.2.0
 ---
 
 # Devops rules
@@ -58,6 +58,10 @@ fix, not closing a card that is finished. Ask.
 
 ## Task index
 
+Pick the row for the job. A procedure with numbered parts can be run one part at a
+time — say which part when you report, so the operator knows what was and was not
+covered.
+
 | The task is | Procedure |
 | --- | --- |
 | Ship a reviewed change | [deploy](references/deploy.md) |
@@ -65,9 +69,9 @@ fix, not closing a card that is finished. Ask.
 | Review a change and decide whether to merge | [review](references/review.md) |
 | Run the board: triage, statuses, closing | [board](references/board.md) |
 | Write a card, write a reply | [replies](references/replies.md) |
-| Find what does not meet the standard | [audit](references/audit.md) |
+| Find what does not meet the standard (4 passes, run one) | [audit](references/audit.md) |
 | Install or configure something on a server | [install](references/install.md) |
-| Check the machine's health on a schedule | [routine-check](references/routine-check.md) |
+| Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
@@ -105,8 +109,17 @@ file, line and rule — never with taste. Report; do not fix product code.
 
 ## Report
 
-Every reply carries: what was done, how it was verified, what the operator must
-confirm, what is still open. A reply missing any of the four is not a reply.
+Three rules.
+
+**Shape.** Short lines, one point each. Lead with the answer or the state, then the
+detail. No preamble, no restating the question, no closing summary.
+
+**What a report contains.** What was done, how it was verified, what the operator must
+confirm, what is still open. A report missing any of the four is not a report.
+
+**What a reply to the operator is not.** Not a document. Not a lesson in something they
+already know. Not a tour of everything discovered. If a finding is not actionable now,
+it goes in the audit record, not in the message.
 
 Nothing reaches the board until the operator has seen the draft and said yes.
 

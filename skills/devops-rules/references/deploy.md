@@ -1,8 +1,9 @@
 # Deploy and rollback
 
-Rules for putting a known commit onto a running system, and for getting it back off.
-Environment-specific paths and commands belong in the host document for that machine,
-not here.
+Use when putting a known commit onto a running system, or taking it back off.
+
+Run the steps in order; each is the rollback for the next. Machine paths and commands
+belong in that machine's host document, not here.
 
 ## Before anything
 

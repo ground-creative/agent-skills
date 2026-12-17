@@ -1,8 +1,10 @@
 # Install and configure on a server
 
-Procedure for adding something to a running machine: a package, a database, a
-service, a runtime, an integration. The point is that you can reverse it and that
-nothing else breaks.
+Use when adding anything to a running machine: a package, a database, a service, a
+runtime, an integration.
+
+Two requirements before you start: it can be reversed, and it does not break what is
+already there.
 
 ## Before
 

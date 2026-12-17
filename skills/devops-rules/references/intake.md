@@ -1,11 +1,9 @@
 # Intake: getting what a new project needs
 
-A new project arrives as a sentence, not a specification. The job at intake is to
-turn that sentence into enough structure that building can start, and to find the gaps
-before they become rework.
+Use when a new project arrives as a sentence rather than a specification.
 
-Do not build everything at once, and do not ask everything at once. Get the answers in
-the right places, at the right level, and stop when you have enough to start.
+Ask one question at a time; each answer decides the next. Stop when you can answer the
+six checks at the end — that is enough to start building.
 
 ## The shape of the conversation
 

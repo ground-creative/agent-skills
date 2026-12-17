@@ -1,8 +1,10 @@
 # The routine check
 
-What to look at on a schedule, why, and where to record it. Run it before a release,
-after a release, and on a cadence the operator sets — weekly is a reasonable default
-for a host this size.
+Use before a release, after a release, or on the operator's cadence.
+
+Run one group at a time when asked a specific question ("how is disk?"); run all of
+them for a full check. Each group stands alone — nothing depends on reading the others.
+Record the result where the next person will find it.
 
 ## Where the record lives
 
@@ -19,7 +21,21 @@ itself does not belong there — a growing list inside a project is noise.
 
 ## The check
 
-One pass, in this order. Each item says what to run and what is worth noticing.
+Eight groups. Run them in order for a full check, or pick the one you were asked
+about. None depends on another.
+
+| Group | Question it answers |
+| --- | --- |
+| 1 Space | Is the disk filling? |
+| 2 Growth | What is getting bigger, and is it bounded? |
+| 3 Exposure | What is reachable that should not be? |
+| 4 Certificates | What expires soonest, and did renewal run? |
+| 5 Scheduled work | Did the jobs run and succeed? |
+| 6 Runtime health | Are the services up, and why did they restart? |
+| 7 Backups | When was the last one, and has a restore been tried? |
+| 8 Updates | What is held back or unpinned? |
+
+Each group below says what to run and what is worth noticing.
 
 **Space, before anything else**
 

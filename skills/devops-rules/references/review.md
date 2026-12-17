@@ -1,8 +1,9 @@
 # Check a developer's change, then merge
 
-The part of this role that has no excuse for improvisation. Everything else you can
-recover from; merging unverified work into the branch that releases is the one
-mistake that reaches people.
+Use when deciding whether a change is ready to merge.
+
+Merging unverified work into the branch that releases is the one mistake that reaches
+people. Follow the steps in order; stop at the first one that fails.
 
 ## Before you read the code
 

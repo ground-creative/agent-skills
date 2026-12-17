@@ -1,8 +1,10 @@
 # Git from the operations side
 
-The developer's flow is written from the side of making a change. This is the other
-side: what you do to what they made, and the operations where git is how you put
-something on a server or take it off.
+Use when branching for a release, deploying from a repository, reading history to
+answer what is live, or recovering from a bad state.
+
+This is the operations side of git — what you do to what someone else made — not the
+flow for authoring a change.
 
 ## The branches
 

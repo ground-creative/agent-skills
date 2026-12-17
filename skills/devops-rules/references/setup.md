@@ -1,7 +1,9 @@
 # Setup: credentials this role needs
 
-Run this when a board, merge or deploy fails on authentication. It is the operations
-side of the same problem the developer's setup covers — same accounts, different
+Use when a board call, merge or deploy fails on authentication: 401, 403, 404 on a
+private repository, or a public-key refusal.
+
+The operations side of the same accounts the developer skill covers, with different
 rights.
 
 ## What this role needs, and nothing more
