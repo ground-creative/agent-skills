@@ -1,4 +1,4 @@
-# The board, from the reviewer's side
+# Running the board
 
 The board is the project. A card is a real issue once it exists in a repository; a
 draft card lives only on the board. One `Status` field drives everything.
