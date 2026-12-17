@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.2.1
+   version: 3.2.2
 ---
 
 # Devops rules
@@ -295,7 +295,8 @@ covered.
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
-| Record what was decided about a host | this section — into that host's `AGENTS.md` |
+| Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
+| Record how a host is built, or what was decided | the host's own `AGENTS.md` |
 | The standard to measure against | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
 
 ## Deploy
