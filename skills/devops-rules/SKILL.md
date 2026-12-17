@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 2.3.0
+   version: 2.4.0
 ---
 
 # Devops rules
@@ -54,7 +54,9 @@ fix, not closing a card that is finished. Ask.
    rule that holds on one host is a note for that host, not a rule.
 3. Read the project's README for its checks, its branches, and where its work is
    planned.
-4. Read the board. Do not work from memory or from a notification.
+4. Find the board: the repository README's *Where the work is planned* section, then
+   `ROLES.md`. Neither has it, ask the operator once and write it into the README. Do
+   not guess a board, and do not work from memory or from a notification.
 
 ## Task index
 

@@ -47,8 +47,25 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
      lastBy: (.content.comments.nodes | last | .author.login)}'
 ```
 
-Paginate while `hasNextPage`. The org, project number and `Project` value come from
-the repository README's *Where the work is planned* section.
+Paginate while `hasNextPage`.
+
+## Finding the board
+
+In this order. Stop at the first that answers.
+
+1. **The repository README** — its *Where the work is planned* section names the board
+   link and the `Project` value. If it exists, use it.
+2. **`ROLES.md`** — carries the same board link and project value.
+3. **The operator** — ask once, and say what you need: "which board and project do
+   these cards live in?" Then write the answer into the README's section so the
+   question does not return, and say on the card that you did.
+
+Never guess a board from a repository name, an organisation, or a previous
+repository's board. Two projects on one board are normal; the `Project` value is what
+keeps them apart.
+
+One project per session: the repository you were pointed at. Do not scan another
+project's cards, and do not work a card from a repository nobody named.
 
 ## Report to the operator
 
