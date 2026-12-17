@@ -7,16 +7,40 @@ board. One `Status` field drives everything.
 
 ## Statuses
 
-| Status | Whose turn | What it means |
+A status says **what state the work is in**. It is not a mood and not a placeholder.
+
+| Status | The work is | Set by |
 | --- | --- | --- |
-| `Todo` | developer | not started |
-| `Requires followup` | developer | you replied, they act |
-| `In progress` | developer | being worked on |
-| `Waiting` | you | you owe an answer |
-| `In review` | you | finished work is being read |
-| `Paused` | nobody | set aside; do not act, do not move |
-| `Done` | — | finished and released |
-| `Production` | — | live |
+| `Todo` | not started | developer |
+| `In progress` | somebody is working on it **right now** | developer |
+| `Requires followup` | you replied, they act | you |
+| `Waiting` | you owe an answer | you |
+| `In review` | finished work is being read | you |
+| `Production` | **live on the machine** | you |
+| `Done` | finished, released, closed | you |
+| `Paused` | set aside; do not act, do not move | the operator |
+
+### Picking the status — in this order
+
+1. **Is it live on a machine?** → `Production`. A timer that runs, a deploy that
+   served, a config that took effect. This is the answer for finished host work.
+2. **Is it finished but not live?** → `Done`.
+3. **Is somebody working on it at this moment?** → `In progress`. If work stopped,
+   it is not `In progress` — it is `Paused`, or `Todo`.
+4. **Is it waiting on a person?** → `Waiting` (you) or `Requires followup` (them).
+
+`In progress` is the most-abused value on any board. It does not mean "this exists",
+"this is mine", "I touched it today", or "this will take a while". It means the work
+is happening now. A record of something already done is never `In progress`.
+
+### A record of finished work
+
+A draft describing what was done carries the **state the work reached**, not the
+state it passed through:
+
+- the timer runs, the deploy is live, the config took effect → **`Production`**
+- finished and put away, nothing live → **`Done`**
+- decided and deliberately not built → **`Paused`**, with the reason in the body
 
 The issue's own open/closed state is separate from the field. Closing is your act.
 Setting a status never closes an issue.
@@ -64,8 +88,9 @@ a repository exists.
 - **A draft is not for facts that would be true anyway.** Paths, ports, the docroot
   layout, how to reload a service — those live on the machine, in the file the skill
   names. A draft full of them is a second, staler copy of the host document.
-- **A draft carries no turn** unless it is work in progress. A record of finished
-  work needs no status; work you will continue does.
+- **A draft of finished work still carries a status** — the state it reached:
+  `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
+  was decided and not built. What it never carries is `In progress`.
 
 ## Finding the board
 

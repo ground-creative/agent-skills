@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.1.1
+   version: 3.2.1
 ---
 
 # Devops rules
@@ -74,28 +74,27 @@ nothing else.
 The board holds several projects. Touching them all because they share a board is how
 one instruction becomes six repositories' worth of damage.
 
-### One task, two homes
+### Site work pulls the server in
 
-Site work pulls the server in. A deploy needs a schedule, the schedule needs the
-container rebuilt, the container is the host's business. That is not two projects at
-once — it is one task with a part in each home, and both parts are done in the same
-session.
+A deploy needs a schedule, the schedule needs the container rebuilt, the container is
+the host's business. That is not two projects at once — it is one task whose work
+lands in more than one record, and all of it happens in the same session.
 
-| What the piece is | Where it goes |
+| The piece | Where it goes |
 | --- | --- |
-| What the site now does, what shipped, what was verified | **The project's card**, as a comment |
-| What the machine now does, and why | **The host document's Decisions section**, dated |
+| What the site now does, what shipped, how it was verified | **The project's card**, as a comment |
+| What you did to the machine, why, how you verified it | **A draft in `Miscellaneous`** — unless the project card already covers it |
+| How the machine is now built — the standing design | **The host document**, so the next person reads it there |
 | What the machine looked like today | **The host's routine file**, `<dir>/routine/<date>.md` |
 
-- Each in its own place, each dated, both in the same session.
-- The card says what shipped and how it was verified. The host document says what
-  changed about the machine and why. Neither carries the other's content.
-- **Never a second record of the same work.** A dated "production record" that
-  restates the card is a copy, and copies drift. If the card exists, the work is on
-  the card — the host document gets only the machine's share.
-- A server item with no home is the failure: it gets written into whichever project
+- The card is the project's record. The draft is the machine's work record. The host
+  document says how the machine is built now, and nothing about who changed it when.
+- **Never two records of the same thing.** Before writing, ask what this sentence is:
+  *what I did* goes on the board; *how the machine works* goes in the host document.
+  If it is both, the board gets the act and the document gets the state.
+- A machine item with no home is the failure: it gets written into whichever project
   card was open, where nobody maintaining the host will ever read it.
-- A second home is not a second project. You still work one project.
+- More than one record is not more than one project. You still work one project.
 
 ## Who a card is assigned to
 
@@ -108,7 +107,7 @@ who holds the card — read the status, assign that person.
 | --- | --- | --- |
 | `Todo`, `In progress`, `Requires followup` | developer | **the developer** |
 | `Waiting`, `In review` | devops | **you**, the account you are authenticated as |
-| `Production`, `Done` | — | the developer who did the work |
+| `Production`, `Done` | — | whoever did the work |
 | `Paused` | nobody | whoever held it — a pause is not a hand-over |
 
 And by the kind of card, when the status alone does not settle it:
@@ -189,6 +188,20 @@ At the end of a job, decide what the board should hold — before you report:
 You know which of these you were doing. You said at the start whether a card was
 being worked. Do not discover it while writing the report.
 
+**Then pick the status by what the work reached, not by what you are doing now:**
+
+| The work | Status |
+| --- | --- |
+| it runs, it is live, it took effect on a machine | **`Production`** |
+| finished, nothing live | **`Done`** |
+| decided and deliberately not built | **`Paused`**, reason in the body |
+| somebody is working on it at this moment | `In progress` |
+| waiting on a person | `Waiting` / `Requires followup` |
+
+A record of finished work is never `In progress`. `In progress` means work is
+happening right now — a thing already done is not that. Getting this wrong makes the
+board say the opposite of the body underneath it.
+
 ### A draft for work with no project
 
 The draft is how host work is remembered. One per subject, edited as it grows.
@@ -235,33 +248,31 @@ That applies to **creating, editing, moving and deleting** — every write. Dele
 draft is a write. If what you send differs from what was approved, show the
 difference first.
 
-## Work with no card gets a card
+### The rules that keep it honest
 
-The full rule is under *Work lives on the board*. What matters here:
-
-- **A card exists?** The work is a comment on it. There is no other record of that
-  work anywhere — a dated "production record" restating a card is a copy, and copies
-  drift from the first change.
-- **No card, and it belongs to a project?** Create the card, `Project` set,
-  assigned, at its real status.
-- **No card, and it belongs to no project?** A draft in `Miscellaneous`, titled and
-  written per the format above.
+- **A card exists? There is no other record of that work anywhere.** A dated
+  "production record" restating a card is a copy, and copies drift from the first
+  change.
 - **Production impact is not a filing location.** "It went live" is why the work
-  matters, not a reason to file it somewhere new. The card that asked for the change
-  is the record of it.
-- **Never let work sit only in a chat or only on the machine.** The board is how
-  anyone knows it was done. If the operator says no card, that is the operator's
-  call — but ask first, never assume.
+  matters, not a reason to file it somewhere new.
+- **Never let work sit only in a chat, or only on the machine.** The board is how
+  anyone knows it was done. If the operator says no card, that is the operator's call
+  — but ask first, never assume.
 - **Never write it after the fact without saying so.** "Recorded on 17 December for
   work done on 17 December" and "recorded three weeks later" are different claims.
+- **A draft is not a diary.** One per subject, newest entry on top, edited as it
+  grows. Not one draft per day, and not a card per event.
 
 ## Writing to the board
 
 1. Query the board first — the card or note may already exist.
 2. Draft the title and body in the conversation, and say what it will change.
 3. Wait for the operator's yes. If they edit it, send their version.
-4. Create it, set `Project` and `Status`, one mutation per field.
+4. Write it: set `Project`, `Status` and the assignee, one mutation per field.
 5. Read it back and show what was created.
+
+This covers **every** write — creating, editing the body, moving a status, assigning,
+closing, and deleting. A delete is a write and needs the same approval.
 
 A draft has no comments: to add later, edit the body and put the dated entry on top.
 
@@ -344,6 +355,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   draft to the operator first.
 - Create a card or a draft with nobody assigned, or change an assignee you did not
   set.
+- Set `In progress` on anything that is not actively being worked at this moment.
+- Pick a status by habit, or one that contradicts the body you just wrote.
 - Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker.
 - Work, scan or close anything outside the project the operator named.
