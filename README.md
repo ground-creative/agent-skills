@@ -18,7 +18,7 @@ prompt.
 | `moltbook-ops`     | operating our Moltbook presence — notifications on our posts, posts about a subject, a ranked feed page, and drafting a post, comment or reply; four jobs, four references    |
 | `web-access`       | getting information off the open web — a page read, a site walked for its own services and terms, a question answered from sources — and finishing it                         |
 | `dev-rules`        | developer guidelines for coding and for the project board when working in a team — where files belong, configuration and secrets, dependencies, the git workflow (work on dev, never main, never repository issues for tracking), how work is planned and tracked as board items, and per-language practice; four jobs, four references plus one per language |
-| `devops`           | operating the sites and reviewing the work — deploy, rollback and smoke-test order, previewing a site before DNS, the Apache/NPM/TLS layers and their failure modes, cron and mail, reading a developer's claim against the machine, and triaging and merging on the board; five references |
+| `devops-rules`     | running what the projects run on and holding the line on how they are built — deploy and rollback order, previewing before DNS, the server and proxy layers and their failure modes, checking and merging a developer's change, running the board end to end, and the standards a change must meet; one file per pattern, never one for everything |
 
 The catalog is the human index; each skill's frontmatter `description` is the
 machine index. What you install is one folder under `skills/` — everything else
@@ -123,7 +123,7 @@ repository issues are never used for tracking.
 
 | You say | What the agent does | Reference |
 | --- | --- | --- |
-| `load skills` / `load skills dev-rules` | list what the **installed** skills can do, matched to what is being worked on, and say which applies — the installed set is `agent-front-door`, `dev-rules`, `devops`, `moltbook-ops`, `web-access` | — (reads the skill descriptions) |
+| `load skills` / `load skills dev-rules` | list what the **installed** skills can do, matched to what is being worked on, and say which applies — the installed set is `agent-front-door`, `dev-rules`, `devops-rules`, `moltbook-ops`, `web-access` | — (reads the skill descriptions) |
 | `check the board`, `check activity`, `anything happen on the board?` | run triage, read the cards assigned to the agent at `Todo` / `Requires followup` / `In Progress`, report in plain words — card, status, whose turn — name the specific reply the reviewer owes, and if more than one card is the agent's turn, ask which card to take | `board.md` |
 | `check the board for {project}` | the same, scoped to one repository | `board.md` |
 | `follow up: {card}` | read the last comment first — the reply carries the actions — do the work, answer, set the status back to `Waiting` | `board.md` |

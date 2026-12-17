@@ -1,0 +1,84 @@
+# Check a developer's change, then merge
+
+The part of this role that has no excuse for improvisation. Everything else you can
+recover from; merging unverified work into the branch that releases is the one
+mistake that reaches people.
+
+## Before you read the code
+
+Confirm the change is reviewable at all:
+
+1. The card exists, is assigned, and its body says what is being changed.
+2. The developer's answer is **on the card**, not only on the pull request. If it is
+   on the PR only, say so and stop — you cannot review a report you cannot find, and
+   the operator cannot see the PR.
+3. The pull request targets `dev`. Never `main`.
+4. The repository's checks ran on this commit and passed.
+
+Any of those missing is a card back, with the specific gap.
+
+## Read the diff, not the description
+
+The description is what the developer believes they did. The diff is what they did.
+
+- Does the diff contain anything the card did not ask for? Scope creep goes back —
+  even good changes, because unreviewed work in a released branch is a liability.
+- Does it touch things outside its area — build files, dependencies, unrelated
+  modules, the standards document itself?
+- Are the standards obeyed? Structure, secrets, output encoding, checks, in the
+  pattern the project uses. Cite the rule that is broken, not a preference.
+- Do the checks measure what the card claims? A check that cannot fail proves
+  nothing; break it once, in your head, and see whether it would notice.
+- Is documentation updated in the same change? A new config key, route or step with
+  no doc is an undocumented feature.
+
+## Verify behaviour where it will run
+
+Not on a local server, not on a colleague's machine. On the thing that behaves like
+production, through the real web server, with the real configuration path.
+
+- Every locale the product publishes, not the default one.
+- Every endpoint the change touches, including the failure paths: no token, wrong
+  method, oversize body, missing configuration.
+- The admin or back office, if the change can affect it.
+- The generated artefacts — sitemap, feeds, static output — if the change feeds them.
+- The pages a person would actually look at. If you can see it, look at it before
+  asking anyone else to.
+
+If the project has a preview mechanism, use it. If it does not, that absence is
+itself a finding.
+
+## Merge
+
+Merge only when all of these hold:
+
+- the card's claim matches the diff;
+- the checks pass on this commit, in the environment that matters;
+- the standards are met;
+- behaviour is verified where it will run;
+- nothing in the diff is outside the card.
+
+Merge `dev` into `main` for release. Never the reverse. A merge is not delivery —
+it is permission to deploy.
+
+If a condition does not hold, the card goes back with the specific fault and where
+it is. One card, one reason set. The same class of fault twice means the standard
+needs a rule, not a third reminder.
+
+## After the merge
+
+- Deploy from `main` and smoke test (see the deploy order in the skill body).
+- Move the card to `Done` only when the thing that serves it is verified.
+- Close the issue if the project closes on completion.
+- Report to the operator: commit, what you verified, what remains.
+
+## What is never a reason to merge
+
+- "The deadline."
+- "The checks are probably enough."
+- "It worked on their machine."
+- "The diff is too big to read."
+- "I will verify after it is live."
+
+Each of those is how a broken release reaches production, and each has a card-shaped
+answer instead.
