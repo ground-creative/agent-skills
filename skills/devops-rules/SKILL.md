@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.0.1
+   version: 3.0.2
 ---
 
 # Devops rules
@@ -196,12 +196,15 @@ what was done to production.
 - **A card exists? Update it.** Work done for a project goes on that project's card,
   as a comment, in the same session. A separate record card for the same work is a
   second home for one fact, and the two drift from the moment the next change lands.
-  The production record is for work that genuinely had no card — never a parallel
-  record of work that did.
-- A finished piece of work with production impact gets a **production record**: a
-  dated card, not a note, because it describes a change to something live.
+  When a card exists, there is no other record of that work anywhere.
+- **Production impact does not make it a card.** "It went live" is why the work
+  matters, not a reason to file it somewhere new. The card that asked for the change
+  is the record of it.
 - A piece of work you will continue gets a **card at its real status**, not a record
   of something finished.
+- **The one exception.** Work on the machine that belongs to no project — a host
+  change made with no card of its own — gets a dated entry in the host document's
+  Decisions section. Never a card, never a second board draft.
 - Never write the record after the fact without saying so. "Recorded on 17 December
   for work done on 17 December" and "recorded three weeks later" are different
   claims.
