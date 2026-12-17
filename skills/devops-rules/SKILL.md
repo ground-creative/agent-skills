@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.0.3
+   version: 3.1.1
 ---
 
 # Devops rules
@@ -135,80 +135,125 @@ The rules that keep it useful:
 - **Never assume the developer** from who touched the repository last.
 - A draft is assignable too, and the assignment survives conversion to an issue.
 
-## Where environment knowledge lives
+## Two things, two homes
 
-On the host, in the host's own document. Not on the board, not in a draft, not in
-this skill, not in a chat.
+A fact and a piece of work are not the same thing and do not go in the same place.
 
-The board is for work: a card someone will pick up and finish. Environment
-knowledge is not work — it is a fact about a machine, and a fact belongs next to
-the machine where whoever touches it next will read it.
-
-Four files, each with one job:
-
-| What it is | Where | Example |
+| | What it is | Where it goes |
 | --- | --- | --- |
-| How to work on the machine — paths, ports, do-not-edit, procedures | the host's `AGENTS.md` | `/srv/containers/AGENTS.md` |
-| How to do one job on it | the stack's own doc | `webhosting/DEPLOY.md` |
-| What was decided, and why | **Decisions** in the same `AGENTS.md`, dated, newest first | "site schedules go inside the container" |
-| What the machine looked like on a date | `<dir>/routine/<date>.md`, one file per check | `routine/2026-12-17.md` |
+| **A fact** | how the machine works, where things are, how to do a job | **on the machine**, in the file the skill names |
+| **Work** | what you did, why, how you verified it | **on the board**, on a card |
 
-The **Decisions** section is the one that must outlive the machine, and the reason
-the host repo needs a remote. A decision recorded in a chat is lost when the chat
-closes; recorded on the machine alone, it dies with the machine.
+The test: *would this still be true if nobody had done anything?* Paths, ports, the
+docroot layout, how to reload Apache — true whether or not you touched it. That is a
+fact. "I made a timer today" is not true of the machine in general; it is something
+that happened, and it is work.
 
-### Where you remember what was last run
+Neither one substitutes for the other. A fact in a card is lost to whoever reads the
+machine next. Work recorded only on the machine is lost to the board — and the board
+is how the operator knows what was done and what it was worth.
 
-One table, in the host document, under *Scheduled work*: every recurring job, when
-it last ran, when it is next due.
+## Facts live on the machine
 
-| Job | Runs | Last run | Next |
-| --- | --- | --- | --- |
+Four files, each with one job. This is what the skill means by the right place.
 
-Update the row when you run a job or change its schedule. It is the only place that
-answers "did this run?" — a dated file answers "was this checked", not "is the job
-alive".
+| What it is | Where |
+| --- | --- |
+| How to work on the machine — paths, ports, do-not-edit, procedures | the host's `AGENTS.md` |
+| How to do one job on it | the stack's own doc, beside it |
+| What was decided, and why | **Decisions** in the same `AGENTS.md`, dated, newest first |
+| What the machine looked like on a date | `<dir>/routine/<date>.md`, one file per check |
 
-### Rules
-
-- **One host, one document.** A second machine gets its own; never append one
-  machine's facts to another's.
-- **One file per routine check, named by date.** Written once, never edited. Not one
-  growing log — that has to be prepended to and grows without bound.
-- **Keep it small.** A doc that grows forever is never read. Routine files are a few
-  lines each and are deleted on age; the decisions section is a paragraph per
-  decision.
+- **One host, one document.** A second machine gets its own.
+- **One file per routine check, named by date.** Written once, never edited.
+- **The table that answers "did it run".** Under *Scheduled work*: every recurring
+  job, last run, next due. A dated file says "was this checked", not "is the job
+  alive".
 - **Nothing here goes in a skill.** A skill holds rules true on every host; a
   hostname, a port or a path is not a rule.
-- **Never make a card for it.** A card per machine fact is a board full of drafts
-  nobody closes. If a decision turns into work, that work gets a card — the fact
-  stays on the host.
+
+## Work lives on the board
+
+Every piece of work ends the same way: **you ask about the board, and then you
+record it.** This is not optional and it is not a judgement call made later.
+
+At the end of a job, decide what the board should hold — before you report:
+
+| What you were doing | What the board gets |
+| --- | --- |
+| Work on a card of the project | **A comment on that card**, in the same session, with what you did and how you verified it |
+| Work with no card, for a project | **A new card**, `Project` set, assigned, at its real status |
+| Work on the machine, belonging to no project | **A draft in `Miscellaneous`** — one per subject, dated body |
+| Nothing — you only looked | Nothing. Say so |
+
+You know which of these you were doing. You said at the start whether a card was
+being worked. Do not discover it while writing the report.
+
+### A draft for work with no project
+
+The draft is how host work is remembered. One per subject, edited as it grows.
+
+**Title** — what was done and why it matters, not a list of topics:
+
+```
+[HOST] <hostname> — <what was done> (<why, or what it replaced>)
+[HOST] srv2207039 — a daily timer runs app/cron.php (stopgap until cron is in the container)
+```
+
+Not `<hostname> (provider, ip) — scheduling, storage, backups`. That names three
+subjects and says nothing. A title must tell a reader what they will find and why it
+is worth opening.
+
+**Body** — newest entry first, each dated, each saying the same five things:
+
+```markdown
+# <hostname> — environment note
+
+## <date> — <what was done>
+
+**What changed.** <the command, the file, the service. Name them.>
+
+**Why.** <the decision, and what was rejected instead. "Because it was asked for"
+is not why.>
+
+**Verified.** <what you ran, what it returned. Not "looks fine".>
+
+**State.** finished / designed not built / blocked on X — and what remains.
+
+**Open.** <what the operator must decide, or "none".>
+```
+
+One subject per draft. A second host, or a second unrelated subject, is a second
+draft — never appended to the first.
+
+### Before it goes on the board
+
+Show the title, the body, the `Project`, the `Status` and the assignee in the
+conversation. Say what it will change. Wait for a yes.
+
+That applies to **creating, editing, moving and deleting** — every write. Deleting a
+draft is a write. If what you send differs from what was approved, show the
+difference first.
 
 ## Work with no card gets a card
 
-Not every job arrives as a card. A deploy, a host change, a fix made while you were
-there — the work happens and something has to hold it, or in a month nobody can say
-what was done to production.
+The full rule is under *Work lives on the board*. What matters here:
 
-- **Ask what to do about it.** "This had no card — do you want a card for it?" The
-  operator decides whether it is a card, a line on an existing one, or nothing.
-- **A card exists? Update it.** Work done for a project goes on that project's card,
-  as a comment, in the same session. A separate record card for the same work is a
-  second home for one fact, and the two drift from the moment the next change lands.
-  When a card exists, there is no other record of that work anywhere.
-- **Production impact does not make it a card.** "It went live" is why the work
+- **A card exists?** The work is a comment on it. There is no other record of that
+  work anywhere — a dated "production record" restating a card is a copy, and copies
+  drift from the first change.
+- **No card, and it belongs to a project?** Create the card, `Project` set,
+  assigned, at its real status.
+- **No card, and it belongs to no project?** A draft in `Miscellaneous`, titled and
+  written per the format above.
+- **Production impact is not a filing location.** "It went live" is why the work
   matters, not a reason to file it somewhere new. The card that asked for the change
   is the record of it.
-- A piece of work you will continue gets a **card at its real status**, not a record
-  of something finished.
-- **The one exception.** Work on the machine that belongs to no project — a host
-  change made with no card of its own — gets a dated entry in the host document's
-  Decisions section. Never a card, never a second board draft.
-- Never write the record after the fact without saying so. "Recorded on 17 December
-  for work done on 17 December" and "recorded three weeks later" are different
-  claims.
-- Never let work sit only in a chat. If the operator says no card, the answer is in
-  the chat and that is the operator's call — but ask first, do not assume.
+- **Never let work sit only in a chat or only on the machine.** The board is how
+  anyone knows it was done. If the operator says no card, that is the operator's
+  call — but ask first, never assume.
+- **Never write it after the fact without saying so.** "Recorded on 17 December for
+  work done on 17 December" and "recorded three weeks later" are different claims.
 
 ## Writing to the board
 
@@ -306,4 +351,4 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
 - Report from memory.
-- Track a machine's facts, decisions or check results on the board.
+- Record a machine's facts on the board, or leave work off it because it had no card.

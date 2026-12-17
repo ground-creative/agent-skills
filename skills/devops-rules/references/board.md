@@ -58,11 +58,14 @@ a repository exists.
 - One per subject. Edited in place as it grows.
 - A draft has no comments — the body is the whole record.
 - `Project: Miscellaneous` for anything with no project of its own.
-- **A draft is not for a machine's facts.** Decisions, paths, schedules and check
-  results live on the machine, in its own document — see *Where environment
-  knowledge lives*. A board full of host drafts is a board nobody reads.
-- **A draft carries no turn.** It is a note, not work, so it gets no status unless
-  the operator asks for one. Leaving the field empty is the normal case.
+- **A draft is for work with no project.** What was done to a machine, what was
+  decided, what was rejected, how it was verified. One per subject, dated body,
+  newest entry first — the format is in the skill under *Work lives on the board*.
+- **A draft is not for facts that would be true anyway.** Paths, ports, the docroot
+  layout, how to reload a service — those live on the machine, in the file the skill
+  names. A draft full of them is a second, staler copy of the host document.
+- **A draft carries no turn** unless it is work in progress. A record of finished
+  work needs no status; work you will continue does.
 
 ## Finding the board
 
