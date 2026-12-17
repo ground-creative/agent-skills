@@ -9,12 +9,72 @@ Record the result where the next person will find it.
 ## Where the record lives
 
 The host, next to its own documentation — not in the board, not in a card, not in a
-chat. A scratch pad on the machine is right: it is where the subject is, an operator
-with shell access can read it, and it survives the conversation.
+chat. It is where the subject is, an operator with shell access can read it, and it
+survives the conversation.
 
-Keep one file per host, append-only, newest entry first. Each entry carries the date,
-the findings, and what was done. "All fine" with no date is not a record; it is a
-guess that nobody can audit.
+**One file per check, named by date.** Not one growing file:
+
+```
+<sitemap>/routine/2026-12-17.md
+<sitemap>/routine/2026-12-10.md
+```
+
+Why this and not an append-only file: an append-only log needs prepending to keep
+newest first, which is a rewrite of the whole file every time, and it grows without
+bound while going unread. A dated file is written once and never edited.
+
+## Reading it
+
+Recent history is the last few files — no parsing, no scrolling:
+
+```bash
+ls -1 <dir>/routine/ | sort | tail -5          # the last five checks
+cat <dir>/routine/$(ls -1 <dir>/routine/ | sort | tail -1)   # the latest
+grep -l "Open:" <dir>/routine/*.md              # every check that left something open
+```
+
+The latest file is the current state of the machine. Nothing else needs to be
+maintained.
+
+## Trimming it
+
+Each file is a few lines; a year of weekly checks is about 2 KB, so this is not a
+space problem. Trim on age, not size:
+
+```bash
+find <dir>/routine -name '*.md' -mtime +365 -delete    # keep a year
+```
+
+Run it from the same place the check runs — a calendar reminder, a scheduled job, or
+a line in the check itself. Or keep the last N files:
+
+```bash
+ls -1t <dir>/routine/*.md | tail -n +53 | xargs -r rm    # keep the newest 52
+```
+
+Two rules: never edit a dated file after writing it, and never let the directory grow
+without a deletion rule — an unread log with no retention is the same mistake as an
+unrotated log.
+
+## What an entry contains
+
+```markdown
+# Routine check — <date>
+
+Space: 8% used, 176G free.
+Growth: logs 12M, backups 0, sites 74M. No unbounded file found.
+Exposure: 80/443 public, 8443 public, 81 loopback.
+Certificates: 41 days to the soonest; renewal last ran <date>.
+Scheduled work: 2 jobs; 1 points at a missing file.
+Runtime health: 3 services up, 0 restarts.
+Backups: none since <date>.
+Updates: 0 held back.
+
+Open: no backup of any kind. Reported to the operator.
+```
+
+A check that found nothing still records the numbers — "all fine" alone is
+indistinguishable from a check that never happened.
 
 The board gets a card only when a check finds something that needs doing. The record
 itself does not belong there — a growing list inside a project is noise.
@@ -97,17 +157,10 @@ Needs: <the action, or "nothing">.
 
 That is enough to decide. A long report is not a better check.
 
-## Recording, so the next person knows
+## Recording
 
-Append to the host record:
-
-```
-## <date> — routine check
-Ran: space, growth, exposure, certificates, schedules, runtime, backups, updates.
-Findings: <what was wrong>.
-Done: <what was fixed>.
-Open: <what needs a decision>.
-```
+Write the entry to `<dir>/routine/<date>.md` in the shape shown under *What an entry
+contains*. One file per check, written once, never edited afterwards.
 
 Then update the host's own map if the check revealed that the map is wrong — a port
 that moved, a service that is not where it is described, a job that nobody knew was
