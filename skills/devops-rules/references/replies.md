@@ -142,8 +142,12 @@ you have, the reply does not need to exist.
 When the reason for writing is that work cannot continue, the first line is the block
 and its consequence. Not a bullet inside the message, not a closing remark.
 
+**Name the subject he can see.** He cannot reach the board, so a message headed "this
+card is blocked" describes a thing he cannot look at. Lead with his problem, in his
+terms:
+
 ```
-**This card is blocked. Nothing moves until the two items below are done.**
+**You cannot get on the board. Fix that now, before anything else.**
 ```
 
 Then, in one sentence each: what he cannot do, and what that means for the work. "No
