@@ -502,4 +502,6 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   is not a block; "the repo is frozen" is.
 - Answer work in a repository issue without naming it as the wrong place. The thread is a
   finding, not a workspace.
+- Punish the reader for a block they did not cause. No ultimatum, no "we will decide what
+  this project becomes" — the consequence, the reason, the fix, the route.
 - Record a machine's facts on the board, or leave work off it because it had no card.

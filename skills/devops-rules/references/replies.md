@@ -155,8 +155,24 @@ Not "the status will lag", not "this card is blocked" — **the repository stops
 the true consequence and it is the only version that produces action. A block inside one
 task reads as one task's problem; a frozen repo cannot be worked around.
 
-Then: what is wrong, in the error's own words; what unblocks it, and whose; the exact
-text to carry to that person; and the one thing he posts back.
+Then, in this order, and none of it optional:
+
+1. **Why nothing else works.** The mechanism, in one or two sentences — a status is the
+   handover, so a change without one has no owner and no next step. Give the reason, not
+   a rule.
+2. **What is wrong**, in the error's own words.
+3. **What fixes it**, and whose change that is.
+4. **The exact text to carry** to that person, ready to paste.
+5. **What to do if they refuse**: report it with the reason, and it becomes the operator's
+   decision. Not "we will decide what this project becomes".
+
+**No sulking.** "We will decide what this project becomes", "someone whose session
+reaches the board", "I will tell you whether it can wait" — that is a person reacting,
+not a procedure helping. The tone is calm and factual even when the block is total. The
+stronger the consequence, the plainer the sentence: no sarcasm, no ultimatum, no sigh.
+
+Never leave the reader with no next step. If the answer is "this must be fixed first",
+the message still contains the fix, the route to it, and where to report back.
 
 Then, in one sentence each: what he cannot do, and what that means for the work. "No
 status, no report, no record of anything you build" — that is why it is urgent, and
