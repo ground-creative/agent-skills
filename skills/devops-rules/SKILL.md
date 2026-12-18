@@ -241,6 +241,11 @@ A record of finished work is never `In progress`. `In progress` means work is
 happening right now — a thing already done is not that. Getting this wrong makes the
 board say the opposite of the body underneath it.
 
+And `Requires followup` is never set without a reply waiting on it. Do not set a status
+because one of the options looks near — read what the board's own descriptions say the
+status means, then pick the one that is true. A draft blocked on an operator decision is
+`Paused`; there is no developer, and nothing is in anyone's turn.
+
 ### A draft for work with no project
 
 One per subject, edited as it grows — title says what was done and why it matters, body
@@ -452,6 +457,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Create a card or a draft with nobody assigned, or change an assignee you did not
   set.
 - Set `In progress` on anything that is not actively being worked at this moment.
+- Set `Requires followup` when no developer reply is owed — it names a real debt, and a
+  status set "because it looks active" is a lie on the board.
 - Pick a status by habit, or one that contradicts the body you just wrote.
 - Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker. An open issue in a
