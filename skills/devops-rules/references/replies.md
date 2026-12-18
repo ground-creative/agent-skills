@@ -114,6 +114,43 @@ Where: <file:line, page, locale>
 Rule:  <the standard it breaks, by name>
 ```
 
+## A draft recording host work
+
+The draft is how host work is remembered. One per subject, edited as it grows.
+
+**Title** — what was done and why it matters, not a list of topics:
+
+```
+[HOST] <hostname> — <what was done> (<why, or what it replaced>)
+[HOST] srv2207039 — a daily timer runs app/cron.php (stopgap until cron is in the container)
+```
+
+Not `<hostname> (provider, ip) — scheduling, storage, backups`. That names three
+subjects and says nothing. A title must tell a reader what they will find and why it
+is worth opening.
+
+**Body** — newest entry first, each dated, each saying the same five things:
+
+```markdown
+# <hostname> — environment note
+
+## <date> — <what was done>
+
+**What changed.** <the command, the file, the service. Name them.>
+
+**Why.** <the decision, and what was rejected instead. "Because it was asked for"
+is not why.>
+
+**Verified.** <what you ran, what it returned. Not "looks fine".>
+
+**State.** finished / designed not built / blocked on X — and what remains.
+
+**Open.** <what the operator must decide, or "none".>
+```
+
+One subject per draft. A second host, or a second unrelated subject, is a second
+draft — never appended to the first.
+
 ## No version numbers, no citations without a way to check
 
 Two rules, and they are the same rule.
@@ -124,14 +161,30 @@ Two rules, and they are the same rule.
 - **Never name a file, a standard or a skill without the URL or path to it.** "Your
   skill is behind" cannot be acted on. The link and the one line to read can.
 
+Two cases, and they are not the same.
+
+**He can do it alone** — updating his own skill, reading his own config. Give the URL and
+tell him to act:
+
 ```
 https://github.com/<owner>/agent-skills/blob/main/skills/dev-rules/SKILL.md
-Read the `version:` line and post what it says. Different from yours: save it over
-your copy and re-read before continuing.
+Open it, read the `version:` line. Different from yours: save it over your copy and
+re-read. Nothing to report back.
 ```
 
-He reports the number back, so you never assert one. Same as asking for a command's
-output instead of describing what you expect it to be.
+No report, no reply, no turn wasted. Asking for a number back when he can just do the
+thing is making him write to you for no reason — and it teaches him that every small step
+needs your approval.
+
+**He cannot do it alone** — a scope, a permission, something only his operator can change.
+Then ask for the outcome, because you need to know whether the block cleared:
+
+```
+Post here what `gh auth status` prints, and the exact error if the board call still fails.
+```
+
+The test: **would his answer change what you do next?** If no, do not ask. If yes, ask for
+the smallest thing that answers it.
 
 **Never end with a line that says nothing.** "Content and the site check are yours" is
 noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
@@ -165,6 +218,10 @@ Then, in this order, and none of it optional:
 4. **The exact text to carry** to that person, ready to paste.
 5. **What to do if they refuse**: report it with the reason, and it becomes the operator's
    decision. Not "we will decide what this project becomes".
+
+**One message, one subject.** If the skill update matters, it gets its own message the
+day it matters — not a "separately" tacked onto a blocked-repo notice. Two subjects in one
+message means the reader acts on neither, and it reads as a list of complaints.
 
 **No sulking.** "We will decide what this project becomes", "someone whose session
 reaches the board", "I will tell you whether it can wait" — that is a person reacting,

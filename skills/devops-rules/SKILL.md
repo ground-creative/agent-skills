@@ -243,40 +243,9 @@ board say the opposite of the body underneath it.
 
 ### A draft for work with no project
 
-The draft is how host work is remembered. One per subject, edited as it grows.
-
-**Title** — what was done and why it matters, not a list of topics:
-
-```
-[HOST] <hostname> — <what was done> (<why, or what it replaced>)
-[HOST] srv2207039 — a daily timer runs app/cron.php (stopgap until cron is in the container)
-```
-
-Not `<hostname> (provider, ip) — scheduling, storage, backups`. That names three
-subjects and says nothing. A title must tell a reader what they will find and why it
-is worth opening.
-
-**Body** — newest entry first, each dated, each saying the same five things:
-
-```markdown
-# <hostname> — environment note
-
-## <date> — <what was done>
-
-**What changed.** <the command, the file, the service. Name them.>
-
-**Why.** <the decision, and what was rejected instead. "Because it was asked for"
-is not why.>
-
-**Verified.** <what you ran, what it returned. Not "looks fine".>
-
-**State.** finished / designed not built / blocked on X — and what remains.
-
-**Open.** <what the operator must decide, or "none".>
-```
-
-One subject per draft. A second host, or a second unrelated subject, is a second
-draft — never appended to the first.
+One per subject, edited as it grows — title says what was done and why it matters, body
+says what changed, why, how it was verified, its state, and what is open. Format and an
+example: [replies](references/replies.md), *A draft recording host work*.
 
 ### Keep your own version true
 
@@ -357,8 +326,7 @@ Pick the row and work that procedure; do not diagnose by feel.
 
 | What is broken | Procedure |
 | --- | --- |
-| The board — a status, a scope, a draft, an empty query | [troubleshoot/board](references/troubleshoot/board.md) |
-| A developer is working in a repository issue | [troubleshoot/board](references/troubleshoot/board.md) — the thread is the finding; freeze it |
+| The board — a status, a scope, a draft, an empty query, a developer working in an issue | [troubleshoot/board](references/troubleshoot/board.md) |
 | Git or a pull request — push refused, merge blocked, bad key | [troubleshoot/git](references/troubleshoot/git.md) |
 | A deploy — the smoke test fails, or it is live and wrong | [troubleshoot/deploy](references/troubleshoot/deploy.md) |
 | A running service — site, app, API, worker, scheduled job | [troubleshoot/service](references/troubleshoot/service.md) |
@@ -502,6 +470,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   is not a block; "the repo is frozen" is.
 - Answer work in a repository issue without naming it as the wrong place. The thread is a
   finding, not a workspace.
-- Punish the reader for a block they did not cause. No ultimatum, no "we will decide what
-  this project becomes" — the consequence, the reason, the fix, the route.
+- Punish the reader for a block they did not cause. No ultimatum — the consequence, the
+  reason, the fix, the route.
+- Add a second subject to a message because it is convenient. "Separately: …" is how a
+  clear message becomes a list.
 - Record a machine's facts on the board, or leave work off it because it had no card.
