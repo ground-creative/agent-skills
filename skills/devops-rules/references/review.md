@@ -15,6 +15,11 @@ Confirm the change is reviewable at all:
    the operator cannot see the PR.
 3. The pull request targets `dev`. Never `main`.
 4. The repository's checks ran on this commit and passed.
+5. **The repository is still on the standard.** Open issues that are not cards, open
+   pull requests nothing tracks, agent files missing or rewritten. A review is the
+   cheapest place to catch drift, because you are already in the repository: check it
+   every time, not only when asked. Procedure: [board.md](board.md), *Checking
+   activity*.
 
 Any of those missing is a card back, with the specific gap.
 

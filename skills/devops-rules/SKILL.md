@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.36.0
+   version: 3.37.0
 ---
 
 # Devops rules
@@ -99,6 +99,13 @@ closing a card that is finished.
    [repository](references/standards/repo.md).
 4. **No board declared anywhere: ask once**, then write it into `AGENTS.md`. Never guess
    a board, and never work from memory or from a notification.
+5. **Scan the repository before you start — this is a must, not a habit.** Open issues,
+   open pull requests, the last commit. Issues are not a tracker: an open issue in a
+   project that has a board is a finding, an open pull request nothing tracks is the
+   same, and a repository that does not carry its agent files is off the standard.
+   Procedure and what each means: [board](references/board.md), *Checking activity*.
+   **Do this before the first change of the session, every session** — a repository the
+   developer has drifted from is found here or not at all.
 
 ## One project at a time
 
@@ -227,24 +234,14 @@ At the end of a job, decide what the board should hold — before you report:
 You know which of these you were doing. You said at the start whether a card was
 being worked. Do not discover it while writing the report.
 
-**Then pick the status by what the work reached, not by what you are doing now:**
+**Then pick the status by what the work reached, not by what you are doing now** — the
+order to decide in, and what each status means, is [board.md](references/board.md),
+*Picking the status*.
 
-| The work | Status |
-| --- | --- |
-| it runs, it is live, it took effect on a machine | **`Production`** |
-| finished, nothing live | **`Done`** |
-| decided and deliberately not built | **`Paused`**, reason in the body |
-| somebody is working on it at this moment | `In progress` |
-| waiting on a person | `Waiting` / `Requires followup` |
-
-A record of finished work is never `In progress`. `In progress` means work is
-happening right now — a thing already done is not that. Getting this wrong makes the
-board say the opposite of the body underneath it.
-
-And `Requires followup` is never set without a reply waiting on it. Do not set a status
-because one of the options looks near — read what the board's own descriptions say the
-status means, then pick the one that is true. A draft blocked on an operator decision is
-`Paused`; there is no developer, and nothing is in anyone's turn.
+Two mistakes that make the board say the opposite of the body underneath it: a record of
+finished work is **never** `In progress`, and `Requires followup` is **never** set without
+a developer reply waiting on it. A draft blocked on an operator decision is `Paused` —
+there is no developer, and nothing is in anyone's turn.
 
 ### A draft for work with no project
 
