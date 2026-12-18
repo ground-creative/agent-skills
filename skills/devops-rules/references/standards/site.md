@@ -120,7 +120,9 @@ keep.
 21. **Privacy and logging.** Collect only what the stated purpose needs; the privacy
     page states retention and deletion; application logs redact unnecessary personal
     data — the web server's own access logs are the accepted place for client
-    addresses; marketing consent separate and never preselected.
+    addresses; marketing consent separate and never preselected. Which law applies
+    (PDPA, GDPR, CCPA), who the controller is, the legal basis and the retention
+    period per item are the operator's answers — the site is checked against them.
 
 ## Data
 

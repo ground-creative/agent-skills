@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.5
+   version: 3.40.6
 ---
 
 # Devops rules
@@ -69,9 +69,8 @@ write.
 1. Query the board first — the card or item may already exist. Do not create a second
    home for one thing.
 2. Write the draft in the conversation: title, body, `Project`, `Status`, assignee.
-3. Name the assignee as a decision, not a detail: "assignee `Dangerson77` — `Todo` makes
-   it the developer's turn". Say why that account when the status alone did not settle
-   it.
+3. Name the assignee as a decision: "assignee `Dangerson77` — `Todo` makes it his
+   turn". Say why that account when the status alone did not settle it.
 4. Say what it will change: "this moves card 7 to `In review` and adds a comment".
 5. Wait for a yes. **A yes to the draft is not a yes to the assignee** — if the operator
    has not confirmed who holds it, ask once: "and assigned to `<login>`?". If the
@@ -324,6 +323,7 @@ covered.
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
+| Personal data, consent, retention, jurisdictions | [privacy](references/privacy.md) — ask first, then check |
 | Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
 | Record how a host is built, or what was decided | the host's own `AGENTS.md` |
 | The standard to measure against | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
