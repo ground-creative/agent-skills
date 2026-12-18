@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.2.1
+  version: 3.2.0
 ---
 
 # Developer role and workflow
@@ -38,10 +38,6 @@ metadata:
 
 ## Start here
 
-0. **The skill you are running is current.** Read `version:` at the top of this file
-   and compare it with the one published in the repository you loaded it from. Behind:
-   update it and read it again before you start. A stale skill is a wrong instruction,
-   not an old one.
 1. Read the project's README. Its *Where the work is planned* section names the board link and the `Project` value.
 2. No section: ask which board once, then write it in. No README: create it with the section.
 3. No project in sight: ask which project once. Never guess.
