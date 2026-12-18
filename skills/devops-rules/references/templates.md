@@ -48,15 +48,70 @@ or: Questions: none.
 
 ## A reply to the developer's report
 
-He reports; you answer his points in **his numbering**, each with what you checked and
-what he does next.
+He reports; you answer. Every shape on this board reads the same way: **a bold
+lead-in, then the fact, then bullets for the detail.** No heading, no preamble, no
+closing.
 
-```
-1. <his point> — <what you checked, what it returned>. <his next step>
-2. <his point> — <what you checked>. <his next step>
+```markdown
+**Answered:** <the one-sentence verdict>.
 
-<one line: what is still open, or nothing>
+1. **<his point>:** <what you checked, and what it returned>.
+2. **<his point>:** <the answer>. <what he does next>
+3. **<his point>:** <the answer>.
+
+Still open from my side:
+
+- **<what you owe him>:** <where it stands>
+- **<what you owe him>:** <where it stands>
 ```
+
+- **Number your answers to his numbers.** If he asked three things, there are three
+  answers with the same numbers, in the same order.
+- **A bold lead-in is the answer, not a label.** `**Board status:** this cannot be done
+  in my environment` — the bold words carry the topic, the rest carries the fact.
+- **Only list what you actually owe.** "Still open from my side" is a short list of
+  things you are going to do — not a restatement of his items, not what is not yours.
+  If you owe nothing, leave the section out.
+- **Say what he does next**, and if it is nothing, say nothing about it.
+
+## Answering a question on a card
+
+The operator asked something, or he did. Answer first, then the evidence.
+
+```markdown
+**<the answer in one line>.**
+
+<the detail, one fact per line>
+
+<what this means for the work, if anything>
+```
+
+## When the repo is not following the guidelines
+
+A finding you raise yourself, when a scan shows the repository has drifted from the
+standard: no `AGENTS.md`, a card missing, an issue where a card should be, a work tree
+that contradicts the documented standard.
+
+```markdown
+**This repository is not following the standard. That has to be fixed before new work.**
+
+<what is missing, one line each — no file, no card, wrong place>
+
+**Why it stops the work.** <the consequence: what cannot be verified, what has no
+record, what the next agent will get wrong>
+
+**What fixes it.**
+
+- <the file to add, and from where>
+- <the card to raise>
+- <the issue to move>
+
+Tell me which of these you can do yourself and which is the operator's. I am on this
+card until it is closed.
+```
+
+The consequence sentence is the whole point — a list of missing files without it is a
+linter output, not a reason to stop.
 
 ## Sending work back
 

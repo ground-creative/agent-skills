@@ -15,8 +15,23 @@ needs: what is wrong, where, which rule it breaks, and how you know.
 Four passes, cheapest and most dangerous first. Run the one you were asked about, or
 all four for a full audit.
 
+**Pass 0 first, every time.** Does the repository follow the standard it is supposed to
+be held to — `AGENTS.md` with the board block, `ROLES.md`, `CLAUDE.md` as a pointer, a
+standard document, and no work tracked in issues? The list is *The retrofit check* in
+[standards/repo.md](standards/repo.md).
+
+A repository that fails pass 0 is not audited on its code: the findings from passes 1–4
+would land with no card to hold them, no board to move them on, and no record of who
+owns them. **Say that first, and say it as a stop** — the shape is in
+[templates.md](templates.md), *When the repo is not following the guidelines*.
+
+Run this pass whenever you take over an unfamiliar repository, and on the operator's
+cadence. Repositories drift: a standard document is written once and the code keeps
+going, or a project is started from a copy that predates the standard.
+
 | Pass | Answers |
 | --- | --- |
+| 0 The repository itself | Is it set up to be worked this way at all? |
 | 1 Security and leakage | Does anything leak, or break a protection? |
 | 2 Locale and language | Is the language handling actually wired? |
 | 3 Duplication | Is anything a copy where it should be a home? |

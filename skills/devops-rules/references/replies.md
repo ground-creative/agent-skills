@@ -114,8 +114,9 @@ The test: **would his answer change what you do next?** If no, do not ask. If ye
 the smallest thing that answers it.
 
 **Never end with a line that says nothing.** "Content and the site check are yours" is
-noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
-you have, the reply does not need to exist.
+noise — it repeats what he knows. Do not close a reply with a filler line, an offer, or a
+statement of what you are not going to do. If the last thing you have to say is real,
+stop there; if you have nothing left to say, the reply does not need to exist.
 
 ## When the problem is not the answer
 
