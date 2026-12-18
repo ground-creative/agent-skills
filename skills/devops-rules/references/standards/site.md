@@ -3,8 +3,13 @@
 What a site must be and how its features behave. Not where files are — that is the
 repository's README. Every rule here was paid for by a real failure.
 
-Applies to a site that serves rendered pages from a server: PHP on this host today,
-other stacks later by their own equivalent.
+This file is the one home of the rules for every server-rendered site. A repository's
+`docs/GUIDELINES.md` is a verbatim copy of it plus `## This repository`; it is never
+rewritten.
+
+Typical stack: HTML templates rendered on the server, PHP 8 for request handling and
+data, CSS compiled to one stylesheet, JavaScript only where it earns its keep. Other
+stacks follow their own equivalent of these rules.
 
 ## Structure
 

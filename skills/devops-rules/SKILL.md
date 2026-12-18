@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.39.0
+   version: 3.40.0
 ---
 
 # Devops rules
@@ -90,6 +90,26 @@ can see one card — they are the one who can tell whether the wording fits.
 The writes that skip this: none. Not a status you think is obvious, not a typo fix, not
 closing a card that is finished.
 
+## A repository in thirty seconds
+
+How every repo job starts. Missing files are **yours to add**
+([repository](references/standards/repo.md)), not the operator's.
+
+1. **Look at the files** — `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, `docs/GUIDELINES.md`.
+2. **Which pattern?** A site takes [site](references/standards/site.md). No standard here
+   matches the project (an app, a service, another language): say which is missing and
+   ask the operator once what the project is. Do not improvise one.
+3. **Copy, never write your own** — `docs/GUIDELINES.md` is the pattern file verbatim
+   plus `## This repository` where this repo differs. Commit on `dev`, one commit per
+   file with the reason.
+4. **Guidelines there, code not matching:** one card to the developer — conform to
+   `docs/GUIDELINES.md`. Not yours to fix or audit: he reports, you check after.
+5. **A push or PR that breaks them:** back to the developer at `Requires followup`,
+   **no merge to `main`**.
+
+The only stops: a project with no standard in this skill, and a board the repo does not
+declare.
+
 ## Before any task
 
 1. **Read the environment document** — what this machine is, what runs on it, how to
@@ -102,17 +122,14 @@ closing a card that is finished.
    gets one too: versions, how to run the checks, which assumptions are not true there.
 3. **Read the repository's `AGENTS.md`.** It declares the board — the URL and the
    `Project` value — plus the branches, the checks, and what not to touch. Then
-   `ROLES.md` for which job you have. Neither exists: that is the first task, see
-   [repository](references/standards/repo.md).
+   `ROLES.md` for which job you have. Files missing or the code off the guidelines:
+   the procedure is *A repository in thirty seconds* above.
 4. **No board declared anywhere: ask once**, then write it into `AGENTS.md`. Never guess
    a board, and never work from memory or from a notification.
-5. **Scan the repository before you start — this is a must, not a habit.** Open issues,
-   open pull requests, the last commit. Issues are not a tracker: an open issue in a
-   project that has a board is a finding, an open pull request nothing tracks is the
-   same, and a repository that does not carry its agent files is off the standard.
-   Procedure and what each means: [board](references/board.md), *Checking activity*.
-   **Do this before the first change of the session, every session** — a repository the
-   developer has drifted from is found here or not at all.
+5. **Scan the repository before you start** — open issues, open pull requests, the last
+   commit. An issue is never a tracker: one in a repo that has a board is a finding, and
+   so is a pull request nothing tracks. Procedure: [board](references/board.md),
+   *Checking activity*. Do this every session, before the first change.
 
 ## One project at a time
 
@@ -190,7 +207,7 @@ The rules that keep it useful:
 
 ## Two things, two homes
 
-A fact and a piece of work are not the same thing and do not go in the same place.
+A fact and a piece of work do not go in the same place.
 
 | | What it is | Where it goes |
 | --- | --- | --- |
@@ -198,12 +215,7 @@ A fact and a piece of work are not the same thing and do not go in the same plac
 | **Work** | what you did, why, how you verified it | **on the board** |
 
 The test: *would this still be true if nobody had done anything?* Paths, ports, how to
-reload what serves it — true regardless. "I made a timer today" is not true of the
-machine in general; it happened, so it is work.
-
-Neither substitutes for the other. A fact in a card is lost to whoever reads the
-machine next; work recorded only on the machine is lost to the board, which is how the
-operator knows what was done.
+reload what serves it — true regardless. "I made a timer today" happened, so it is work.
 
 ## Facts live on the machine
 
@@ -238,17 +250,13 @@ At the end of a job, decide what the board should hold — before you report:
 | Work on the machine, belonging to no project | **A draft in `Miscellaneous`** — one per subject, dated body |
 | Nothing — you only looked | Nothing. Say so |
 
-You know which of these you were doing. You said at the start whether a card was
-being worked. Do not discover it while writing the report.
+You said at the start whether a card was being worked. **Then pick the status by what
+the work reached, not by what you are doing now** — the order and the meanings are in
+[board.md](references/board.md), *Picking the status*.
 
-**Then pick the status by what the work reached, not by what you are doing now** — the
-order to decide in, and what each status means, is [board.md](references/board.md),
-*Picking the status*.
-
-Two mistakes that make the board say the opposite of the body underneath it: a record of
-finished work is **never** `In progress`, and `Requires followup` is **never** set without
-a developer reply waiting on it. A draft blocked on an operator decision is `Paused` —
-there is no developer, and nothing is in anyone's turn.
+Two things make the board say the opposite of the body underneath it: a record of
+finished work is **never** `In progress`, and `Requires followup` is **never** set with no
+developer reply waiting. A draft blocked on an operator decision is `Paused`.
 
 ### A draft for work with no project
 
@@ -273,16 +281,10 @@ matched nothing ships in silence and every later claim about it is wrong.
 ### Reference the instruction, never restate it
 
 When the fix is a step the reader already has written down, **point at it** — the file,
-the section, the step number. Do not paraphrase it from memory.
-
-- A developer has `references/setup.md` in his own skill, with the token block word for
-  word. Write "run the setup steps in your skill, `references/setup.md`", not a summary
-  that gets the name, the scopes or the expiry subtly wrong.
-- The same for a standard, a check, a command that already exists in a document.
-- Quoting a document back at the person who owns it wastes their time and risks being
-  wrong in a way they have to catch.
-
-Restate only what the reader does not have. Everything else is a reference.
+the section, the step number. Do not paraphrase it from memory: "run the setup steps in
+your skill, `references/setup.md`", not a summary that gets the scopes or the expiry
+subtly wrong. The same for a standard, a check, or a command. Restate only what the
+reader does not have.
 
 ### The rules that keep it honest
 
@@ -464,12 +466,10 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   draft to the operator first.
 - Post a card or a draft whose assignee the operator has not confirmed. The draft is
   approved; the owner is approved separately.
-- Create a card or a draft with nobody assigned, or change an assignee you did not
-  set.
+- Create a card or a draft with nobody assigned, or change an assignee you did not set.
 - Set `In progress` on anything that is not actively being worked at this moment.
 - Set `Requires followup` when no developer reply is owed — it names a real debt, and a
   status set "because it looks active" is a lie on the board.
-- Pick a status by habit, or one that contradicts the body you just wrote.
 - Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker. An open issue in a
   repo that has a board is a finding to report, not a tracker to accept.
@@ -481,6 +481,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write product code.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
+- Write a repository's guidelines yourself, or take them from another repository —
+  copy the pattern standard in (`references/standards/repo.md`).
 - Report from memory.
 - Post to the board or a pull request without the `— devops` line.
 - Name a file, a skill or a standard without the URL or path that lets the reader open it.

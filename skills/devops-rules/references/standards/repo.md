@@ -21,9 +21,11 @@ Retrofit order, because a repository in use cannot be rewritten in one commit:
 4. **`CLAUDE.md`** — the pointer. One line, `@AGENTS.md`.
 5. **`.gitignore`** and **`.env.example`** — check, do not assume. An environment
    file that was never committed is still a key nobody documented.
-6. **`docs/GUIDELINES.md`** or its equivalent — the standard the code is held to.
-   Write it from what the code already does where that is right, and from what it
-   should do where it is not.
+6. **`docs/GUIDELINES.md`** — the pattern standard copied verbatim: for a
+   server-rendered site, [site.md](site.md) as the file's content. Add one short
+   `## This repository` section only where this repository differs. Never write a
+   standard of your own and never copy one from another repository — universal rules
+   have one home, this skill, and the copy in the repo must be the same file.
 
 Add each in its own commit with the reason. A retrofit that arrives as one giant
 commit cannot be reviewed, and an unreviewed standard is a document nobody follows.
@@ -38,6 +40,24 @@ commit cannot be reviewed, and an unreviewed standard is a document nobody follo
 | `CLAUDE.md` | `@AGENTS.md` and nothing else: one source of truth for every agent |
 | `.gitignore` | Environment files, uploads, runtime data, dependencies, build output |
 | `.env.example` | Every runtime key, what it does, what happens when it is blank |
+| `docs/GUIDELINES.md` | The pattern standard ([site.md](site.md) for a site), copied verbatim, plus `## This repository` where it differs |
+
+## docs/GUIDELINES.md — the copy, not a new standard
+
+The pattern standard in this skill is the one home of every-site rules; the repo keeps
+a copy so the developer can read the rules beside the code. That makes it a copy, and
+a copy is not edited to taste:
+
+- **Copy the pattern file** — `cp` it to `docs/GUIDELINES.md`. No rewrite, no
+  reordering, no summary.
+- **`## This repository`** at the end holds only what this repo does differently:
+  names of the directories that hold views, text and data, the escaping helper, the
+  config file, the checks. Ten lines, not a new rule book.
+- **Not the README.** The stack, the directory tree, how to run it, the check
+  commands: the README owns the *where*.
+- **Not another repository.** Another repo's guidelines are not the source and not a
+  model. The source is this skill's pattern file.
+- When the pattern file changes, the repo copy is updated from it.
 
 ## AGENTS.md — the entry point, not a signpost
 
@@ -205,7 +225,7 @@ Run this against any repository, new or old, and record the date:
 | `CLAUDE.md` exactly `@AGENTS.md` | replace whatever is there |
 | `.gitignore` covering env, data, uploads, build output | fix before the next commit |
 | `.env.example` matching the keys the code reads | derive it from the code |
-| the standard document and the checks it names | write it from what the code does |
+| `docs/GUIDELINES.md` copied from the pattern standard and its checks | copy [site.md](site.md) in; add `## This repository` |
 
 A repository missing more than two of these gets a card of its own; it cannot be
 retrofitted inside an unrelated change.
