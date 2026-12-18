@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.3.0
+   version: 3.6.0
 ---
 
 # Devops rules
@@ -288,6 +288,20 @@ is not why.>
 One subject per draft. A second host, or a second unrelated subject, is a second
 draft — never appended to the first.
 
+### Reference the instruction, never restate it
+
+When the fix is a step the reader already has written down, **point at it** — the file,
+the section, the step number. Do not paraphrase it from memory.
+
+- A developer has `references/setup.md` in his own skill, with the token block word for
+  word. Write "run the setup steps in your skill, `references/setup.md`", not a summary
+  that gets the name, the scopes or the expiry subtly wrong.
+- The same for a standard, a check, a command that already exists in a document.
+- Quoting a document back at the person who owns it wastes their time and risks being
+  wrong in a way they have to catch.
+
+Restate only what the reader does not have. Everything else is a reference.
+
 ### Before it goes on the board
 
 Show the title, the body, the `Project`, the `Status` and the assignee in the
@@ -343,6 +357,7 @@ covered.
 | Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
+| Something is broken and I do not know why | [troubleshooting](references/troubleshooting.md) |
 | A new project arrives | [intake](references/intake.md) |
 | Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
 | Record how a host is built, or what was decided | the host's own `AGENTS.md` |
