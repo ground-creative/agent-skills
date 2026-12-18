@@ -137,18 +137,22 @@ output instead of describing what you expect it to be.
 noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
 you have, the reply does not need to exist.
 
-## A blocked card says so, first line, and says what it stops
+## A block says so, first line, and says what it stops
 
 When the reason for writing is that work cannot continue, the first line is the block
 and its consequence. Not a bullet inside the message, not a closing remark.
 
-**Name the subject he can see.** He cannot reach the board, so a message headed "this
-card is blocked" describes a thing he cannot look at. Lead with his problem, in his
-terms:
+**Name the subject he can see.** He cannot reach the board, so "this card is blocked"
+describes a thing he cannot look at — and "post it on the card" asks him to do the one
+thing he cannot. Lead with his problem, in his terms:
 
 ```
-**You cannot get on the board. Fix that now, before anything else.**
+**Your session cannot reach the board. Get your operator to fix that — it is the
+only thing stopping this work.**
 ```
+
+Then name what he *can* act on: the issue thread, the pull request. That is where he
+writes and where you read it.
 
 Then, in one sentence each: what he cannot do, and what that means for the work. "No
 status, no report, no record of anything you build" — that is why it is urgent, and

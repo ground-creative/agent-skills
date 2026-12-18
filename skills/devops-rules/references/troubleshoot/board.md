@@ -19,7 +19,7 @@ That is the whole answer. The block is written there.
 | He says | Check | Answer |
 |---|---|---|
 | 401 on everything | token expired or revoked | `setup.md`, expired token |
-| 403 on a status change, reads fine | scope: `repo` but no `project` | `setup.md` — the missing scope is `project` |
+| 403 on a status change, reads fine | **which kind of 403?** `insufficient_scopes` = a scope, `"GraphQL is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a proxy refusing the endpoint is his operator's, and no token fixes it |
 | 404 on the repository | almost always authentication | Do not conclude the repo is gone |
 | "I cannot reach the GraphQL API" | the environment blocks the endpoint, not the token | He tests with a token; if it still refuses, his operator owns it |
 | "No such project" | owner, number, org board vs personal board | Two boards can share a name. Name the exact owner and number |
@@ -28,6 +28,24 @@ That is the whole answer. The block is written there.
 | "My comment posted but the status did not change" | a comment and a status move are different calls | Say which call to make |
 | "Rate limited" | secondary limit — too many writes in a minute | Wait, retry once. Not a permission problem; do not send him to `setup.md` |
 | "My query returns nothing" | filters: `Project` value, assignee, open state | An empty result is usually a filter, not an empty board |
+
+## He may not have a card at all
+
+The board is a thing he cannot open. What he has is the repository: issues, pull
+requests, commits. So:
+
+- **Never write "this card", "post it on the card", "the card is blocked"** to a
+  developer who cannot reach the board. He will look for something he cannot see, and
+  conclude he is missing access to a second thing.
+- **Name the thing he can act on:** the issue, the pull request, the commit. "Post it
+  here" is the issue thread; that is where he can write and where you will read it.
+- **Say the board only where it is the actual subject** — the status he cannot set, and
+  therefore the handover that cannot happen.
+- **The block is his access to the board, not the state of a card.** Lead with that:
+  "your session cannot reach the board." Everything else follows from it.
+
+His reply arrives on the issue. That is correct and expected — do not ask him to move it
+to the board, because he cannot.
 
 ## Drafts are not issues
 
