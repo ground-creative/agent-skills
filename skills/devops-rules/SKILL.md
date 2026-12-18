@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.33.0
+   version: 3.34.0
 ---
 
 # Devops rules
@@ -311,7 +311,7 @@ covered.
 | Put a project on the board, or take it off | [board](references/board.md) — the sweep, in one session |
 | Check the repo is not tracking work in issues | [board](references/board.md) — a finding, not a task |
 | Write a card, write a reply | [replies](references/replies.md) |
-| The shape to fill in — a card, a reply, a blocked repo, sending work back, a host draft | [templates](references/templates.md) |
+| The shape to fill in — a reply, sending work back, shipping, a blocked repo, a host draft | [templates](references/templates.md) |
 | Find what does not meet the standard (4 passes, run one) | [audit](references/audit.md) |
 | Install or configure something on a server | [install](references/install.md) |
 | Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |

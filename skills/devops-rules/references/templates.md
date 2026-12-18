@@ -1,41 +1,30 @@
 # Templates
 
-The shapes to fill in, one per kind. Four lines each is enough — these are shapes, not
-forms. Every one follows the rules in [replies.md](replies.md): what the reader can act
-on, no restating, no citations without a way to check.
+The messages **devops** posts, and the ones it puts on the board. Each shape came from a
+real message on a real card and is kept in the words that worked.
 
-One per kind, because they answer different questions. Four lines each is enough —
-these are shapes, not forms.
+The developer writes the cards — the card body shape is his, in
+`dev-rules/references/board.md` (*The card body*). Nothing here duplicates it.
 
-**A card — new work**
+Every template follows the rules in [replies.md](replies.md): no heading, no restating, no
+version numbers, no citations without a way to check, nothing that says nothing at the
+end.
 
-```
-What: <what must be true when this is done, in plain words>
-Why:  <the reason, if it is not obvious>
-Done when: <how anyone can tell>
-```
+## A reply to the developer's report
 
-**A card — a change to existing behaviour**
-
-```
-Today:    <what happens now>
-Should be: <what must happen instead>
-Why:      <what it costs to leave it>
-```
-
-**A reply to a report**
-
-Answer in his numbering. Every point gets **what you checked** and **what he does
-next**:
+He reports; you answer his points in **his numbering**, each with what you checked and
+what he does next.
 
 ```
 1. <his point> — <what you checked, what it returned>. <his next step>
 2. <his point> — <what you checked>. <his next step>
 
-<open items, or "Nothing from me.">
+<one line: what is still open, or nothing>
 ```
 
-**Sending work back**
+## Sending work back
+
+The change is wrong, in one message.
 
 ```
 Fault: <what is wrong>
@@ -43,7 +32,29 @@ Where: <file:line, page, locale>
 Rule:  <the standard it breaks, by name>
 ```
 
-**A blocked repo — the developer cannot reach the board**
+Not a lecture, not everything you noticed. One card, one reason set, status back to the
+developer.
+
+## Shipping a change
+
+After a deploy, on the card — what is live, and what is still needed from him.
+
+```
+Shipped: <commit> is live on <url>.
+
+- <what changed, one line each>
+- <what it now does that it did not before>
+
+Still needed: <what he owes, or nothing>
+```
+
+The verification numbers, the host changes and what the operator must confirm do **not**
+go here — they go to the operator in the conversation.
+
+## A blocked repo — the developer cannot reach the board
+
+The most consequential message this role sends. Do not expand it, do not add a second
+topic, and stay on the thread while he works through it.
 
 ```
 The repository is frozen without board access — no work can move forward.
@@ -58,7 +69,9 @@ Follow the procedure:
 Report back here if you need help, or when you are done.
 ```
 
-## A draft recording host work
+Why it is written this way: [board-access.md](board-access.md).
+
+## A host draft — work with no project
 
 The draft is how host work is remembered. One per subject, edited as it grows.
 
