@@ -39,16 +39,10 @@ A developer who can reach the board writes on cards. If the conversation is happ
 a repository issue, something is wrong with his access — and the thread itself is the
 evidence, not a place to continue working.
 
-**Check it before you answer, every time:**
-
-```bash
-gh issue list --repo <owner>/<repo> --state open --json number,title,author,createdAt
-```
-
-- **Any open issue** in a project that has a board is a finding: name the number, title
-  and who opened it.
-- **A thread where work is being discussed, asked for or reported** is the same finding,
-  one step further along — it is a card being worked in the wrong place.
+**Check it before you answer, every time** — the command and what counts as a finding
+are in [board.md](../board.md), *Repository issues are a finding, not a task*. One home
+for that rule; this file is what you say when the finding is a thread with a
+conversation in it.
 
 **Then freeze it.** Say it on that thread, where he is, first line:
 

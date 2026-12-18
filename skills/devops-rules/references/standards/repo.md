@@ -126,6 +126,11 @@ first — the setup steps, then your operator — and say so on the issue.
 
 Check your skill is current before you start. An old skill is an old instruction.
 
+## Read next
+
+`AGENTS.md` in this repository says where the board is, which branch you write, and
+where the standard for a change lives. Read it before your first change.
+
 ```
 
 Nothing else. **No board link** — the board is declared in `AGENTS.md`. `ROLES.md` is

@@ -94,7 +94,7 @@ Two cases, and they are not the same.
 tell him to act:
 
 ```
-https://github.com/<owner>/agent-skills/blob/main/skills/dev-rules/SKILL.md
+<URL of the current skill>
 Open it, read the `version:` line. Different from yours: save it over your copy and
 re-read. Nothing to report back.
 ```

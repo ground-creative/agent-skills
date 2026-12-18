@@ -29,6 +29,38 @@ RESERVED = ("anthropic", "claude")
 BODY_LINE_LIMIT = 500
 
 
+MIN_DUPE = 55
+
+
+def duplicated_sentences(skill: pathlib.Path) -> list[str]:
+    """A long sentence in two files is one rule told twice, and the two will drift.
+
+    The failure this exists for: the same procedure written in two references, then
+    edited in whichever one the author happened to open.
+    """
+    seen: dict[str, set[str]] = {}
+    for path in sorted(skill.rglob("*.md")):
+        infence = False
+        for line in path.read_text().splitlines():
+            if line.startswith("```"):
+                infence = not infence
+                continue
+            if infence:
+                continue
+            text = line.strip()
+            if len(text) < MIN_DUPE or text.startswith(("|", "-", "*", "#", ">")):
+                continue
+            seen.setdefault(text, set()).add(path.relative_to(skill).as_posix())
+    out = []
+    for text, where in seen.items():
+        if len(where) > 1:
+            out.append(
+                f"{skill.name}: the same sentence is in {', '.join(sorted(where))} "
+                f"— {text[:60]}… (one rule, one home)"
+            )
+    return out
+
+
 def version_moved(skill: pathlib.Path) -> str | None:
     """A skill whose content changed without a version bump ships in silence.
 
@@ -194,6 +226,8 @@ def main() -> int:
         stale = version_moved(skill)
         if stale:
             errors.append(stale)
+        for dupe in duplicated_sentences(skill):
+            warnings.append(dupe)
         all_errors.extend(errors)
         all_warnings.extend(warnings)
         state = "ok" if not errors else f"{len(errors)} error(s)"
