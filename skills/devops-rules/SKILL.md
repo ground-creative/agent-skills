@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.8.0
+   version: 3.9.0
 ---
 
 # Devops rules
@@ -102,10 +102,14 @@ closing a card that is finished.
 
 ## Before any task
 
-1. Find the environment document for the machine you are on: what runs where, how to
-   reach it, how to validate and reload, what not to edit.
-2. No document? Write it — in that machine's own documentation folder, not here. A
-   rule that holds on one host is a note for that host, not a rule.
+1. **Read the environment document** — what this machine is, what runs on it, how to
+   reach and reload it, what must not be edited. Find it: `AGENTS.md` at the working tree
+   or host config root, then `CLAUDE.md` / `.github/copilot-instructions.md` /
+   `README.md`, then ask the operator once. None found: write it from what you can see,
+   show it, have it corrected. Spec: [environment](references/environment.md).
+2. **You maintain it.** Every change to the machine updates it in the same session — a
+   moved path, a new port, a new schedule, a quirk found the hard way. A local machine
+   gets one too: versions, how to run the checks, which assumptions are not true there.
 3. Read the project's README for its checks, its branches, and where its work is
    planned.
 4. Find the board: the repository README's *Where the work is planned* section, then
@@ -341,6 +345,7 @@ covered.
 
 | The task is | Procedure |
 | --- | --- |
+| Understand a machine I have never worked on | [environment](references/environment.md) — find it, read it, keep it true |
 | Ship a reviewed change | [deploy](references/deploy.md) |
 | Show unreleased work first | [preview](references/preview.md) |
 | Review a change and decide whether to merge | [review](references/review.md) |
