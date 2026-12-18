@@ -58,42 +58,31 @@ In this order. A step is skipped only if it does not apply.
 
 ## What you say, and in what order
 
-The subject is **his problem, in his terms** — he cannot reach the board. Not "this card
-is blocked": he cannot see the card, so that names a thing he cannot look at.
+Copy the template from [templates.md](templates.md), **A blocked repo — the developer
+cannot reach the board**. It says what is wrong, that it has to be fixed, the two-step
+procedure, and what to post back. Fill in the URL of the current skill.
 
-**Write it as a procedure, not as observations.** You know from this session that his
-skill is old, that his token has no scopes, that a proxy refuses him. A message that
-states those as facts is only true today and only for him — a fresh session reading the
-same words would be inventing. State the condition and the check instead, so the message
-is still correct in a month, for a different agent, on a different machine.
+Four rules around it, because the template alone is not enough to keep the message right:
 
-```
-**This repository is frozen. Without board access no work moves forward — this has
-to be fixed before anything else.**
+- **Do not expand it.** The reasoning, the alternatives, the history of how the problem
+  arose — none of it belongs in the message. It is four lines and it is complete.
+- **Do not add a second topic to it.** Anything else matters separately, in its own
+  message.
+- **Stay on the thread** while he works through it. If a step fails, he posts the command
+  and the error, and the next step follows — he does not walk off and come back only when
+  it works.
+- **Help where the block is not his.** If the operator step fails, you take what he
+  brings and move it to the decision-maker yourself.
 
-<why nothing else works — the status is the handover>
-
-**Follow the procedure to fix it.**
-
-**1. Check your skill version.** Open <URL> and read the `version:` line. If yours
-differs, save it over your copy and re-read it.
-
-**2. Fix the board access.** Follow `references/setup.md` in your own skill — the token
-block and the scopes. Do it with your operator; the token is theirs to issue. If a valid
-token still fails, the block is in the environment, not the token, and that is also
-theirs.
-
-**Do this on the thread.** He runs, you read. If something fails, he posts the command
-and the error, and the next step follows here — he does not walk off and come back only
-when it works.
-```
+**Write the surrounding rules as conditions, not as observations.** What you learned in
+one session is only true for that session. The template already is — the same words work
+tomorrow, for a different agent, on a different machine.
 
 | Write | Not |
 | --- | --- |
-| "Check your skill version against this URL" | "You are running an older one" |
-| "If a valid token still fails, the block is the environment" | "Your proxy is refusing you" |
-| "Follow `references/setup.md`" | "Run the token block, it needs repo, project, notifications" |
-| "Report what `gh auth status` prints" | "Post the version back" — when he can act alone |
+| "check skill version against this URL — if an older version is installed, update" | "You are running an older one" |
+| "follow setup.md, with your operator's help, to fix the access" | "Your proxy is refusing you — add a scope" |
+| "Report back here if you need help, or when you are done" | "Post what `gh auth status` prints" |
 
 - **Say the consequence in total terms.** "The status will lag" is too small to produce
   action. The repository stops.

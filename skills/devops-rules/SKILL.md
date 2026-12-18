@@ -328,7 +328,7 @@ Pick the row and work that procedure; do not diagnose by feel.
 | What is broken | Procedure |
 | --- | --- |
 | The board — a status, a scope, a draft, an empty query, a developer working in an issue | [troubleshoot/board](references/troubleshoot/board.md) |
-| An agent cannot reach the board | [board-access](references/board-access.md) — diagnose, get him back on, what to say |
+| An agent cannot reach the board | [board-access](references/board-access.md) — copy the template, stay on the thread |
 | Git or a pull request — push refused, merge blocked, bad key | [troubleshoot/git](references/troubleshoot/git.md) |
 | A deploy — the smoke test fails, or it is live and wrong | [troubleshoot/deploy](references/troubleshoot/deploy.md) |
 | A running service — site, app, API, worker, scheduled job | [troubleshoot/service](references/troubleshoot/service.md) |
