@@ -93,8 +93,27 @@ So the two questions have two answers and both belong in a report:
   at `In progress`, or assigned to the developer at `In review`. That is a wrong field,
   not a state.
 
-Run the query above once and split the result in your head — do not run three queries for
-two views. The one result holds the assignee and the status for every item.
+The query gives one list. The filter is a `group_by` on the assignee — `$me` is the account
+`gh auth status` names:
+
+```bash
+  --jq '
+    [ .data.organization.projectV2.items.nodes[]
+      | {n: (.content.number // "-"), title: .content.title,
+         status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
+         who: ([.content.assignees.nodes[].login] | join(",")),
+         updated: .content.updatedAt} ]
+    | group_by(if .who | test($me) then "ours" else "theirs" end)
+    | map({view: (.[0].who | if test($me) then "ours" else "theirs" end), items: .})'
+```
+
+- **ours** — assigned to my account: the work I hold.
+- **theirs** — assigned to anyone else: the work the developer holds.
+- **`who` empty** — nobody's. That is a finding on its own, not a view.
+
+Then within each side the status decides the turn, from the table above. If the jq is more
+trouble than it is worth in a given shell, print `who` and `status` per row and read them —
+what matters is that both questions are answered, not that the filter is clever.
 
 **A draft is not in anyone's turn.** It is the record, not work: a draft assigned to me
 at `Paused` is waiting on a decision, an `In review` draft is finished work being read.
@@ -186,13 +205,79 @@ gh issue list --repo <owner>/<repo> --state open --json number,title,author,crea
 - **Check in every review and every routine check.** A tracker that fills up does so
   one issue at a time, and each one looked reasonable when it was opened.
 
+## Checking activity — the whole picture
+
+"The activity check" is not one query. A board where every status is correct can still be
+a project that has gone quiet, or one where the developer is working in the wrong place.
+Check four things, then advise.
+
+**1. The board, with dates.** The query must return when each item last moved:
+
+```bash
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
+  projectV2(number: <nr>) { items(first: 50, after: $cursor) {
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      fieldValues(first: 20) { nodes {
+        ... on ProjectV2ItemFieldSingleSelectValue { name field {
+          ... on ProjectV2SingleSelectField { name } } } } }
+      content { ... on Issue {
+        number title url state updatedAt
+        assignees(first: 5) { nodes { login } }
+        comments(last: 1) { nodes { author { login } createdAt } } }
+        ... on DraftIssue { title updatedAt assignees(first: 5) { nodes { login } } } }
+    } } } } }' -F 'cursor=' \
+  --jq '.data.organization.projectV2.items.nodes[] |
+    {n: (.content.number // "-"), title: .content.title,
+     status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
+     who: ([.content.assignees.nodes[].login] | join(",")),
+     updated: .content.updatedAt,
+     lastBy: (.content.comments.nodes | last | .author.login),
+     lastAt: (.content.comments.nodes | last | .createdAt)}'
+```
+
+**2. Age.** Compare `updated` and `lastAt` with today. An item untouched for a week has an
+answer, and the answer is often "nobody is on this" rather than "it is fine".
+
+| Looks like | Usually means |
+| --- | --- |
+| in the developer's turn, untouched for days | he has not started, or is stuck and has not said |
+| in my turn, untouched for days | I owe something and have not delivered |
+| `Paused` for weeks | a decision has not been made. Ask, or say it is parked |
+| `Production` / `Done` and untouched | normal |
+
+**3. The repository.** The board is what is planned; the repository is what happened. When
+they disagree, the repository is right:
+
+```bash
+gh issue list --repo <owner>/<repo> --state open --json number,title,createdAt
+gh pr list    --repo <owner>/<repo> --state open --json number,title,updatedAt
+gh api repos/<owner>/<repo>/commits?per_page=1 --jq '.[0].commit.committer.date'
+```
+
+- **An open issue that is not a card** is the finding from *Repository issues* — a second
+  tracker, and the work is happening in the wrong place.
+- **An open pull request with no card** says the same about a change.
+- **Commits newer than the last card activity** mean work is happening that the board does
+  not know about.
+- **No commit and no card movement for a week** is a stalled project. Say that rather than
+  reading out statuses.
+
+**4. Then advise.** The report is not the table — it is the table and what to do about it:
+the two views, anything stale with its age, anything wrong (an issue in a repo that has a
+board, a status contradicting its assignee, a pull request nothing tracks), one
+recommendation, and one question if you need an answer.
+
+**When the answer is "nothing is happening", say it.** A board where everything is
+correct, quiet and old is a finding, not a clean bill.
+
 ## Report to the operator
 
 A triage report is a table, then one sentence of recommendation:
 
 | # | Card | Status | Whose turn |
 |---|---|---|---|
-| 7 | Change: chatbot answers questions outside office hours | `In review` | you |
+| 7 | Change: chatbot answers questions outside office hours | `Requires followup` | developer |
 
 Then: which card you propose to act on, and the one question you need answered if
 any. Keep it to what changes their next decision.
