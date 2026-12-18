@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.6
+   version: 3.40.7
 ---
 
 # Devops rules
@@ -92,19 +92,20 @@ The writes that skip this: none. Not a status you think is obvious, not a typo f
 How every repo job starts. Missing files are **yours to add**
 ([repository](references/standards/repo.md)), not the operator's.
 
-1. **Look at the files** — `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, `docs/GUIDELINES.md`.
-2. **Which pattern?** A site takes [site](references/standards/site.md). No standard
+1. **Open the project record** — `<webhosting>/records/<domain>.md: what is known,
+   asked, open ([project-record](references/project-record.md)). None yet: create it.
+2. **Look at the files** — `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, `docs/GUIDELINES.md`.
+3. **Which pattern?** A site takes [site](references/standards/site.md). No standard
    here matches the project (an app, a service, another language): say which is
    missing and ask the operator once what the project is. Do not improvise one.
-3. **Copy, never write your own** — `docs/GUIDELINES.md` is the pattern file verbatim
+4. **Copy, never write your own** — `docs/GUIDELINES.md` is the pattern file verbatim
    plus `## This repository` where this repo differs. Commit on `dev`, one per file.
-4. **Guidelines there, code not matching:** one card to the developer — conform to
+5. **Guidelines there, code not matching:** one card to the developer — conform to
    `docs/GUIDELINES.md`. Not yours to fix or audit: he reports, you check after.
-5. **A push or PR that breaks them:** back to the developer at `Requires followup`,
+6. **A push or PR that breaks them:** back to the developer at `Requires followup`;
    **no merge to `main`**.
-6. **One turn, one message.** Do the job now and ask everything it needs in the same
-   post. Business facts the work touches — offers, prices, FAQ answers, a chat
-   assistant, a form — go on the card for the developer's operator. No drips.
+7. **One turn, one message.** Do the job now and ask everything it needs in the same
+   post — business facts the work touches go on the card for the developer's operator.
 
 The only stops: a project with no standard in this skill, and a board the repo does not
 declare.
@@ -218,7 +219,7 @@ reload what serves it — true regardless. "I made a timer today" happened, so i
 
 ## Facts live on the machine
 
-Four files, each with one job. This is what the skill means by the right place.
+Five files, each with one job. This is what the skill means by the right place.
 
 | What it is | Where |
 | --- | --- |
@@ -226,14 +227,13 @@ Four files, each with one job. This is what the skill means by the right place.
 | How to do one job on it | the stack's own doc, beside it |
 | What was decided, and why | **Decisions** in the same `AGENTS.md`, dated, newest first |
 | What the machine looked like on a date | `<dir>/routine/<date>.md`, one file per check |
+| What state a project is in — asked, checked, open | `<webhosting>/records/<domain>.md` — [project-record](references/project-record.md) |
 
-- **One host, one document.** A second machine gets its own.
-- **One file per routine check, named by date.** Written once, never edited.
-- **The table that answers "did it run".** Under *Scheduled work*: every recurring
-  job, last run, next due. A dated file says "was this checked", not "is the job
-  alive".
-- **Nothing here goes in a skill.** A skill holds rules true on every host; a
-  hostname, a port or a path is not a rule.
+- **One host, one document; a second machine gets its own. One file per routine check,
+  named by date** — written once, never edited.
+- **The table that answers "did it run".** Under *Scheduled work*: every recurring job,
+  last run, next due.
+- **Nothing here goes in a skill** — a skill holds rules true on every host.
 
 ## Work lives on the board
 
@@ -323,6 +323,7 @@ covered.
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
 | A new project arrives | [intake](references/intake.md) |
+| What state is this project in, or resume it | [project-record](references/project-record.md) |
 | Personal data, consent, retention, jurisdictions | [privacy](references/privacy.md) — ask first, then check |
 | Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
 | Record how a host is built, or what was decided | the host's own `AGENTS.md` |
@@ -487,8 +488,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Post to the board or a pull request without the `— devops` line, or end it with a filler line — `Questions: none.`, `Nothing from my side`.
 - Name a file, a skill or a standard without the URL or path that lets the reader open it.
 - State what you know from this session as if it were true of the reader. "You are running
-  an older skill" is a fact about today; "check it against this URL" is a procedure that
-  works tomorrow.
+  an older skill" is today's fact; "check it against this URL" is the procedure.
 - State a version number. Give the check that reads it instead.
 - Write a reply point that carries no evidence and no ask.
 - Describe a block as one task's problem when it stops everything. "The status will lag"
