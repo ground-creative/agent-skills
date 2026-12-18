@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.6.0
+   version: 3.6.1
 ---
 
 # Devops rules
@@ -288,6 +288,20 @@ is not why.>
 One subject per draft. A second host, or a second unrelated subject, is a second
 draft — never appended to the first.
 
+### Keep your own version true
+
+`version:` in the front matter tells anyone whether they have the current skill, and it
+is the only way they can know. Check it against the file after the bump, never against
+what you think you wrote:
+
+```bash
+grep -m1 'version:' skills/<skill>/SKILL.md
+git show HEAD:skills/<skill>/SKILL.md | grep -m1 'version:'
+```
+
+Both must show the new number before you say the change is shipped. A bump that
+matched nothing ships in silence and every later claim about it is wrong.
+
 ### Reference the instruction, never restate it
 
 When the fix is a step the reader already has written down, **point at it** — the file,
@@ -357,7 +371,6 @@ covered.
 | Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
-| Something is broken and I do not know why | [troubleshooting](references/troubleshooting.md) |
 | A new project arrives | [intake](references/intake.md) |
 | Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
 | Record how a host is built, or what was decided | the host's own `AGENTS.md` |
