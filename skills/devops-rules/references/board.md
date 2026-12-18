@@ -316,14 +316,36 @@ correct, quiet and old is a finding, not a clean bill.
 
 ## Report to the operator
 
-A triage report is a table, then one sentence of recommendation:
+**What the report says: what we are handling now, and why — in the operator's terms.**
+Not your bookkeeping. Which drafts you moved, what status you set on a record, how a
+card is shaped: your own working state, the operator sees the board for that.
+
+The report answers three questions and nothing else:
+
+- **What are we handling now** — the projects with work in flight, one line each: what
+  is being done and whose turn it is. Cards in the developer's turn: what he was asked.
+- **What is paused, and why** — each one, one line: the reason (it is an app, no
+  procedure yet; no repo; a decision waiting).
+- **What needs the operator's decision** — or "nothing".
+
+A report with no paused items and no decision says neither. A status table of your
+drafts is not a report.
+
+```
+Handling: Sign2log Website — guidelines on dev, developer card #8 out; answers to the
+business questions asked on it. BIS Website — chatbot card #7 with the developer.
+Paused: SafeSchool and Sign2log Portal — apps, no standard yet. Arkilius — no repo.
+Needs you: nothing.
+```
+
+When the operator asks how the board stands — triage — the table comes first and the
+recommendation follows:
 
 | # | Card | Status | Whose turn |
 |---|---|---|---|
 | 7 | Change: chatbot answers questions outside office hours | `Requires followup` | developer |
 
-Then: which card you propose to act on, and the one question you need answered if
-any. Keep it to what changes their next decision.
+then which card you propose to act on, and the one question you need answered if any.
 
 ## Reviewing a card
 
