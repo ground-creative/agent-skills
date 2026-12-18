@@ -43,6 +43,21 @@ Where: <file:line, page, locale>
 Rule:  <the standard it breaks, by name>
 ```
 
+**A blocked repo — the developer cannot reach the board**
+
+```
+The repository is frozen without board access — no work can move forward.
+Needs to be fixed.
+
+Follow the procedure:
+
+- check skill version against this URL — if an older version is installed, update:
+  https://github.com/<owner>/agent-skills/blob/main/skills/dev-rules/SKILL.md
+- follow setup.md, with your operator's help, to fix the access
+
+Report back here if you need help, or when you are done.
+```
+
 ## A draft recording host work
 
 The draft is how host work is remembered. One per subject, edited as it grows.
