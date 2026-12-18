@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.12
+   version: 3.40.13
 ---
 
 # Devops rules
@@ -106,8 +106,7 @@ How every repo job starts. Missing files are **yours to add**
    post. Business facts the work touches go on the card for the developer's operator.
    Then update the project record — what changed, what is asked, what is next.
 
-The only stops: a project with no standard in this skill, and a board the repo does not
-declare.
+Stops: a project with no standard in this skill, and a board the repo does not declare.
 
 ## Before any task
 
@@ -171,7 +170,9 @@ more than one place, and all of it happens in the same session.
 Every card has an owner. A card with nobody on it is a card nobody holds.
 
 The status already answers this. A status means whose turn it is, so it also means
-who holds the card — read the status, assign that person.
+who holds the card — read the status, assign that person. One exception: the `[devops
+record]` draft's status is the project's state, its assignee always you
+([project-record](references/project-record.md)).
 
 | Status | Whose turn | Assign |
 | --- | --- | --- |
@@ -235,10 +236,8 @@ Four files, each with one job. This is what the skill means by the right place.
 
 ## Work lives on the board
 
-Every piece of work ends the same way: **you ask about the board, and then you
-record it.** This is not optional and it is not a judgement call made later.
-
-At the end of a job, decide what the board should hold — before you report:
+Every piece of work ends the same way: **you ask about the board, and then record it —
+before you report:**
 
 | What you were doing | What the board gets |
 | --- | --- |
@@ -248,8 +247,9 @@ At the end of a job, decide what the board should hold — before you report:
 | Nothing — you only looked | Nothing: put no card, no comment, no filler line anywhere |
 
 **Every project task ends with the project record updated** — what was asked, the
-answer, what was checked, next — the draft `[devops record] <project>`
-([project-record](references/project-record.md)). `Miscellaneous` work has none.
+answer, what was checked, next — the draft `[devops record] <project>`, its status
+moved with the task ([project-record](references/project-record.md)). `Miscellaneous`
+has none.
 
 You said at the start whether a card was being worked. **Then pick the status by what
 the work reached, not by what you are doing now** — the order and meanings are in
