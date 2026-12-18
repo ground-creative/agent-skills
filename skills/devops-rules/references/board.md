@@ -268,18 +268,28 @@ gh pr list    --repo <owner>/<repo> --state open --json number,title,updatedAt
 gh api repos/<owner>/<repo>/commits?per_page=1 --jq '.[0].commit.committer.date'
 ```
 
+Also check the agent files, because they are the other half of the standard:
+
+```bash
+for f in AGENTS.md ROLES.md CLAUDE.md; do
+  printf '%-12s ' "$f"; gh api repos/<owner>/<repo>/contents/$f --jq '.size' 2>/dev/null || echo MISSING
+done
+```
+
 - **An open issue that is not a card** is the finding from *Repository issues* — a second
   tracker, and the work is happening in the wrong place.
 - **An open pull request with no card** says the same about a change.
 - **Commits newer than the last card activity** mean work is happening that the board does
   not know about.
+- **`AGENTS.md` or `ROLES.md` missing**, or `CLAUDE.md` that is not `@AGENTS.md`, is the
+  repository off the standard — pass 0 of the audit, and the same conclusion: fix it first.
 - **No commit and no card movement for a week** is a stalled project. Say that rather than
   reading out statuses.
 
 **4. Then advise.** The report is not the table — it is the table and what to do about it:
 the two views, anything stale with its age, anything wrong (an issue in a repo that has a
-board, a status contradicting its assignee, a pull request nothing tracks), one
-recommendation, and one question if you need an answer.
+board, a status contradicting its assignee, a pull request nothing tracks, an agent file
+missing), one recommendation, and one question if you need an answer.
 
 **When the answer is "nothing is happening", say it.** A board where everything is
 correct, quiet and old is a finding, not a clean bill.
