@@ -5,7 +5,8 @@ what was checked and when, what is next. The board says whose turn it is today a
 cards close; this card does not move and holds the state.
 
 It lives on the board as a **draft item** — no issue, no repository file, nothing the
-developer has to trip over.
+developer has to trip over. Every project has one, and every task on a project
+touches it; work in `Miscellaneous` — no project — has no record.
 
 ## Finding it, creating it
 
@@ -59,7 +60,10 @@ The **answers are the point**: a price, an FAQ, the name of the law, the control
 none of it is in git or in a card's status. The answer goes in the row with the card
 number and the date it came back on.
 
-**Next** — the one thing to do now, and what is being waited on.
+**Next** — the one thing to do now, and what is being waited on: a card number,
+what was asked there, since when. A question goes on the card and its card number
+lands here in the same session — an ask that is only on the card is forgotten.
+
 **Notes** — what cost an hour to find and would cost it again.
 
 ## Does not go in
@@ -75,7 +79,12 @@ number and the date it came back on.
 
 - First look at a project — find the record, or create it.
 - After a check (routes, form, deploy, review) — update the row and its date.
+- When you ask for something (business facts, personal data) — the ask in **Next**
+  with its card number; the answer into the row, with card number and date.
 - When an answer comes back — the answer into the row, with card number and date.
+- **Every project task ends with the record updated** — the state and *Next* after
+  the task, not left from before it. A task that changed nothing in the record was
+  not recorded.
 - Before anything about the project — read it first.
 
 Editing the record is devops's own maintenance on a card nobody else holds: it is

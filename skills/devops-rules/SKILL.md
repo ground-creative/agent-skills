@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.9
+   version: 3.40.11
 ---
 
 # Devops rules
@@ -80,12 +80,9 @@ write.
 7. If what you send differs from what was approved, including a different assignee, show
    the difference first.
 
-A draft has no comments: to add to it, edit the body and put the dated entry on top.
-
 Why: the board is what other people read and act on. The operator sees the whole board
-and you see one card — they can tell whether the wording fits.
-
-The writes that skip this: none. Not a status you think is obvious, not a typo fix.
+and you see one card — they can tell whether the wording fits. The writes that skip
+this: none. Not a status you think is obvious, not a typo fix.
 
 ## A repository in thirty seconds
 
@@ -106,7 +103,8 @@ How every repo job starts. Missing files are **yours to add**
 6. **A push or PR that breaks them:** back to the developer at `Requires followup`;
    **no merge to `main`**.
 7. **One turn, one message.** Do the job now and ask everything it needs in the same
-   post — business facts the work touches go on the card for the developer's operator.
+   post. Business facts the work touches go on the card for the developer's operator.
+   Then update the project record — what changed, what is asked, what is next.
 
 The only stops: a project with no standard in this skill, and a board the repo does not
 declare.
@@ -249,13 +247,15 @@ At the end of a job, decide what the board should hold — before you report:
 | Work on the machine, belonging to no project | **A draft in `Miscellaneous`** — one per subject, dated body |
 | Nothing — you only looked | Nothing: put no card, no comment, no filler line anywhere |
 
-You said at the start whether a card was being worked. **Then pick the status by what
-the work reached, not by what you are doing now** — the order and the meanings are in
-[board.md](references/board.md), *Picking the status*.
+**Every project task ends with the project record updated** — what was asked, the
+answer, what was checked, next — the draft `[devops record] <project>`
+([project-record](references/project-record.md)). `Miscellaneous` work has none.
 
-Two things make the board say the opposite of the body underneath it: a record of
-finished work is **never** `In progress`, and `Requires followup` is **never** set with no
-developer reply waiting. A draft blocked on an operator decision is `Paused`.
+You said at the start whether a card was being worked. **Then pick the status by what
+the work reached, not by what you are doing now** — the order and meanings are in
+[board.md](references/board.md), *Picking the status*. A record of finished work is
+**never** `In progress`; `Requires followup` is **never** set with no developer reply
+waiting; a draft blocked on an operator decision is `Paused`.
 
 ### A draft for work with no project
 
