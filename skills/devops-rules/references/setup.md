@@ -41,6 +41,52 @@ before changing anything.
 - If a command needs more scope than this, that is a finding to report, not a reason
   to mint a wider token.
 
+## Ask for the rights, and say it in one block
+
+When the fix needs a human — a token minted, a key added, a proxy allowlisted — give
+them one block, exactly, and nothing around it.
+
+Token:
+
+> Go to github.com/settings/tokens → Generate new token (classic) → name it
+> agent-board-work-<today+90d> → tick repo, project, notifications → set expiry
+> to 90 days → copy the token shown once and paste it here.
+
+SSH key:
+
+> Paste this public key into Settings → SSH and GPG keys → New SSH key
+> (the key text is what I generate in the next step).
+
+Then:
+
+```bash
+gh auth login --with-token                       # token from the operator
+ssh-keygen -t ed25519                            # give the operator the public key
+ssh -T git@<code host>                           # expect "Hi <username>!"
+gh api -X PUT repos/<owner>/<repo>/subscription   # watch, once per repo
+```
+
+`gh auth status` after each step: the account and the three scopes.
+
+Say nothing beyond the block. Do not explain scopes, do not list alternatives, do not
+say what you will do once it is done — the block is the whole message.
+
+## Expired token
+
+Every call returns 401.
+
+1. Say: "create a new token at github.com/settings/tokens — same three scopes, name it
+   `agent-board-work-<today+90d>`". Wait for the paste.
+2. `gh auth login --with-token`.
+3. `gh auth status` — confirm the account and scopes.
+4. Say: "delete the old token `agent-board-work-<older date>` from your token list".
+   Deleting it is part of the fix.
+5. Continue the job.
+
+## Compromised token
+
+Have it deleted at once, then run the expired-token steps.
+
 ## When it fails
 
 - **401** — expired or revoked. Mint a replacement with the same scopes and name
