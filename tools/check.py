@@ -29,6 +29,38 @@ RESERVED = ("anthropic", "claude")
 BODY_LINE_LIMIT = 500
 
 
+def version_moved(skill: pathlib.Path) -> str | None:
+    """A skill whose content changed without a version bump ships in silence.
+
+    Compares the version in the working tree with the last committed one. Both
+    read from the file, never from what the author thought they wrote.
+    """
+    import subprocess
+
+    path = skill / "SKILL.md"
+    current = re.search(r"(?m)^\s*version:\s*(\S+)", path.read_text())
+    if not current:
+        return None
+    rel = path.as_posix()
+    last = subprocess.run(
+        ["git", "show", f"HEAD:{rel}"], capture_output=True, text=True
+    )
+    if last.returncode != 0:
+        return None
+    changed = subprocess.run(
+        ["git", "diff", "--quiet", "HEAD", "--", rel], capture_output=True
+    )
+    if changed.returncode == 0:
+        return None
+    previous = re.search(r"(?m)^\s*version:\s*(\S+)", last.stdout)
+    if previous and previous.group(1) == current.group(1):
+        return (
+            f"{skill.name}: SKILL.md changed but version is still "
+            f"{current.group(1)} — bump it, or nobody can tell they have the new one"
+        )
+    return None
+
+
 def check(skill: pathlib.Path) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -157,6 +189,9 @@ def main() -> int:
     all_warnings: list[str] = []
     for skill in skills:
         errors, warnings = check(skill)
+        stale = version_moved(skill)
+        if stale:
+            errors.append(stale)
         all_errors.extend(errors)
         all_warnings.extend(warnings)
         state = "ok" if not errors else f"{len(errors)} error(s)"
