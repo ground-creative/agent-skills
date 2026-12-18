@@ -13,6 +13,12 @@ flow for authoring a change.
 | `dev` | developer | where work lands |
 | `main` | you | released |
 
+**A new repository starts with both branches, in the same session as its first
+commit:** `main` holds the first commit (the code that is live, or the scaffold when
+nothing is live), `dev` is branched from `main`, and `main` is the default branch.
+A repository with only `dev` has no release line — the developer's pull requests into
+`dev` have nowhere to be merged to, and nothing says what is deployed.
+
 **The normal direction is `dev` into `main`.** That is the direction that keeps the
 track testable: work is proved on `dev`, then promoted. Follow it unless there is a
 reason not to, and say the reason when you don't.
