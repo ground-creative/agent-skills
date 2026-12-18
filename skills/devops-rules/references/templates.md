@@ -1,14 +1,50 @@
 # Templates
 
-The messages **devops** posts, and the ones it puts on the board. Each shape came from a
-real message on a real card and is kept in the words that worked.
+The messages **devops** posts, and the cards it creates. Each shape came from a real
+message on a real card and is kept in the words that worked.
 
-The developer writes the cards — the card body shape is his, in
-`dev-rules/references/board.md` (*The card body*). Nothing here duplicates it.
+The developer writes most cards; its own body shape is in `dev-rules/references/board.md`
+(*The card body*). Devops writes cards too — for a finding it raised, for a standard that
+does not exist, for work the operator asked for — and when it does, the shape is the same
+one, because the board has one card shape.
 
 Every template follows the rules in [replies.md](replies.md): no heading, no restating, no
 version numbers, no citations without a way to check, nothing that says nothing at the
 end.
+
+## A card
+
+Devops raises a card for three things: a finding from an audit or a check, a standard that
+should exist, and work the operator asked for. Same three sections the developer's skill
+uses — one board, one shape.
+
+```markdown
+## The task
+
+<the change in plain words, in a sentence anyone can follow>
+
+<what is wrong or missing now, and why it matters>
+
+## What is needed
+
+<what has to be true when this is done, and where in the repository>
+
+- <item>
+- <item>
+
+## Questions
+
+1. <a question only the operator can answer>
+
+or: Questions: none.
+```
+
+- **Title** carries the prefix: `Change:` / `Fix:` / `New project:`, then the task in
+  plain words. Lowercase after the prefix, no trailing full stop.
+- **Plain words first.** The section that explains it to a stranger comes before the
+  technical section, always.
+- **Questions**: numbered, and "Questions: none." when there are none.
+- **The status says whose turn it is** — do not write a status footer in the body.
 
 ## A reply to the developer's report
 
