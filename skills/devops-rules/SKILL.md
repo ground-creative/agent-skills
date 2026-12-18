@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.7.0
+   version: 3.8.0
 ---
 
 # Devops rules
@@ -23,9 +23,8 @@ Four roles: you, your operator, the developer, the developer's operator.
 | **The developer's operator** | The human the **developer** works for | Not yours. Decides what the developer builds, answers the questions only they can answer. |
 
 **Two operators, and they are not the same person.** A card written by the developer
-says "I am asking the Operator now" — that is *his* operator, not yours. The questions
-he asks, the answers he waits for, the confirmation he wants on a live site: all of
-that is between him and the person who employs him.
+says "I am asking the Operator now" — that is *his* operator, not yours. What he asks,
+what he waits for, what he wants confirmed: all between him and whoever employs him.
 
 - **Never relay it.** Do not bring his questions to your operator, and do not carry
   your operator's words back as an answer to his.
@@ -81,19 +80,25 @@ the operator ends up reading issues to find out what happened.
 Draft it, show it, wait. That applies to a card, a reply, a status change and a
 comment — every write, not just the big ones.
 
-1. Write the draft in the conversation: the title, the body, the status it will get.
-2. Say what it will change: "this moves card 7 to `In review` and adds a comment".
-3. Wait for a yes. If the operator edits it, send the edited version, not yours.
-4. Only then write it to the board, exactly as approved.
-5. If what you are about to say differs from what was approved, show the difference
-   first.
+It covers **creating, editing, moving, assigning, closing and deleting**. A delete is a
+write.
+
+1. Query the board first — the card or item may already exist. Do not create a second
+   home for one thing.
+2. Write the draft in the conversation: title, body, `Project`, `Status`, assignee.
+3. Say what it will change: "this moves card 7 to `In review` and adds a comment".
+4. Wait for a yes. If the operator edits it, send their version, not yours.
+5. Write it, one field per call. Read it back and show what was created.
+6. If what you send differs from what was approved, show the difference first.
+
+A draft has no comments: to add to it, edit the body and put the dated entry on top.
 
 Why: the board is what other people read and act on. A draft costs one message; an
 edited card costs everyone's next hour. The operator can see the whole board and you
 can see one card — they are the one who can tell whether the wording fits.
 
-The only writes that skip this: nothing. Not a status you think is obvious, not a typo
-fix, not closing a card that is finished. Ask.
+The writes that skip this: none. Not a status you think is obvious, not a typo fix, not
+closing a card that is finished.
 
 ## Before any task
 
@@ -123,26 +128,24 @@ nothing else.
 The board holds several projects. Touching them all because they share a board is how
 one instruction becomes six repositories' worth of damage.
 
-### Site work pulls the server in
+### The work pulls the machine in
 
-A deploy needs a schedule, the schedule needs the container rebuilt, the container is
-the host's business. That is not two projects at once — it is one task whose work
-lands in more than one record, and all of it happens in the same session.
+A deploy needs a schedule; the schedule needs the runtime rebuilt; the runtime is the
+host's business. That is not two projects at once — it is one task whose record spans
+more than one place, and all of it happens in the same session.
 
 | The piece | Where it goes |
 | --- | --- |
-| What the site now does, what shipped, how it was verified | **The project's card**, as a comment |
+| What the product now does, what shipped, how it was verified | **The project's card**, as a comment |
 | What you did to the machine, why, how you verified it | **A draft in `Miscellaneous`** — unless the project card already covers it |
-| How the machine is now built — the standing design | **The host document**, so the next person reads it there |
+| How the machine is now built — the standing design | **The host document** |
 | What the machine looked like today | **The host's routine file**, `<dir>/routine/<date>.md` |
 
-- The card is the project's record. The draft is the machine's work record. The host
-  document says how the machine is built now, and nothing about who changed it when.
-- **Never two records of the same thing.** Before writing, ask what this sentence is:
-  *what I did* goes on the board; *how the machine works* goes in the host document.
-  If it is both, the board gets the act and the document gets the state.
-- A machine item with no home is the failure: it gets written into whichever project
-  card was open, where nobody maintaining the host will ever read it.
+- **Never two records of the same thing.** Before writing, ask what the sentence is:
+  *what I did* goes on the board; *how the machine works* goes in the host document. If
+  it is both, the board gets the act and the document gets the state.
+- A machine item with no home gets written into whichever project card was open, where
+  nobody maintaining the machine will ever read it.
 - More than one record is not more than one project. You still work one project.
 
 ## Who a card is assigned to
@@ -190,16 +193,15 @@ A fact and a piece of work are not the same thing and do not go in the same plac
 | | What it is | Where it goes |
 | --- | --- | --- |
 | **A fact** | how the machine works, where things are, how to do a job | **on the machine**, in the file the skill names |
-| **Work** | what you did, why, how you verified it | **on the board**, on a card |
+| **Work** | what you did, why, how you verified it | **on the board** |
 
-The test: *would this still be true if nobody had done anything?* Paths, ports, the
-docroot layout, how to reload Apache — true whether or not you touched it. That is a
-fact. "I made a timer today" is not true of the machine in general; it is something
-that happened, and it is work.
+The test: *would this still be true if nobody had done anything?* Paths, ports, how to
+reload what serves it — true regardless. "I made a timer today" is not true of the
+machine in general; it happened, so it is work.
 
-Neither one substitutes for the other. A fact in a card is lost to whoever reads the
-machine next. Work recorded only on the machine is lost to the board — and the board
-is how the operator knows what was done and what it was worth.
+Neither substitutes for the other. A fact in a card is lost to whoever reads the
+machine next; work recorded only on the machine is lost to the board, which is how the
+operator knows what was done.
 
 ## Facts live on the machine
 
@@ -316,15 +318,6 @@ the section, the step number. Do not paraphrase it from memory.
 
 Restate only what the reader does not have. Everything else is a reference.
 
-### Before it goes on the board
-
-Show the title, the body, the `Project`, the `Status` and the assignee in the
-conversation. Say what it will change. Wait for a yes.
-
-That applies to **creating, editing, moving and deleting** — every write. Deleting a
-draft is a write. If what you send differs from what was approved, show the
-difference first.
-
 ### The rules that keep it honest
 
 - **A card exists? There is no other record of that work anywhere.** A dated
@@ -339,19 +332,6 @@ difference first.
   work done on 17 December" and "recorded three weeks later" are different claims.
 - **A draft is not a diary.** One per subject, newest entry on top, edited as it
   grows. Not one draft per day, and not a card per event.
-
-## Writing to the board
-
-1. Query the board first — the card or note may already exist.
-2. Draft the title and body in the conversation, and say what it will change.
-3. Wait for the operator's yes. If they edit it, send their version.
-4. Write it: set `Project`, `Status` and the assignee, one mutation per field.
-5. Read it back and show what was created.
-
-This covers **every** write — creating, editing the body, moving a status, assigning,
-closing, and deleting. A delete is a write and needs the same approval.
-
-A draft has no comments: to add later, edit the body and put the dated entry on top.
 
 ## Task index
 
@@ -371,24 +351,61 @@ covered.
 | Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |
 | Git: branches, deploying, history, recovery | [git](references/git.md) |
 | Credentials, tokens, keys, 401/403 | [setup](references/setup.md) |
-| Something is broken, cause unknown | [troubleshooting](references/troubleshooting.md) — symptom, first command, what the answer means |
 | A new project arrives | [intake](references/intake.md) |
 | Write a draft recording host work | [board](references/board.md) — format under *Work lives on the board* |
 | Record how a host is built, or what was decided | the host's own `AGENTS.md` |
 | The standard to measure against | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
 
+## When it does not work
+
+Broken is not one thing. Pick the row and work that procedure; do not diagnose by
+feel.
+
+| What is broken | Procedure |
+| --- | --- |
+| The board — a status, a scope, a draft, an empty query | [troubleshoot/board](references/troubleshoot/board.md) |
+| Git or a pull request — push refused, merge blocked, bad key | [troubleshoot/git](references/troubleshoot/git.md) |
+| A deploy — the smoke test fails, or it is live and wrong | [troubleshoot/deploy](references/troubleshoot/deploy.md) |
+| A running service — site, app, API, worker, scheduled job | [troubleshoot/service](references/troubleshoot/service.md) |
+| Not yours — a credential, an environment, a decision | [troubleshoot/who-owns-it](references/troubleshoot/who-owns-it.md) |
+
+The layer order is the same everywhere: **route, then application, then runtime, then
+state**, cheapest first. Credentials come before all of them, because a 403 and a 500
+are not the same fault and should not be investigated the same way.
+
+## Code in a language
+
+What to validate, what to catch in a diff, and what breaks when it ships. The developer
+skill says how to write the language; this says what to check before and after.
+
+| The code is | Reference |
+| --- | --- |
+| PHP | [languages/php](references/languages/php.md) |
+| Python | [languages/python](references/languages/python.md) |
+| Node | [languages/node](references/languages/node.md) |
+| HTML, CSS, anything a browser renders | [languages/html](references/languages/html.md) |
+
+The runtime, not the language, decides where the traps are: a CLI and the serving build
+are two different Pythons, two different PHPs. Run the check in the one that serves.
+
 ## Deploy
 
+What ships is not always a website. It can be a service, an app, an API, a worker, a
+job, firmware — the steps are the same and only the artefact changes.
+
 1. Read the commit you are about to ship.
-2. Back up: served tree, data, live configuration, routing configuration. Record
-   where.
+2. Back up: what is currently served or installed, its data, its live configuration,
+   and whatever routes requests to it. Record where.
 3. Migrate configuration by hand if the layout changed. Never copy an old
    configuration onto a new application.
-4. Verify on a preview running the real server.
-5. Deploy the known commit.
-6. Smoke test: every locale, every endpoint, the admin, generated files.
-7. Check scheduled jobs still point at files that exist.
-8. Report: commit, what you verified, what remains, what is the developer's.
+4. Verify on a preview running the real runtime — the same version, the same
+   extensions, the same user.
+5. Deploy the known commit or artefact.
+6. Smoke test what a person or a client actually touches: every route and language, the
+   entry points, the authentication, anything generated.
+7. Check scheduled and long-running work still points at things that exist, and restart
+   what keeps the old code loaded.
+8. Report: what is live, what you verified, what remains, what is the developer's.
 
 ## Review
 
