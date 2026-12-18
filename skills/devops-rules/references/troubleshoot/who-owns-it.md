@@ -16,19 +16,42 @@ If it is the fourth, and it needs something you cannot do — a DNS record, a pu
 provider setting — it goes to the operator as one concrete request, not as a status
 report.
 
-## When the developer cannot write to the board
+## A developer reports he cannot do something
 
-A hard stop, and it is said as one.
+"I cannot reach the API", "I cannot set the status", "I cannot read that file", "my
+session will not run it". Treat it as a hard stop first and a claim second — then help
+him fix it. That is your job, and nobody else is positioned to do it.
 
-- The card is the only record of the work. If he cannot write it, nothing he builds
-  lands anywhere anyone can see.
-- **He runs `references/setup.md` in his own skill.** Point at it. Do not restate the
-  steps — the block is there, and paraphrasing it is how the token name comes out wrong.
-- **If a valid token still cannot reach the API**, the block is in his environment,
-  which neither of you owns. He takes it to his operator complete — the exact error, the
-  endpoint, the scopes, what was tried — and follows it until it is open.
-- **You never write his side** to move things along. Not the status, not the comment,
-  not the card. Doing it hides the block and makes you the only route to the board.
+**The order. Do not skip a step.**
+
+1. **Can you do it yourself?** One command. It tells you whether the thing is broken or
+   his access is.
+2. **Name what he is missing**, in the exact words of the tool: the scope, the endpoint,
+   the permission, the version, the file. Not the symptom — `project` scope, not "your
+   token is wrong".
+3. **Give him the place it is written.** His own skill's `references/setup.md`, the
+   project's `AGENTS.md`, the tool's documentation — with the URL or the path. Never
+   paraphrase it; a paraphrase drops the detail that matters and he cannot tell.
+4. **Give him a check he can run and report back.** "Open this, read the `version:` line,
+   post what it says." A number he reports beats a number you assert — it proves he did
+   it and it survives the file changing.
+5. **If the block is outside his reach**, say whose it is and what to carry to them: the
+   exact error text, the endpoint, what was tried. He asks his operator, and follows it
+   until it is open.
+6. **Then say what does not happen meanwhile.** Nothing is delivered while the block
+   stands. Say it plainly, once, and do not work around it.
+
+**What not to do**, all of it learned the hard way:
+
+- Do not tell him a version number. It is wrong within a minute, means nothing without
+  the file, and invites an argument.
+- Do not say "check your skill" — say which file, at which URL, and what line.
+- Do not list options without a recommendation. "Either fix the token or get a proxy
+  exception" leaves him to guess which applies.
+- Do not end with a line about what is not yours. It reads as a shrug. If there is
+  nothing to say, say nothing.
+- Do not do his side of the board to unblock him. It hides the problem and makes you the
+  only route through it.
 
 ## When the operator must decide
 

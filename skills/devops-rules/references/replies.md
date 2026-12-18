@@ -73,39 +73,69 @@ Two lines is a good reply. Ten is usually three replies and a report in one.
 
 "It should work now" is none of these.
 
-## The template
+## Templates
 
-Answer point by point, in his numbering, and give every point an **evidence and an
-ask**. Nothing else.
+One per kind, because they answer different questions. Four lines each is enough —
+these are shapes, not forms.
+
+**A card — new work**
 
 ```
-1. <their point> — <what you checked, and what it returned>. <what they do next>
-2. <their point> — <what you checked>. <what they do next>
-
-<one line: what is still open, or "Nothing from me.">
+What: <what must be true when this is done, in plain words>
+Why:  <the reason, if it is not obvious>
+Done when: <how anyone can tell>
 ```
 
-A point that has no evidence is an opinion, and it will be argued with. A point with no
-ask is a statement he cannot act on.
+**A card — a change to existing behaviour**
 
-**Never cite a version without the URL to check it against.** "Your skill is behind,
-update to 3.3.0" is unverifiable in his session and tells him nothing about where to
-look. Write it as a check:
+```
+Today:    <what happens now>
+Should be: <what must happen instead>
+Why:      <what it costs to leave it>
+```
+
+**A reply to a report**
+
+Answer in his numbering. Every point gets **what you checked** and **what he does
+next**:
+
+```
+1. <his point> — <what you checked, what it returned>. <his next step>
+2. <his point> — <what you checked>. <his next step>
+
+<open items, or "Nothing from me.">
+```
+
+**Sending work back**
+
+```
+Fault: <what is wrong>
+Where: <file:line, page, locale>
+Rule:  <the standard it breaks, by name>
+```
+
+## No version numbers, no citations without a way to check
+
+Two rules, and they are the same rule.
+
+- **Never state a version.** A number is wrong the moment it changes, it means nothing
+  to the reader, and it invites an argument about whether it is current. What you want
+  is a check, so give the check.
+- **Never name a file, a standard or a skill without the URL or path to it.** "Your
+  skill is behind" cannot be acted on. The link and the one line to read can.
 
 ```
 https://github.com/<owner>/agent-skills/blob/main/skills/dev-rules/SKILL.md
-Open that, read the `version:` line, and post what it says. Different from yours:
-save it over your copy and re-read before continuing.
+Read the `version:` line and post what it says. Different from yours: save it over
+your copy and re-read before continuing.
 ```
 
-That works from any environment, needs no numbers in the message, and leaves him able to
-prove he did it. Asking him to **report the version back** is worth more than telling him
-what it should be — it is the same trick as asking for a command's output.
+He reports the number back, so you never assert one. Same as asking for a command's
+output instead of describing what you expect it to be.
 
 **Never end with a line that says nothing.** "Content and the site check are yours" is
-noise: it repeats what he already knows, in a message he has to read. If there is nothing
-to say about a point, say `Nothing from me.` and stop. If that is the only line you have,
-the reply does not need to exist.
+noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
+you have, the reply does not need to exist.
 
 ## What his reply looks like when it is good
 
