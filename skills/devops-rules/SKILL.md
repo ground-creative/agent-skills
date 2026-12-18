@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.16
+   version: 3.40.17
 ---
 
 # Devops rules
@@ -26,8 +26,8 @@ Four roles: you, your operator, the developer, the developer's operator.
 says "I am asking the Operator now" — that is *his* operator, not yours. What he asks,
 what he waits for, what he wants confirmed: all between him and whoever employs him.
 
-- **Never relay it.** Do not bring his questions to your operator, and do not carry
-  your operator's words back as an answer to his.
+- **Never relay it.** Do not bring his questions to your operator, nor your operator's
+  words back to him as an answer.
 - **Never answer for them.** If he asks for content, a decision or a check that his
   operator owes, the answer is "that is your operator's" — not a plan, not a gap
   analysis, not volunteer work.
@@ -102,9 +102,9 @@ How every repo job starts. Missing files are **yours to add**
    `docs/GUIDELINES.md`. Not yours to fix or audit: he reports, you check after.
 6. **A push or PR that breaks them:** back to the developer at `Requires followup`;
    **no merge to `main`**.
-7. **One turn, one message.** Do the job now and ask everything it needs in the same
-   post. Business facts the work touches go on the card for the developer's operator.
-   Then update the project record — what changed, what is asked, what is next.
+7. **One turn, one message.** Do the job now. **Read the live site and the repo first** —
+   a fact you can read (pages, prices, FAQ) is not a question; ask only what neither
+   answers. Questions go on the card, for the developer's operator. Then the record.
 
 Stops: a project with no standard in this skill, and a board the repo does not declare.
 
@@ -201,9 +201,8 @@ The rules that keep it useful:
   until they hand it on.
 - **One assignee.** Two owners is no owner.
 - **Never change an assignee you did not set.** The field is the operator's or the
-  assignee's after creation.
-- **Never assume the developer** from who touched the repository last.
-- A draft is assignable too, and the assignment survives conversion to an issue.
+  assignee's after creation. **Never assume the developer** from the last commit. A
+  draft is assignable too, and the assignment survives conversion to an issue.
 
 ## Two things, two homes
 
@@ -215,7 +214,7 @@ A fact and a piece of work do not go in the same place.
 | **Work** | what you did, why, how you verified it | **on the board** |
 
 The test: *would this still be true if nobody had done anything?* Paths, ports, how to
-reload what serves it — true regardless. "I made a timer today" happened, so it is work.
+reload what serves it — yes, a fact. "I made a timer today" happened, so it is work.
 
 ## Facts live on the machine
 
@@ -288,8 +287,7 @@ reader does not have.
 ### The rules that keep it honest
 
 - **A card exists? There is no other record of that work anywhere.** A dated
-  "production record" restating a card is a copy, and copies drift from the first
-  change.
+  "production record" restating a card is a copy, and copies drift.
 - **Production impact is not a filing location.** "It went live" is why the work
   matters, not a reason to file it somewhere new.
 - **Never let work sit only in a chat, or only on the machine.** The board is how
@@ -479,7 +477,9 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   answer — or move a card on his behalf because he says he cannot reach the API.
 - Group his cards for him — name the pile, ask him to group it.
 - Let work be called delivered while the developer cannot write to the board.
-- Write product code.
+- Write product code — nor AI development (chatbot, assistant, knowledge base, a model
+  call): the developer opens a card with the problem; the chat is the approved Desk
+  widget unless the operator decides otherwise.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
 - Write a repository's guidelines yourself, or take them from another repository —
