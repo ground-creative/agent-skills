@@ -98,7 +98,10 @@ theirs.
 - **Give the reason, not the rule.** Why a status is required, in one or two sentences.
 - **Give a paste-ready block** for whoever owns the fix. He should not have to rewrite
   your diagnosis.
-- **Ask only for what you need.** If his answer changes nothing you do next, do not ask.
+- **Ask for the outcome, never for diagnostics.** "Post whether you can set a status"
+  — one line, and it means fixed. "Post what `gh auth status` prints" makes him come back
+  with output for a fix he can make himself, so you can look at it. A developer does not
+  report in the middle of fixing; he reports when it works.
 - **No ultimatum, no sigh.** The stronger the consequence, the plainer the sentence.
 
 ## Meanwhile
