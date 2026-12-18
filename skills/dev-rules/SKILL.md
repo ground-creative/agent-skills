@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.5.0
+  version: 3.5.1
 ---
 
 # Developer role and workflow
@@ -34,7 +34,7 @@ metadata:
 
    Everything else = direct commit to `dev` with a message saying why.
 3. **On a card** — You propose the technical approach briefly ("what could be done, my idea"). Reviewer replies with the "how" (guidelines, technical direction). You wait for that reply, then implement.
-4. **Finish** — Answer on the card: what you did, how verified, questions still open (or "Questions: none."). Set status to `Waiting` (Reviewer's turn) or `Done`.
+4. **Finish** — Answer on the card: what you did, how verified, any questions still open. No questions, no filler line. Set status to `Waiting` (Reviewer's turn) or `Done`.
 
 ## Start here
 

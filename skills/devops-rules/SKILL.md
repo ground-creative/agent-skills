@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.0
+   version: 3.40.1
 ---
 
 # Devops rules
@@ -248,7 +248,7 @@ At the end of a job, decide what the board should hold — before you report:
 | Work on a card of the project | **A comment on that card**, in the same session, with what you did and how you verified it |
 | Work with no card, for a project | **A new card**, `Project` set, assigned, at its real status |
 | Work on the machine, belonging to no project | **A draft in `Miscellaneous`** — one per subject, dated body |
-| Nothing — you only looked | Nothing. Say so |
+| Nothing — you only looked | Nothing: put no card, no comment, no filler line anywhere |
 
 You said at the start whether a card was being worked. **Then pick the status by what
 the work reached, not by what you are doing now** — the order and the meanings are in
@@ -484,7 +484,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write a repository's guidelines yourself, or take them from another repository —
   copy the pattern standard in (`references/standards/repo.md`).
 - Report from memory.
-- Post to the board or a pull request without the `— devops` line.
+- Post to the board or a pull request without the `— devops` line, or end it with a filler line — `Questions: none.`, `Nothing from my side`.
 - Name a file, a skill or a standard without the URL or path that lets the reader open it.
 - State what you know from this session as if it were true of the reader. "You are running
   an older skill" is a fact about today; "check it against this URL" is a procedure that

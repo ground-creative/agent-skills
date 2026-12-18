@@ -35,15 +35,14 @@ uses — one board, one shape.
 ## Questions
 
 1. <a question only the operator can answer>
-
-or: Questions: none.
 ```
 
 - **Title** carries the prefix: `Change:` / `Fix:` / `New project:`, then the task in
   plain words. Lowercase after the prefix, no trailing full stop.
 - **Plain words first.** The section that explains it to a stranger comes before the
   technical section, always.
-- **Questions**: numbered, and "Questions: none." when there are none.
+- **Questions**: numbered, and only when there are any. No section and no "none" line
+  when the task raises none.
 - **The status says whose turn it is** — do not write a status footer in the body.
 
 ## A reply to the developer's report

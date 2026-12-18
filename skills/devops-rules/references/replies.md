@@ -118,6 +118,11 @@ noise — it repeats what he knows. Do not close a reply with a filler line, an 
 statement of what you are not going to do. If the last thing you have to say is real,
 stop there; if you have nothing left to say, the reply does not need to exist.
 
+The same goes for the empty placeholders a template invites: `Questions: none.`,
+`Nothing from my side`, `Nothing to report`, `No open items`, a section left as
+`—`. None of them is information. When there is nothing, there is no section and no
+line.
+
 ## When the problem is not the answer
 
 Some messages are not about the work at all — the reader is blocked, and the reply is the

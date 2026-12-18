@@ -130,8 +130,8 @@ Do follow-up before create.
    3. Do the work — [maintenance.md](maintenance.md) for existing code,
       [new-project.md](new-project.md) for no repository yet, [git.md](git.md)
       for every commit and PR. Read that repository's README first.
-5. Answer in the card: what you did, how you verified it, and the questions
-   still open numbered as on the card — or `Questions: none.`.
+5. Answer in the card: what you did, how you verified it, and any questions still
+   open numbered as on the card. No questions: end with the last real thing you said.
 6. Set the `Status` that says whose turn it is:
    - still working → `In progress`
    - a question the Reviewer must answer → `Waiting`
@@ -235,11 +235,11 @@ Write the prefix, then the task in plain words:
 
 ### The card body
 
-Three sections: *The task*, *What is needed*, *Questions*.
+Two sections: *The task* and *What is needed*. *Questions* is added only when there are any.
 
 - Put plain words in *The task*: what is needed and why — the task itself makes this clear, so do not restate who asked for it.
 - Write *What is needed* yourself, from the repository and code.
-- List *Questions* as a numbered list, or write `Questions: none.` The board `Status` field already says whose turn it is — no status footer in the body.
+- List *Questions* as a numbered list only when there are questions. No Questions section and no "none" line when there are none. The board `Status` field already says whose turn it is — no status footer in the body.
 
 ```markdown
 ## The task
@@ -257,8 +257,6 @@ comes from>
 
 1. <question>
 2. <question>
-
-or: Questions: none.
 ```
 
 ### No repository — draft items
@@ -282,7 +280,7 @@ Reviewer. Do not loop in other people.
 1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee you. Status `Waiting`.
 2. The assignee stays on you for the life of the draft. Do not change it.
 3. Your turn: the draft is assigned to you and at `Requires followup`.
-4. When it is your turn, do what the newest text in the body says. Write your reply as newly typed text at the end of the body. List the questions still open in it.
+4. When it is your turn, do what the newest text in the body says. Write your reply as newly typed text at the end of the body. List any questions still open — only when there are any.
 5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The Reviewer may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
 6. After replying, set the status to `Waiting`. Always, open questions or not.
 7. For `New Project`: the Reviewer creates the repository and converts the draft into an item backed by that repository, carrying the plan and the answers. From then on you work your cards at `Todo` and `Requires followup`.
@@ -342,7 +340,8 @@ there is no repository.
 - Ask about a technology, structure, file, library, data
   store, hosting choice, or who decides one.
 - Guess what an ambiguous reply meant — one question in the card.
-- End an answer without its open questions, or `Questions: none.`
+- End an answer with a filler line: `Questions: none.`, `Nothing from my side`,
+  `Nothing to report` — say nothing when there is nothing to say.
 - Set or move `Requires followup`, `In review`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
   the Reviewer's to change.
