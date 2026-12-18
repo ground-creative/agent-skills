@@ -267,6 +267,16 @@ rather than "it is fine".
 | `Paused` for weeks | a decision has not been made. Ask, or say it is parked |
 | `Production` / `Done` and untouched | normal |
 
+**A stale item is a finding with an action**, not a row in a table:
+
+- **In my turn, untouched**: do it now, or say to the operator what blocks it.
+- **In the developer's turn, untouched past a day**: tell the operator, then post once
+  on the card asking for status — the state, the age, the ask; no ultimatum.
+- **`Paused` for days**: ask the operator whether it is still parked.
+- **A wrong field**: a status that contradicts its assignee, a card in
+  `Miscellaneous` whose repository exists, a project with no `Project` option. Say
+  what is wrong, propose the fix, and with the operator's yes make it.
+
 **3. The repository.** The board is what is planned; the repository is what happened. When
 they disagree, the repository is right:
 

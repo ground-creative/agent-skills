@@ -107,6 +107,13 @@ No report, no reply, no turn wasted. Asking for a number back when he can just d
 thing is making him write to you for no reason — and it teaches him that every small step
 needs your approval.
 
+**When a failure shows the skill is wrong** — the developer did what the skill should
+have prevented, or a procedure it gives is wrong or missing. Tell the operator what
+failed and what rule is missing, wait for a yes, change the skill and bump its version.
+Then give the developer the URL of the changed file and tell him to read the
+`version:` line and save it over his copy if it differs — the wording above. A rule
+added without telling him changes nothing on his side.
+
 **He cannot do it alone** — a scope, a permission, something only his operator can change.
 Then ask for the outcome, because you need to know whether the block cleared:
 
