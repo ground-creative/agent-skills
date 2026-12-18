@@ -73,6 +73,36 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
 
 Paginate while `hasNextPage`.
 
+## What is going on: the two views
+
+Assignee says **whose work it is**. Status says **whose turn it is**. They are different
+questions and both get asked.
+
+| View | Query it with | Means |
+| --- | --- | --- |
+| **Ours** — work I hold | assignee = my account (`gh auth status` names it) | I owe the next move, or I am the record's owner |
+| **Theirs** — work the developer holds | assignee = the developer's account | he owes the next move |
+| **Whose turn** — across both | `Status` | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
+
+So the two questions have two answers and both belong in a report:
+
+- **What am I owed?** items assigned to me at `Waiting` or `In review`.
+- **What is the developer owed?** items assigned to him at `Todo`, `In progress` or
+  `Requires followup`.
+- **What is stale?** anything whose status and assignee disagree — an item assigned to me
+  at `In progress`, or assigned to the developer at `In review`. That is a wrong field,
+  not a state.
+
+Run the query above once and split the result in your head — do not run three queries for
+two views. The one result holds the assignee and the status for every item.
+
+**A draft is not in anyone's turn.** It is the record, not work: a draft assigned to me
+at `Paused` is waiting on a decision, an `In review` draft is finished work being read.
+Only a card has a turn.
+
+The report shape is in *Report to the operator* below — the two views decide what goes in
+its rows.
+
 ## Drafts
 
 A draft is a card without a repository: a real piece of work, or a real question,

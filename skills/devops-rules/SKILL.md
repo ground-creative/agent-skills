@@ -307,7 +307,7 @@ covered.
 | Ship a reviewed change | [deploy](references/deploy.md) |
 | Show unreleased work first | [preview](references/preview.md) |
 | Review a change and decide whether to merge | [review](references/review.md) |
-| Run the board: triage, statuses, closing | [board](references/board.md) |
+| Run the board: triage, statuses, closing | [board](references/board.md) — ours, theirs, whose turn |
 | Put a project on the board, or take it off | [board](references/board.md) — the sweep, in one session |
 | Check the repo is not tracking work in issues | [board](references/board.md) — a finding, not a task |
 | Write a card, write a reply | [replies](references/replies.md) |
