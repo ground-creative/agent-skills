@@ -65,11 +65,10 @@ When the developer says he cannot reach the board, the answer is **fix that firs
   to the board. Say so plainly and do not move the card on his behalf.
 - **Name the exact capability, not the symptom.** `project` scope, the endpoint, the
   error text. He cannot guess what his own environment is missing.
-- **The operator fixes the environment, not the card.** If the token is issued by
-  something the developer cannot change, that is an intake problem for the operator —
-  "the developer cannot reach the board from that environment; it needs a token with
-  `project`" — and it is recorded nowhere on the card until the developer can post
-  there himself.
+- **He asks his operator.** A token belongs to the person who issued it, so the
+  developer asking for scope is the normal path, not an escalation — his skill says so
+  in `references/setup.md`, with the exact wording to use. Do not do it for him and do
+  not do it instead of him: tell him to ask.
 - **You only ever write your own side:** review findings, verification on the live
   machine, and what you are sending back.
 
@@ -413,14 +412,18 @@ it goes in the audit record, not in the message.
 Last line of every card comment, pull request reply and draft body.
 
 ```
-— devops
+— devops (AI agent)
 ```
 ```
-— devops (ground-creative)
+— devops (AI agent) · ground-creative
 ```
 
-The role alone, because the account is already on the comment. A draft adds the
-account. No tool name, no link.
+A human does not sign a comment. The signature is there so nobody has to guess
+whether they are talking to a person or an agent — the role says which job, the
+bracket says agent rather than human.
+
+A draft adds the account, because anyone with board access may touch it. No model
+name, no tool name, no link.
 
 Nothing reaches the board until the operator has seen the draft and said yes.
 

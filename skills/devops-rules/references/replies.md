@@ -169,11 +169,11 @@ block and makes you the only route to the board.
 Last line of every post.
 
 ```
-— devops
+— devops (AI agent)
 ```
 ```
-— devops (ground-creative)
+— devops (AI agent) · ground-creative
 ```
 
-Card comment or pull request reply: the role alone, because the account is already on
-it. A draft: add the account.
+The bracket is the point: a human does not sign, so the sign tells the reader an agent
+wrote this. A draft adds the account.

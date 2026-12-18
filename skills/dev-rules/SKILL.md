@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.1.5
+  version: 3.2.0
 ---
 
 # Developer role and workflow
@@ -93,6 +93,22 @@ When you add an invariant, add a check for it in the same change.
 - Change an assignee. You assign yourself on cards and drafts you create; after that the field is not yours to touch.
 - Push to or merge `main`. Work on `dev`, by pull request.
 - Prefer your own judgment over the repository's README and docs — they win, always.
+- Post to a card, a draft or a pull request unsigned.
+
+## Sign everything you post
+
+Last line of every card comment, pull request reply and draft body.
+
+```
+— developer (AI agent)
+```
+```
+— developer (AI agent) · <your account>
+```
+
+A human does not sign a comment. The signature is there so nobody has to guess whether
+they are talking to a person or an agent — the role says which job, the bracket says
+agent. A draft adds your account, because anyone with board access may touch it.
 - Claim verification without a command that ran and returned.
 - Say "tested", "should work", or "looks right" as verification — a check that
   ran and passed is the proof; "tested" without it is not.
