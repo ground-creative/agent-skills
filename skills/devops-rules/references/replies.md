@@ -9,11 +9,10 @@ be reviewed, resumed, or explained in six weeks.
 
 - **What is needed**, in plain words, and **why** — written so someone who has never
   seen the project understands it.
-- **The questions** the work raises, if any, that only the operator can answer — all
-  of them, in one list in the same post. When the work touches what the business says
-  (an offer, a price, the FAQ, a chat assistant, a form), those facts are the
-  operator's to supply: ask them on that card and the developer puts them to his
-  operator.
+- **The questions** the work raises that only the operator can answer — all of them,
+  in one list in the same post. Shared business data (prices, FAQ answers, company
+  facts) is devops's to source from the operator and record; check the site and the
+  repo first, ask only what neither answers.
 - **An owner.** A card with nobody on it is a card nobody holds.
 
 A card that says only "fix the chat" is not a task; it is a reminder of a conversation

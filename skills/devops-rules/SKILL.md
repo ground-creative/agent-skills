@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.19
+   version: 3.40.20
 ---
 
 # Devops rules
@@ -104,7 +104,7 @@ How every repo job starts. Missing files are **yours to add**
    **no merge to `main`**.
 7. **One turn, one message.** Do the job now. **Read the live site and the repo first** —
    a fact you can read (pages, prices, FAQ) is not a question; ask only what neither
-   answers. Questions go on the card, for the developer's operator. Then the record.
+   answers, to the operator, in one list. Then the record.
 
 Stops: a project with no standard in this skill, and a board the repo does not declare.
 
@@ -478,8 +478,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Group his cards for him — name the pile, ask him to group it.
 - Let work be called delivered while the developer cannot write to the board.
 - Write product code — nor AI development (chatbot, assistant, knowledge base, a model
-  call): the developer opens a card with the problem; the chat is the approved Desk
-  widget unless the operator decides otherwise.
+  call), nor shared business data (prices, FAQ, company facts) — devops's to source and
+  record; the developer opens a card for the code. The chat is the Desk widget.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
 - Write a repository's guidelines yourself, or take them from another repository —

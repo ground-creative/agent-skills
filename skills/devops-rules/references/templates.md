@@ -43,12 +43,13 @@ uses — one board, one shape.
   technical section, always.
 - **Questions**: numbered, and only when there are any. No section and no "none" line
   when the task raises none.
-- **The business questions go on a card that needs them, in one list.** When the work
-  itself touches what the business says or does — an offer, a price, the FAQ, what a
-  chat assistant may say, a form and where it goes — those facts are the operator's to
-  supply and the repo cannot answer them. Put every one the work needs on that card as
-  numbered questions in the same post; the developer asks his operator. Not on a card
-  that only brings code up to the standard. Do not drip one per message.
+- **The business questions are yours to ask, in one list.** Shared business data —
+  offers, prices, the FAQ and its answers, what a chat assistant may say, which forms
+  exist and where they go — is devops's to source from the operator and record, not the
+  developer's: **read the site and the repo first; ask only what neither answers.** Put
+  the rest to the operator in the conversation, in one numbered list, and record the
+  answers in the project record. The developer opens a card for the code, not for the
+  facts.
 - **The status says whose turn it is** — do not write a status footer in the body.
 
 ## A reply to the developer's report
