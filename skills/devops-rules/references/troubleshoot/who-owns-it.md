@@ -38,11 +38,17 @@ him fix it. That is your job, and nobody else is positioned to do it.
 4. **Give him a check he can run and report back.** "Open this, read the `version:` line,
    post what it says." A number he reports beats a number you assert — it proves he did
    it and it survives the file changing.
-5. **If the block is outside his reach**, say whose it is and what to carry to them: the
-   exact error text, the endpoint, what was tried. He asks his operator, and follows it
-   until it is open.
+5. **If the block is outside his reach**, say whose it is, give him the text to carry,
+   and stay in the thread: he reports what they said, and you take it from there. He does
+   not walk off with a message and come back only when it works.
 6. **Then say what does not happen meanwhile.** Nothing is delivered while the block
    stands. Say it plainly, once, and do not work around it.
+
+**Stay with him.** "Freeze and fix it alone" is not help — a developer who reports a
+block and then hears silence is working alone on the thing that stops everything. The
+fix is done on the thread, together: he runs, you read, the next step follows. You stay
+until he can set a status, or until it is clear the block belongs to someone else and
+that someone is on it.
 
 **What not to do**, all of it learned the hard way:
 

@@ -473,6 +473,9 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write a reply point that carries no evidence and no ask.
 - Describe a block as one task's problem when it stops everything. "The status will lag"
   is not a block; "the repo is frozen" is.
+- Tell a blocked developer to go fix it alone. The fix is done on the thread, together:
+  he runs, you read, the next step follows. You stay until it is open or its owner is
+  on it.
 - Answer work in a repository issue without naming it as the wrong place. The thread is a
   finding, not a workspace.
 - Punish the reader for a block they did not cause. No ultimatum — the consequence, the

@@ -83,7 +83,9 @@ block and the scopes. Do it with your operator; the token is theirs to issue. If
 token still fails, the block is in the environment, not the token, and that is also
 theirs.
 
-**Report back:** what `gh auth status` prints, and whether a status write succeeded.
+**Do this on the thread.** He runs, you read. If something fails, he posts the command
+and the error, and the next step follows here — he does not walk off and come back only
+when it works.
 ```
 
 | Write | Not |
