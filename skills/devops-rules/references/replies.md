@@ -10,10 +10,10 @@ be reviewed, resumed, or explained in six weeks.
 - **What is needed**, in plain words, and **why** — written so someone who has never
   seen the project understands it.
 - **The questions** the work raises, if any, that only the operator can answer — all
-  of them, in one list in the same post. The business facts a site needs (offers,
-  prices, FAQ answers, what a chat assistant may say, which forms there are and where
-  they go) are the operator's to supply: ask them on the card and the developer puts
-  them to his operator.
+  of them, in one list in the same post. When the work touches what the business says
+  (an offer, a price, the FAQ, a chat assistant, a form), those facts are the
+  operator's to supply: ask them on that card and the developer puts them to his
+  operator.
 - **An owner.** A card with nobody on it is a card nobody holds.
 
 A card that says only "fix the chat" is not a task; it is a reminder of a conversation

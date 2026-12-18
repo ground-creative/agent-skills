@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.2
+   version: 3.40.3
 ---
 
 # Devops rules
@@ -104,8 +104,8 @@ How every repo job starts. Missing files are **yours to add**
 5. **A push or PR that breaks them:** back to the developer at `Requires followup`,
    **no merge to `main`**.
 6. **One turn, one message.** Do the job now and ask everything it needs in the same
-   post: business content — offers, prices, FAQ answers, what a chat assistant may
-   say, which forms exist — goes on the card for the developer's operator. No drips.
+   post. Business facts the work touches — offers, prices, FAQ answers, a chat
+   assistant, a form — go on the card for the developer's operator. No drips.
 
 The only stops: a project with no standard in this skill, and a board the repo does not
 declare.

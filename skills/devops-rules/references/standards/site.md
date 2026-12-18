@@ -91,8 +91,8 @@ stacks follow their own equivalent of these rules.
 16. **The business content is the owner's, never invented.** What the business does,
     what it charges, the FAQ answers, what a chat assistant may say, which forms a
     visitor can send and where they go — that is supplied by the operator, not
-    guessed. Missing facts go on the card as one list of questions. Every offer the
-    site states is real and every form works end to end.
+    guessed. When a piece of work needs such a fact, the card raises it as one list of
+    questions. Every offer the site states is real and every form works end to end.
 
 ## Discoverability and performance
 
