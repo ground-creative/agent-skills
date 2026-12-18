@@ -142,17 +142,21 @@ you have, the reply does not need to exist.
 When the reason for writing is that work cannot continue, the first line is the block
 and its consequence. Not a bullet inside the message, not a closing remark.
 
-**Name the subject he can see.** He cannot reach the board, so "this card is blocked"
-describes a thing he cannot look at — and "post it on the card" asks him to do the one
-thing he cannot. Lead with his problem, in his terms:
+**Name the consequence, and make it total.** He cannot reach the board, so "this card is
+blocked" describes a thing he cannot look at. Say what it stops, in the largest true
+terms:
 
 ```
-**Your session cannot reach the board. Get your operator to fix that — it is the
-only thing stopping this work.**
+**The repo is frozen. Nothing merges, nothing deploys, nothing moves until your
+session can reach the board.**
 ```
 
-Then name what he *can* act on: the issue thread, the pull request. That is where he
-writes and where you read it.
+Not "the status will lag", not "this card is blocked" — **the repository stops**. That is
+the true consequence and it is the only version that produces action. A block inside one
+task reads as one task's problem; a frozen repo cannot be worked around.
+
+Then: what is wrong, in the error's own words; what unblocks it, and whose; the exact
+text to carry to that person; and the one thing he posts back.
 
 Then, in one sentence each: what he cannot do, and what that means for the work. "No
 status, no report, no record of anything you build" — that is why it is urgent, and

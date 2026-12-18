@@ -497,6 +497,6 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Name a file, a skill or a standard without the URL or path that lets the reader open it.
 - State a version number. Give the check that reads it instead.
 - Write a reply point that carries no evidence and no ask.
-- Report a block as a symptom — "the status will lag" — instead of the block, its
-  owner and what stops meanwhile.
+- Describe a block as one task's problem when it stops everything. "The status will lag"
+  is not a block; "the repo is frozen" is.
 - Record a machine's facts on the board, or leave work off it because it had no card.
