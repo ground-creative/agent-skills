@@ -20,13 +20,30 @@ The title is the key: **`[devops record] <project>`** — e.g. `[devops record] 
 | --- | --- |
 | Title | `[devops record] <project>` |
 | Project | the project's value |
-| Status | `In progress` — devops's own ongoing record, not a turn |
-| Assignee | you |
+| Status | the state of the record — see *Status* below |
+| Assignee | you — always |
 
-The status is yours to set on this draft — it is assigned to you and nobody else
-owns it. `In progress` is the honest one: the record is never finished, it is kept
-up to date as checks and answers arrive. `Waiting` would say an answer is owed and
-none is — questions go on cards.
+## Status — the record's state, moved with it
+
+The record uses the board's statuses like every other item. It is moved at the end of
+every task, to what the task left:
+
+| Status | The record is |
+| --- | --- |
+| `Todo` | created, the first look not done |
+| `In progress` | being checked or updated right now — only while that is happening |
+| `Done` | current: the look is finished, nothing is owed |
+| `Requires followup` | current, and a question you asked is owed — a card is open with the developer |
+| `Waiting` | current, and devops owes an answer |
+| `In review` | current, and the developer's work is being read |
+| `Paused` | the operator parked the project |
+
+`Production` is never the record's — it is not a deployment. A finished task sets
+`Done`; the next task sets `In progress` again, then the state it leaves.
+
+The **assignee** is always you: the record never changes hands. That is the one
+exception to "the status decides the assignee" — the record's status says the
+project's state, its assignee says the record is devops's.
 
 Body: the checklist below, first line saying what the card is.
 
