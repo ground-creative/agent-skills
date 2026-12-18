@@ -306,6 +306,7 @@ covered.
 | Put a project on the board, or take it off | [board](references/board.md) — the sweep, in one session |
 | Check the repo is not tracking work in issues | [board](references/board.md) — a finding, not a task |
 | Write a card, write a reply | [replies](references/replies.md) |
+| The shape to fill in — a card, a reply, sending work back, a host draft | [templates](references/templates.md) |
 | Find what does not meet the standard (4 passes, run one) | [audit](references/audit.md) |
 | Install or configure something on a server | [install](references/install.md) |
 | Check the machine's health (8 groups, run one) | [routine-check](references/routine-check.md) |

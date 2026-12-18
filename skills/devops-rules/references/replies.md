@@ -75,81 +75,8 @@ Two lines is a good reply. Ten is usually three replies and a report in one.
 
 ## Templates
 
-One per kind, because they answer different questions. Four lines each is enough —
-these are shapes, not forms.
-
-**A card — new work**
-
-```
-What: <what must be true when this is done, in plain words>
-Why:  <the reason, if it is not obvious>
-Done when: <how anyone can tell>
-```
-
-**A card — a change to existing behaviour**
-
-```
-Today:    <what happens now>
-Should be: <what must happen instead>
-Why:      <what it costs to leave it>
-```
-
-**A reply to a report**
-
-Answer in his numbering. Every point gets **what you checked** and **what he does
-next**:
-
-```
-1. <his point> — <what you checked, what it returned>. <his next step>
-2. <his point> — <what you checked>. <his next step>
-
-<open items, or "Nothing from me.">
-```
-
-**Sending work back**
-
-```
-Fault: <what is wrong>
-Where: <file:line, page, locale>
-Rule:  <the standard it breaks, by name>
-```
-
-## A draft recording host work
-
-The draft is how host work is remembered. One per subject, edited as it grows.
-
-**Title** — what was done and why it matters, not a list of topics:
-
-```
-[HOST] <hostname> — <what was done> (<why, or what it replaced>)
-[HOST] srv2207039 — a daily timer runs app/cron.php (stopgap until cron is in the container)
-```
-
-Not `<hostname> (provider, ip) — scheduling, storage, backups`. That names three
-subjects and says nothing. A title must tell a reader what they will find and why it
-is worth opening.
-
-**Body** — newest entry first, each dated, each saying the same five things:
-
-```markdown
-# <hostname> — environment note
-
-## <date> — <what was done>
-
-**What changed.** <the command, the file, the service. Name them.>
-
-**Why.** <the decision, and what was rejected instead. "Because it was asked for"
-is not why.>
-
-**Verified.** <what you ran, what it returned. Not "looks fine".>
-
-**State.** finished / designed not built / blocked on X — and what remains.
-
-**Open.** <what the operator must decide, or "none".>
-```
-
-One subject per draft. A second host, or a second unrelated subject, is a second
-draft — never appended to the first.
+Every shape — a card for new work, a card for a change, a reply to a report, sending work
+back, and the host draft — in one place: [templates.md](templates.md).
 
 ## No version numbers, no citations without a way to check
 
@@ -190,62 +117,17 @@ the smallest thing that answers it.
 noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
 you have, the reply does not need to exist.
 
-## A block says so, first line, and says what it stops
+## When the problem is not the answer
 
-When the reason for writing is that work cannot continue, the first line is the block
-and its consequence. Not a bullet inside the message, not a closing remark.
+Some messages are not about the work at all — the reader is blocked, and the reply is the
+unblock. That is a different job with its own procedure, and it lives in one place:
 
-**Name the consequence, and make it total.** He cannot reach the board, so "this card is
-blocked" describes a thing he cannot look at. Say what it stops, in the largest true
-terms:
+**[board-access.md](board-access.md)** — a frozen repository, an agent who cannot reach
+the board, a credential only someone else can issue.
 
-```
-**The repo is frozen. Nothing merges, nothing deploys, nothing moves until your
-session can reach the board.**
-```
-
-Not "the status will lag", not "this card is blocked" — **the repository stops**. That is
-the true consequence and it is the only version that produces action. A block inside one
-task reads as one task's problem; a frozen repo cannot be worked around.
-
-Then, in this order, and none of it optional:
-
-1. **Why nothing else works.** The mechanism, in one or two sentences — a status is the
-   handover, so a change without one has no owner and no next step. Give the reason, not
-   a rule.
-2. **What is wrong**, in the error's own words.
-3. **What fixes it**, and whose change that is.
-4. **The exact text to carry** to that person, ready to paste.
-5. **What to do if they refuse**: report it with the reason, and it becomes the operator's
-   decision. Not "we will decide what this project becomes".
-
-**One message, one subject.** Not one sentence — one problem. A message about a blocked
-repo may contain several steps, because a stale skill, a missing scope and a proxy are all
-part of the same block. What it must not contain is an unrelated favour: "separately, tidy
-up your configs" belongs in its own message on the day it matters.
-
-**No sulking.** "We will decide what this project becomes", "someone whose session
-reaches the board", "I will tell you whether it can wait" — that is a person reacting,
-not a procedure helping. The tone is calm and factual even when the block is total. The
-stronger the consequence, the plainer the sentence: no sarcasm, no ultimatum, no sigh.
-
-Never leave the reader with no next step. If the answer is "this must be fixed first",
-the message still contains the fix, the route to it, and where to report back.
-
-Then, in one sentence each: what he cannot do, and what that means for the work. "No
-status, no report, no record of anything you build" — that is why it is urgent, and
-without it he reads a technical note and carries on.
-
-- **Say whose it is and by when.** "Yours to fix, today" or "your operator owns that".
-  A block with no owner is a suggestion.
-- **Say what does not happen in the meantime**, once. "No work starts." Never leave him
-  to infer it.
-- **Ask for one thing back** that proves he acted: the version he read, the error text,
-  the outcome. Then stop.
-- **Never soften it.** "Until the status can be set, this card's Status will lag" is a
-  shrug in a sentence. It reports a symptom and buries the fault.
-- **Never write "Nothing from me" about a blocked card.** If the card is blocked, there
-  is plenty from you — the block, the owner, the deadline, the ask.
+Do not improvise the shape of that message here. The rules it shares with every other
+message are above: what he can act on, one problem per message, no version numbers, no
+sulking, nothing that says nothing at the end.
 
 ## What his reply looks like when it is good
 
