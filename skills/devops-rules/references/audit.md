@@ -50,6 +50,9 @@ going, or a project is started from a copy that predates the standard.
   regenerates on login.
 - **A state-changing form without a CSRF token**, or one relying on an origin check
   as if it were the same thing.
+- **A public form or endpoint with no captcha, no honeypot, no rate limit** — check
+  every form: submit it, then try again without the token, with a wrong captcha, too
+  fast; each must be refused. A captcha that can be skipped is not one.
 - **Endpoints without an origin allowlist, a rate limit, or an auth check** where they
   need one.
 - **Admin or diagnostic surfaces** reachable from the internet.
