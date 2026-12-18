@@ -91,7 +91,8 @@ So the two questions have two answers and both belong in a report:
   `Requires followup`.
 - **What is stale?** anything whose status and assignee disagree — an item assigned to me
   at `In progress`, or assigned to the developer at `In review`. That is a wrong field,
-  not a state.
+  not a state. The exception is the `[devops record]` draft: assigned to me at `In
+  progress` is its normal state.
 
 The query gives one list. The filter is a `group_by` on the assignee — `$me` is the account
 `gh auth status` names:
@@ -139,11 +140,13 @@ a repository exists.
   names. A draft full of them is a second, staler copy of the host document.
 - **A draft of finished work still carries a status** — the state it reached:
   `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
-  was decided and not built. What it never carries is `In progress`.
+  was decided and not built. What it never carries is `In progress` — except the
+  project record, which is an ongoing record, not finished work.
 - **One draft per project is the project record** — title `[devops record] <project>`,
-  `Paused`, assigned to you, body is the checklist and the answers. Read it before
-  judging a card; it is what says what the project is about and where it is at.
-  [project-record.md](project-record.md)
+  assigned to you, `Status` yours to set (`In progress` — an ongoing record), body is
+  the checklist and the answers. Read it before judging a card; it is what says what
+  the project is about and where it is at. [project-record.md](project-record.md)
+  It is the one item assigned to you that is never a turn and never stale.
 
 ## Finding the board
 

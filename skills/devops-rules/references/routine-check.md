@@ -170,7 +170,7 @@ job.
 ## The project records
 
 Each project on the host has a record draft on the board — `[devops record] <project>`,
-`Paused`. Read every one: what the project is, where it is at, which *Checked* dates
-are stale, what is open. A stale row is a finding for the report; updating the row is
-the record's own edit. One read tells you what the host check does not: which project
-this is and what state it is in.
+assigned to devops at `In progress`. Read every one: what the project is, where it
+is at, which *Checked* dates are stale, what is open. A stale row is a finding for
+the report; updating the row is the record's own edit. One read tells you what the
+host check does not: which project this is and what state it is in.

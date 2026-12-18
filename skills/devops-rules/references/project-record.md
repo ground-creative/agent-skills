@@ -19,8 +19,13 @@ The title is the key: **`[devops record] <project>`** — e.g. `[devops record] 
 | --- | --- |
 | Title | `[devops record] <project>` |
 | Project | the project's value |
-| Status | `Paused` — nobody's turn; it is a record, not work |
+| Status | `In progress` — devops's own ongoing record, not a turn |
 | Assignee | you |
+
+The status is yours to set on this draft — it is assigned to you and nobody else
+owns it. `In progress` is the honest one: the record is never finished, it is kept
+up to date as checks and answers arrive. `Waiting` would say an answer is owed and
+none is — questions go on cards.
 
 Body: the checklist below, first line saying what the card is.
 
@@ -76,4 +81,4 @@ number and the date it came back on.
 Editing the record is devops's own maintenance on a card nobody else holds: it is
 written directly. Every other board write is shown to the operator first.
 
-The developer does not edit or move it: a draft at `Paused` is not his.
+The developer does not edit or move it: the record is devops's, not his.
