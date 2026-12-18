@@ -236,8 +236,21 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
      lastAt: (.content.comments.nodes | last | .createdAt)}'
 ```
 
-**2. Age.** Compare `updated` and `lastAt` with today. An item untouched for a week has an
-answer, and the answer is often "nobody is on this" rather than "it is fine".
+**2. Age.** Compare `updated` and `lastAt` with **today's date — and get it, do not assume
+it.** The dates on every item came from GitHub's clock, so `now` has to come from the same
+place or the subtraction is nonsense.
+
+```bash
+curl -sI https://api.github.com | grep -i '^date:'     # the API's own clock, no auth needed
+date -u                                                  # local clock — same minute, usually
+```
+
+Use the GitHub header. It is the clock that stamped the items, it needs no authentication,
+and it is not thrown off by a machine whose time is wrong. If the two disagree by more than
+a few seconds, the local clock is wrong and every age you compute from it is wrong too.
+
+An item untouched for a week has an answer, and the answer is often "nobody is on this"
+rather than "it is fine".
 
 | Looks like | Usually means |
 | --- | --- |
