@@ -54,6 +54,30 @@ production, through the real web server, with the real configuration path.
 If the project has a preview mechanism, use it. If it does not, that absence is
 itself a finding.
 
+### A form, when the change touches one
+
+Check it end to end on the running server, never by reading the handler.
+
+- Submit it as a visitor would. A 200 is not success: the redirect or confirmation
+  happens and the submission arrives where it should — a row, an email, a log line.
+- Failure paths return a refusal, not a success: no CSRF token, wrong method, wrong
+  content type, oversize body, missing configuration.
+- A rate limit exists and answers 429; the client address is the connection's, or a
+  configured trusted proxy's — not a client-supplied header.
+- **CAPTCHA, if the site has one:** a real solve passes, and a missing or wrong
+  solution is refused. A captcha that can be skipped is not one.
+- The notification email leaves from the site's verified domain, with the visitor
+  only as `Reply-To`; a transport failure shows an error and no false success.
+
+## Who runs the check
+
+By default the developer runs his own checks and reports on the card, and you verify
+on the running server what the repo cannot show and read the diff.
+
+When the operator asks you to check something yourself — a form, a page, a captcha, a
+route — run it and report the result to the operator; that is a request to devops, not
+a card for the developer.
+
 ## Merge
 
 Merge only when all of these hold:

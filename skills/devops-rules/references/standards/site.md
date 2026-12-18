@@ -7,8 +7,11 @@ This file is the one home of the rules for every server-rendered site. A reposit
 `docs/GUIDELINES.md` is a verbatim copy of it plus `## This repository`; it is never
 rewritten.
 
-Typical stack: HTML templates rendered on the server, PHP 8 for request handling and
-data, CSS compiled to one stylesheet, JavaScript only where it earns its keep.
+The standard is not tied to one language. Any server-rendered stack follows it — PHP,
+Python (Django, Flask), Node (Express, Next with SSR, SvelteKit, Astro), Ruby, Java,
+C#, Go. Typical on this host: HTML templates rendered on the server, PHP 8 for request
+handling and data, CSS compiled to one stylesheet, JavaScript only where it earns its
+keep.
 
 ## Structure
 
@@ -21,7 +24,8 @@ data, CSS compiled to one stylesheet, JavaScript only where it earns its keep.
    content and docs live outside it, so they cannot be fetched by accident.
 3. **One value, one place.** Enforced by a check, not by discipline.
 4. **Server-render first.** Client JavaScript only where it earns its keep: works
-   without it, loads faster, is indexable.
+   without it, loads faster, is indexable. A crawler must receive the HTML — a
+   client-only shell that renders in the browser does not meet this rule.
 
 ## Output and input
 
