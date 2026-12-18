@@ -358,6 +358,7 @@ Pick the row and work that procedure; do not diagnose by feel.
 | What is broken | Procedure |
 | --- | --- |
 | The board — a status, a scope, a draft, an empty query | [troubleshoot/board](references/troubleshoot/board.md) |
+| A developer is working in a repository issue | [troubleshoot/board](references/troubleshoot/board.md) — the thread is the finding; freeze it |
 | Git or a pull request — push refused, merge blocked, bad key | [troubleshoot/git](references/troubleshoot/git.md) |
 | A deploy — the smoke test fails, or it is live and wrong | [troubleshoot/deploy](references/troubleshoot/deploy.md) |
 | A running service — site, app, API, worker, scheduled job | [troubleshoot/service](references/troubleshoot/service.md) |
@@ -499,4 +500,6 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Write a reply point that carries no evidence and no ask.
 - Describe a block as one task's problem when it stops everything. "The status will lag"
   is not a block; "the repo is frozen" is.
+- Answer work in a repository issue without naming it as the wrong place. The thread is a
+  finding, not a workspace.
 - Record a machine's facts on the board, or leave work off it because it had no card.

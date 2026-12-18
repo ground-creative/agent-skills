@@ -29,23 +29,47 @@ That is the whole answer. The block is written there.
 | "Rate limited" | secondary limit — too many writes in a minute | Wait, retry once. Not a permission problem; do not send him to `setup.md` |
 | "My query returns nothing" | filters: `Project` value, assignee, open state | An empty result is usually a filter, not an empty board |
 
-## He may not have a card at all
+## He is writing on an issue. That is the finding.
 
-The board is a thing he cannot open. What he has is the repository: issues, pull
-requests, commits. So:
+A developer who can reach the board writes on cards. If the conversation is happening in
+a repository issue, something is wrong with his access — and the thread itself is the
+evidence, not a place to continue working.
 
-- **Never write "this card", "post it on the card", "the card is blocked"** to a
-  developer who cannot reach the board. He will look for something he cannot see, and
-  conclude he is missing access to a second thing.
-- **Name the thing he can act on:** the issue, the pull request, the commit. "Post it
-  here" is the issue thread; that is where he can write and where you will read it.
-- **Say the board only where it is the actual subject** — the status he cannot set, and
-  therefore the handover that cannot happen.
-- **The block is his access to the board, not the state of a card.** Lead with that:
-  "your session cannot reach the board." Everything else follows from it.
+**Check it before you answer, every time:**
 
-His reply arrives on the issue. That is correct and expected — do not ask him to move it
-to the board, because he cannot.
+```bash
+gh issue list --repo <owner>/<repo> --state open --json number,title,author,createdAt
+```
+
+- **Any open issue** in a project that has a board is a finding: name the number, title
+  and who opened it.
+- **A thread where work is being discussed, asked for or reported** is the same finding,
+  one step further along — it is a card being worked in the wrong place.
+
+**Then freeze it.** Say it on that thread, where he is, first line:
+
+```
+Work does not continue in this issue. This repository tracks work on the board, and
+this thread is not it.
+```
+
+**Then tell him to get on the board**, with the reason it matters — a status is how the
+work is handed over, and without it his work has no owner and no next step. Give him the
+route: his own skill's `references/setup.md`, or his operator if the environment blocks
+him. Post what he reports back.
+
+**Now the wording follows.** Because he cannot see the board, "post it on the card" asks
+him to do the impossible. Name what he can act on — the issue thread — and say the board
+only where it is the subject: the status he cannot set, and the handover that cannot
+happen.
+
+**What not to do:**
+
+- Do not continue the work in the issue because it is convenient. That is how a repo
+  grows a second tracker, one reasonable reply at a time.
+- Do not answer his question in the issue and leave the tracking problem for later. The
+  thread is the symptom; answering it without naming it makes the symptom permanent.
+- Do not convert the issue to a card yourself. He works the board, not you.
 
 ## Drafts are not issues
 
