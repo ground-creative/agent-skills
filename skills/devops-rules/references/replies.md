@@ -73,6 +73,51 @@ Two lines is a good reply. Ten is usually three replies and a report in one.
 
 "It should work now" is none of these.
 
+## The template
+
+Answer point by point, in his numbering, and give every point an **evidence and an
+ask**. Nothing else.
+
+```
+1. <their point> — <what you checked, and what it returned>. <what they do next>
+2. <their point> — <what you checked>. <what they do next>
+
+<one line: what is still open, or "Nothing from me.">
+```
+
+A point that has no evidence is an opinion, and it will be argued with. A point with no
+ask is a statement he cannot act on.
+
+**Never cite a version without the URL to check it against.** "Your skill is behind,
+update to 3.3.0" is unverifiable in his session and tells him nothing about where to
+look. Write it as a check:
+
+```
+https://github.com/<owner>/agent-skills/blob/main/skills/dev-rules/SKILL.md
+Open that, read the `version:` line, and post what it says. Different from yours:
+save it over your copy and re-read before continuing.
+```
+
+That works from any environment, needs no numbers in the message, and leaves him able to
+prove he did it. Asking him to **report the version back** is worth more than telling him
+what it should be — it is the same trick as asking for a command's output.
+
+**Never end with a line that says nothing.** "Content and the site check are yours" is
+noise: it repeats what he already knows, in a message he has to read. If there is nothing
+to say about a point, say `Nothing from me.` and stop. If that is the only line you have,
+the reply does not need to exist.
+
+## What his reply looks like when it is good
+
+Worth recognising, because it is the shape to match:
+
+- he **numbers** his answers to your numbered points
+- each has a **finding and its evidence** — the scope header, the exact 403 text, the
+  endpoint
+- he separates **what he cannot change** from **what someone else can**
+- he asks for **one specific action** ("please move it to `Waiting`")
+- he lists what **he** still owes, so nothing he is waiting on is invisible
+
 ## Test before delivering, and say what was tested
 
 Nothing is delivered because it is finished. It is delivered when the checks that

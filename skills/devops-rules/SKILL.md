@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.12.0
+   version: 3.13.0
 ---
 
 # Devops rules
@@ -494,4 +494,6 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Put a machine's paths, names or quirks into a rule.
 - Report from memory.
 - Post to the board or a pull request without the `— devops` line.
+- Cite a file, a version or a standard without the URL that lets the reader check it.
+- Write a reply point that carries no evidence and no ask.
 - Record a machine's facts on the board, or leave work off it because it had no card.
