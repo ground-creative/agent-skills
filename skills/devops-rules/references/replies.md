@@ -137,6 +137,30 @@ output instead of describing what you expect it to be.
 noise — it repeats what he knows. `Nothing from me.` and stop. If that is the only line
 you have, the reply does not need to exist.
 
+## A blocked card says so, first line, and says what it stops
+
+When the reason for writing is that work cannot continue, the first line is the block
+and its consequence. Not a bullet inside the message, not a closing remark.
+
+```
+**This card is blocked. Nothing moves until the two items below are done.**
+```
+
+Then, in one sentence each: what he cannot do, and what that means for the work. "No
+status, no report, no record of anything you build" — that is why it is urgent, and
+without it he reads a technical note and carries on.
+
+- **Say whose it is and by when.** "Yours to fix, today" or "your operator owns that".
+  A block with no owner is a suggestion.
+- **Say what does not happen in the meantime**, once. "No work starts." Never leave him
+  to infer it.
+- **Ask for one thing back** that proves he acted: the version he read, the error text,
+  the outcome. Then stop.
+- **Never soften it.** "Until the status can be set, this card's Status will lag" is a
+  shrug in a sentence. It reports a symptom and buries the fault.
+- **Never write "Nothing from me" about a blocked card.** If the card is blocked, there
+  is plenty from you — the block, the owner, the deadline, the ask.
+
 ## What his reply looks like when it is good
 
 Worth recognising, because it is the shape to match:
