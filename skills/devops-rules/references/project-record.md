@@ -32,7 +32,7 @@ every task, to what the task left:
 | --- | --- |
 | `Todo` | created, the first look not done |
 | `In progress` | being checked or updated right now — only while that is happening |
-| `Done` | current: the look is finished, nothing is owed |
+| `Done` | current: the look is finished, the *To do* list is empty, nothing is owed |
 | `Requires followup` | current, and a question you asked is owed — a card is open with the developer |
 | `Waiting` | current, and devops owes an answer |
 | `In review` | current, and the developer's work is being read |
@@ -52,6 +52,8 @@ devops record — devops only. Not the standard, not tasks; tasks are cards.
 
 ## Checklist
 ...
+## To do — devops
+- [ ] <what devops still has to do: ask, check, review>
 ## Next
 ...
 ## Notes
@@ -76,6 +78,11 @@ devops record — devops only. Not the standard, not tasks; tasks are cards.
 The **answers are the point**: a price, an FAQ, the name of the law, the controller —
 none of it is in git or in a card's status. The answer goes in the row with the card
 number and the date it came back on.
+
+**To do — devops** — the checklist of what is still open for you: questions to ask,
+checks to run, reviews to do. This is the plan that carries the turn, like a plan file
+for a change: a line is ticked only when the work is done, and an unticked line is why
+the record is not `Done`. Add lines as work appears; delete none you have not done.
 
 **Next** — the one thing to do now, and what is being waited on: a card number,
 what was asked there, since when. A question goes on the card and its card number
