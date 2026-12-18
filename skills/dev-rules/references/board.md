@@ -49,13 +49,25 @@ two files drifts and nobody notices which one is stale.
 
 ## Check the board
 
-Start every board check, follow-up and progress report with the triage
-query. Do not work from conversation memory or the notification inbox.
+**At the start of every session, before any code work: run triage.** Not only when
+the user says "check the board" — also a session that starts with a fix or a change.
+Then tell the user what is pending: number, title, status, how old, and whose turn.
+
+```
+My cards: #8 Todo (5 days) · #12 Requires followup (2 days)
+Waiting on the Reviewer: #3 In review
+```
+
+"No cards of mine" is a valid answer — say it in one line. Nobody will tell you a
+card is waiting; the board is where it comes from.
+
+Start every board check, follow-up and progress report with the triage query. Do
+not work from conversation memory or the notification inbox.
 
 ### Triage query — "which of my cards is it my turn on?"
 
 ```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Todo" or .name == "Requires followup" or .name == "In progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
+gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") { projectV2(number: <nr>) { items(first: 50, after: $cursor) { pageInfo { hasNextPage endCursor } nodes { fieldValues(first: 20) { nodes { ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2SingleSelectField { name } } } } } content { ... on Issue { number title url state assignees(first: 5) { nodes { login } } comments(last: 5) { nodes { author { login } body createdAt } } } } } } } } }' -F 'cursor=' --jq '[.data.organization.projectV2.items.nodes[] | select(.content.number) | select(.content.state == "OPEN") | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>")) | select(any(.content.assignees.nodes[]; .login == "<me>")) | select(any(.fieldValues.nodes[]; .field.name == "Status" and (.name == "Todo" or .name == "Requires followup" or .name == "In progress"))) | {n: .content.number, title: .content.title, url: .content.url, board: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]), updatedAt: .content.updatedAt, lastBy: (.content.comments.nodes | last | .author.login), lastAt: (.content.comments.nodes | last | .createdAt)}]'
 ```
 
 - Fill `<org>`, `<nr>` from the README's board link; `<project>` from its
@@ -67,6 +79,10 @@ gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   board status to `Requires followup` on it.
 - On a board with different stage names, replace the status names in the
   query with that board's.
+- **Use the date.** Compare `updatedAt` / `lastAt` with today's date (`gh api` date,
+  see *Start here* step 5) and say how old each card is: `#8 Todo, 5 days old, nothing
+  on it since`. A card in your turn that is days old is the finding — work it, or say
+  on the card why not.
 
 ### Lookup query — "what is happening on card N?"
 

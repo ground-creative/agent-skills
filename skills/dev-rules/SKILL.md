@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.5.3
+  version: 3.5.4
 ---
 
 # Developer role and workflow
@@ -41,7 +41,7 @@ metadata:
 1. Read the project's `AGENTS.md`. It declares the board — the URL and the `Project` value — plus the branches, the checks and what not to touch. That block is the only place a board is written; the README and `ROLES.md` do not carry one.
 2. `ROLES.md` next: it says which job your skill makes you. Do not read it as a preference.
 3. No `AGENTS.md`, or no board block: say so and ask once. Do not guess a board, and do not start work the board is supposed to record.
-4. Run the triage query in [references/board.md](references/board.md) before every board check, follow-up, and progress report. Do not work from conversation memory or the notification inbox.
+4. Run the triage query in [references/board.md](references/board.md) at the start of every session, before any code work, and before every board check, follow-up and progress report — then tell the user what is pending with its age. Do not work from conversation memory or the notification inbox.
 5. Get the date before you judge how old anything is. Card timestamps come from GitHub, so take `now` from the same clock:
    ```bash
    curl -sI https://api.github.com | grep -i '^date:'
