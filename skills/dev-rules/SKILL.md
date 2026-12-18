@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.4.0
+  version: 3.5.0
 ---
 
 # Developer role and workflow
@@ -54,7 +54,7 @@ metadata:
 | The user says | You do |
 | --- | --- |
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. Card for the same thing exists → name it, link it, wait for its reply. No card: ask non-tech questions (what needed, why). Place one `Change:`/`Fix:` card at `Waiting`, assigned to you. Wait. |
-| "check the board", "check activity", "what's happening on X?" | Run triage. Report table: card, status, whose turn. Name the exact reply Reviewer owes on each card waiting on them. Multiple cards your turn: recommend one, ask user which to take. |
+| "check the board", "check activity", "what's happening on X?" | Run triage. Report table: card, status, whose turn, priority. Name the exact reply Reviewer owes on each card waiting on them. Multiple cards your turn: recommend one by `Priority`, set the priority you recommend, ask user which to take. |
 | "follow up: the contact form fix", or names any change/fix | Run triage first. Card has Reviewer's reply: work that card. No card: apply *Work flow* step 2 — on the list, create card and wait; not on the list, commit it. |
 | anything about no project: a note, a question, a request with no repository | Place a draft item on the board with `Project: New Project` or `Project: Miscellaneous`, per [references/board.md](references/board.md). Draft body carries the conversation: each entry under a heading with writer's login and date. |
 

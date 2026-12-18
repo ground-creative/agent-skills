@@ -120,8 +120,9 @@ Do follow-up before create.
 1. Run triage.
 2. If it returns no card, stop: nothing is your turn. Report that.
 3. If it returns more than one card, list them — number, title, priority, date
-   of the reply — recommend the first by `Priority` (High, Medium, Low, empty
-   last), then the older reply, and wait for the user to choose.
+   of the reply — and recommend the first: highest `Priority` (`High`, `Medium`,
+   `Low`, empty last), then the older reply. If a card has no `Priority`, set it
+   first (see *Priority*). Wait for the user to choose.
 4. Work the chosen card only:
    1. Read the last comment. Never act from memory of the card.
    2. Do what the reply plainly says. Ambiguous: ask one clarifying question
@@ -199,11 +200,23 @@ session, before the first change.
 | Title | `Change:` / `Fix:` / `New project:` + the task in plain words |
 | Project | the README's value, `New Project`, or `Miscellaneous` |
 | Status | `Waiting` |
-| Priority | empty |
+| Priority | optional — `High`, `Medium` or `Low`, yours to set |
 | Assignee | **you** — always |
 
 Assign yourself on every card and draft you create. The assignee field stays
 on you for the life of the item. Never change it after.
+
+### Priority
+
+`Priority` is yours to set at creation and to change when the order changes. It is
+optional: empty means you have not ranked it yet, not a mistake.
+
+`High` — breaks what people use, or blocks other work. `Medium` — moves the project
+to its next release. `Low` — nice to have.
+
+When the user asks what is more relevant, answer with an ordered list — number, title,
+priority, one line why — and set `Priority` on the cards you ranked so the board says
+the same thing as your answer.
 
 ### The title
 
@@ -306,7 +319,7 @@ there is no repository.
 | Project | the README's value | `New Project` or `Miscellaneous` |
 | Status | `Waiting` | `Waiting` |
 | Assignee | yourself | yourself |
-| Priority | not set by you | not set by you |
+| Priority | yours: `High` / `Medium` / `Low`, or empty | yours: `High` / `Medium` / `Low`, or empty |
 
 2. After every status move, fetch the item and check that the fields still
    hold: status per *Turns* or per *No repository*, assignee unchanged, the
@@ -330,7 +343,6 @@ there is no repository.
   store, hosting choice, or who decides one.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer without its open questions, or `Questions: none.`
-- Set `Priority`.
 - Set or move `Requires followup`, `In review`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
   the Reviewer's to change.
