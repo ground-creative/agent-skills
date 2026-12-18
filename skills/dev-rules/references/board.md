@@ -31,14 +31,20 @@ The Reviewer handles that.
 
 ## Where the board is
 
-1. Read the project's README before anything else. Its *Where the work is
-   planned* section names the board link and the `Project` value cards carry.
-2. Section missing: ask which board once, then write the section in.
-3. README missing: same, and create the README.
+**One home: the project's `AGENTS.md`.** It declares the board link and the
+`Project` value cards carry. Not the README, not `ROLES.md` — a board written in
+two files drifts and nobody notices which one is stale.
+
+1. Read `AGENTS.md` before anything else — the board block, the branches, the
+   checks, what not to touch.
+2. No board block: say so and ask once, then it is written into `AGENTS.md`. Do
+   not start work a board is meant to record.
+3. No `AGENTS.md` at all: that is a finding, not a licence to improvise. Say so
+   and ask.
 4. Request made outside any project folder: ask which project once. Never guess.
-5. One project per session: the folder you are in. Another project is
-   another repository — switch only when the user names it, then read that
-   repository's README first.
+5. One project per session: the folder you are in. Another project is another
+   repository — switch only when the user names it, then read that repository's
+   `AGENTS.md` first.
 6. Never hardcode a board link, project name or login in the skill.
 
 ## Check the board
@@ -154,7 +160,7 @@ Do follow-up before create.
 
 ### The repository
 
-1. README names it: your project folder is the repository; its board section
+1. `AGENTS.md` names it: your project folder is the repository; its board block
    is the `Project` value. The item is placed for that project.
 2. Request touches this repository → the item carries its `Project` value, no asking.
 3. Request touches another project, no folder open: state the repository you
@@ -165,8 +171,9 @@ Do follow-up before create.
 
 ### The standards
 
-A repository meets the standards when it has a README that says where each
-kind of change lives, `docs/` for the obvious things, `.env.example` for
+A repository meets the standards when it has an `AGENTS.md` declaring the board
+and the branches, a `ROLES.md` naming the roles, a README that says what the
+project is and how to run it, `docs/` for the standard, `.env.example` for
 values, editable content files, and the `scripts/` checks. Check once per
 session, before the first change.
 

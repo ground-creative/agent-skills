@@ -11,12 +11,13 @@ repository without them is not exempt, it is unfinished.
 
 Retrofit order, because a repository in use cannot be rewritten in one commit:
 
-1. **`README.md`** first — if it has no *Where the work is planned* section, add it.
-   That one section stops an agent inventing a second tracker.
-2. **`ROLES.md`** — who does what here. Even if the answer is "one person does
-   everything", say so; the next agent needs to know.
-3. **`AGENTS.md`** — the entry point, built from the repository's reality. See the
-   spec below; this is the file most often left as a one-liner.
+1. **`AGENTS.md`** first — the entry point, with the board declared in it. That one
+   block stops an agent inventing a second tracker. See the spec below; this is the
+   file most often left as a one-liner.
+2. **`ROLES.md`** — who does what here, by skill. Even if the answer is "one person
+   does everything", say so; the next agent needs to know.
+3. **`README.md`** — what the project is and how to run it, with no *Where the work is
+   planned* section: the board is not a README fact and does not belong in it.
 4. **`CLAUDE.md`** — the pointer. One line, `@AGENTS.md`.
 5. **`.gitignore`** and **`.env.example`** — check, do not assume. An environment
    file that was never committed is still a key nobody documented.
@@ -31,10 +32,10 @@ commit cannot be reviewed, and an unreviewed standard is a document nobody follo
 
 | File | What it is for |
 | --- | --- |
-| `README.md` | What this is, how to run it, the checks, the git flow, and *Where the work is planned* — the board and the `Project` value |
-| `AGENTS.md` | The entry point: what an agent must know before touching this repository |
+| `AGENTS.md` | The entry point, and **the only home of the board**: the URL and the `Project` value, the branches, the checks, what not to touch |
+| `ROLES.md` | Who does what here, by skill — and no board link |
+| `README.md` | What this is, how to run it, the checks, the directory map. No agent instructions |
 | `CLAUDE.md` | `@AGENTS.md` and nothing else: one source of truth for every agent |
-| `ROLES.md` | Who does what here, and what to do when unsure |
 | `.gitignore` | Environment files, uploads, runtime data, dependencies, build output |
 | `.env.example` | Every runtime key, what it does, what happens when it is blank |
 
@@ -51,13 +52,14 @@ what the README says better.
 
 - **What this repository is** — one or two sentences. Not the marketing description:
   what a person changing code needs to know it is.
-- **Read first** — the order: `README.md`, then `ROLES.md`, then the document owning
-  the part being changed. Point, do not copy.
+- **Read first** — the order: `ROLES.md`, then the document owning the part being
+  changed. Point, do not copy.
 - **Which role you are** — and the consequence of getting it wrong. "Changing code?
   You are the developer: load the developer rules, work on `dev`, never track work in
   issues."
-- **Where work is planned** — the board and the project value, or explicitly "no
-  board here; the README says how work is tracked".
+- **Where work is planned** — the board URL and the `Project` value, in a block of its
+  own. This is the only place in the repository that names a board; a second copy in the
+  README or `ROLES.md` is a defect, because the two drift and nobody notices.
 - **The rules that are easy to break** — the three or four invariants of *this*
   repository: where secrets live, what must never be committed, which branch you
   write, what must be regenerated after a change, which directory is generated and
@@ -110,13 +112,12 @@ with both is a session that will do the wrong one of them.
 Say so and ask for the one that fits the job. Do not start work without it: the board,
 the branches and the review all depend on knowing which side you are on.
 
-## The board
-
-Both roles use the same board. Read your own cards through it, and report through it.
-
-Board: <board URL>
-Project: `<Project value>`
 ```
+
+Nothing else. **No board link** — the board is declared in `AGENTS.md`. `ROLES.md` is
+identical in every repository, which is what makes it copy-paste; a board line would
+make it the one file that has to be edited per project, and the second place the board
+is written.
 
 The reasons this is written as a table of skills and not of people:
 
@@ -146,21 +147,23 @@ nothing tells you when they did. One entry point, imported.
 - The checks, named as commands.
 - The directory map: what owns what.
 - The git flow: which branch work lands on, what `main` means here.
-- **Where the work is planned** — the board and the `Project` value, or the
-  alternative if this repository is not on the board.
-- What to read next, linking the standard and the pattern documents.
+- What to read next, linking `AGENTS.md` and the standard.
+
+**Not** the board. Work is planned by agents, so it is declared for agents, in
+`AGENTS.md`.
 
 Written so someone who has never seen the repository can clone and run it from this
 file alone.
 
 ## Why each one exists, not as ceremony
 
-- **README** — the only place that says where work is planned. Without it an agent
-  invents a second tracker.
-- **AGENTS.md** — the difference between an agent that starts correctly and one that
-  reads four files and still guesses. The quirks section is the part that saves the
-  hour.
-- **ROLES.md** — the file that stops an agent doing someone else's job.
+- **AGENTS.md** — the only place that says where work is planned. Without it an agent
+  invents a second tracker. It is also the difference between an agent that starts
+  correctly and one that reads four files and still guesses.
+- **ROLES.md** — the file that stops an agent doing someone else's job. Same file
+  everywhere, so it is copied rather than written.
+- **README** — what a person needs to clone and run the project. Agents get their
+  instructions from `AGENTS.md`.
 - **`CLAUDE.md` as a pointer** — two documents that both describe the project drift; a
   pointer cannot.
 - **`.env.example`** — what turns an undocumented key into a documented one. A key
@@ -172,9 +175,9 @@ Run this against any repository, new or old, and record the date:
 
 | Present | If missing |
 | --- | --- |
-| README with *Where the work is planned* | add the section first |
-| `ROLES.md` naming the roles | write it, including "one person does all" |
-| `AGENTS.md` longer than a pointer, with the quirks | build it from the list above |
+| `AGENTS.md` with the board block and the quirks | build it from the list above |
+| `ROLES.md` naming the roles, with no board line | write it, including "one person does all" |
+| README with no agent instructions | move any board or role text into `AGENTS.md` |
 | `CLAUDE.md` exactly `@AGENTS.md` | replace whatever is there |
 | `.gitignore` covering env, data, uploads, build output | fix before the next commit |
 | `.env.example` matching the keys the code reads | derive it from the code |

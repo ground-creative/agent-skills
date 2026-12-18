@@ -94,14 +94,14 @@ a repository exists.
 
 ## Finding the board
 
-In this order. Stop at the first that answers.
+**One home: the repository's `AGENTS.md`.** It declares the board and the `Project`
+value in one block. Nowhere else — not the README, not `ROLES.md`. A board written in
+two files drifts, and nobody notices until one of them is wrong.
 
-1. **The repository README** — its *Where the work is planned* section names the board
-   link and the `Project` value. If it exists, use it.
-2. **`ROLES.md`** — carries the same board link and project value.
-3. **The operator** — ask once, and say what you need: "which board and project do
-   these cards live in?" Then write the answer into the README's section so the
-   question does not return, and say on the card that you did.
+1. **`AGENTS.md`** — read the board block. If it is there, use it.
+2. **No `AGENTS.md`, or no board in it** — ask the operator once: "which board and
+   project do these cards live in?" Then write it into `AGENTS.md` so the question does
+   not return, and say on the card that you did.
 
 Never guess a board from a repository name, an organisation, or a previous
 repository's board. Two projects on one board are normal; the `Project` value is what
@@ -109,6 +109,52 @@ keeps them apart.
 
 One project per session: the repository you were pointed at. Do not scan another
 project's cards, and do not work a card from a repository nobody named.
+
+## Putting a project on the board, or taking it off
+
+The board lives in the repository's `AGENTS.md`, so moving a project is a file change
+and a card sweep — done in one session, never half of it.
+
+**Onto the board.**
+
+1. Create or find the board and the `Project` option. One board can hold many projects;
+   the `Project` value is what keeps them apart.
+2. Edit `AGENTS.md`: the board URL and the `Project` value, replacing "no board here".
+3. Existing open work becomes cards — one per piece, assigned, at its real status. Say
+   which ones you created and where each came from.
+4. Say in the commit and to the operator that tracking moved, so nobody keeps a list
+   somewhere else.
+5. Confirm the developer's session can reach the board before work resumes
+   ([setup.md](setup.md)).
+
+**Off the board.**
+
+1. Close or hand over the open cards first. A card nobody will look at again is worse
+   than no card.
+2. Edit `AGENTS.md`: replace the board block with "no board here" and say how work is
+   recorded instead.
+3. Say what happened to each card — closed, kept, or moved.
+
+Both directions are a decision the operator makes. Ask, show the edit, then do it.
+
+## Repository issues are a finding, not a task
+
+When the board is declared, the repository's own issue tracker must be empty of work.
+An issue used to track something is a second tracker, and the two disagree the moment
+someone edits one.
+
+Check it as maintenance, not once:
+
+```bash
+gh issue list --repo <owner>/<repo> --state open --json number,title,author,createdAt
+```
+
+- **Every open issue is a finding.** Name it: number, title, who opened it. Do not close
+  it yourself and do not convert it silently.
+- **The fix is a card** that says the issue exists and what to do with it — move the
+  content to the board, then close the issue. The card is how it gets done.
+- **Check in every review and every routine check.** A tracker that fills up does so
+  one issue at a time, and each one looked reasonable when it was opened.
 
 ## Report to the operator
 

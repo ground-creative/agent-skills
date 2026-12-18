@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.2.0
+  version: 3.3.0
 ---
 
 # Developer role and workflow
@@ -38,9 +38,9 @@ metadata:
 
 ## Start here
 
-1. Read the project's README. Its *Where the work is planned* section names the board link and the `Project` value.
-2. No section: ask which board once, then write it in. No README: create it with the section.
-3. No project in sight: ask which project once. Never guess.
+1. Read the project's `AGENTS.md`. It declares the board — the URL and the `Project` value — plus the branches, the checks and what not to touch. That block is the only place a board is written; the README and `ROLES.md` do not carry one.
+2. `ROLES.md` next: it says which job your skill makes you. Do not read it as a preference.
+3. No `AGENTS.md`, or no board block: say so and ask once. Do not guess a board, and do not start work the board is supposed to record.
 4. Run the triage query in [references/board.md](references/board.md) before every board check, follow-up, and progress report. Do not work from conversation memory or the notification inbox.
 
 ## Three conversations

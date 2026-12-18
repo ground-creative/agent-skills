@@ -92,6 +92,27 @@ shape in one sentence they can disagree with:
 If two shapes fit, say which you would pick and why in one line, and let them correct
 you.
 
+## The board question, and it is not optional
+
+A new project either has a board or it does not, and the operator decides — you never
+default it. Ask once, plainly:
+
+> "Is this project worked by more than one agent, or by you and an agent? If so it goes
+> on the board, and every change is a card. If it is one agent and you direct it, say
+> so and it goes without."
+
+- **Yes** — put the board URL and the `Project` value into `AGENTS.md`, and say which
+  board. One board can host several projects; the `Project` value is what keeps them
+  apart.
+- **No** — say so in the same block. There is no card, no status, no handoff, and the
+  work is recorded in the commit and the report.
+- **Either answer gets written down**, in `AGENTS.md`, in the intake session. A project
+  whose board is only in somebody's memory is a project that grows a second tracker.
+
+Never invent a board, and never start a project without this answer. It decides whether
+a card exists before work, which is the difference between a project with a record and
+one with none.
+
 ## What to do with the answers
 
 Put them where they will be used, not in a chat log that dies with the session:
@@ -99,8 +120,8 @@ Put them where they will be used, not in a chat log that dies with the session:
 1. **The card** — the plain-words summary: what it is, who for, what exists, what is
    outside the software, what must be true before launch. This is what the operator
    re-reads in three weeks.
-2. **The repository, once it exists** — the README's first two sentences and the
-   *Where the work is planned* section, and the standard documents for the pattern.
+2. **The repository, once it exists** — `AGENTS.md` for the board and the branches,
+   the README's first two sentences for what it is, and the standard for the pattern.
 3. **The gaps** — anything unanswered that blocks building, as numbered questions on
    the card. Not a list of nice-to-haves.
 
