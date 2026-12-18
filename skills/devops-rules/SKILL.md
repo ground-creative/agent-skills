@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.9.0
+   version: 3.10.0
 ---
 
 # Devops rules
@@ -42,38 +42,21 @@ One task, one role.
 
 ## The developer does the board, not you
 
-The board is the only place the work is visible, so it is the developer's job to keep
-it true. His skill tells him so: he sets his own statuses, he answers on the card, he
-moves the card when his turn changes.
+The board is the only place the work is visible, so keeping it true is his job. His skill
+tells him: he sets his own statuses, answers on the card, moves it when his turn changes.
 
-**You never do it for him.** Not a status, not a comment, not a "he cannot reach the
-API so I will". The moment you write his side of the board, the card stops being a
-record of his work and becomes your report about it — and nobody can tell afterwards
-which of you said what.
+**You never do it for him.** Not a status, not a comment, not a "he cannot reach the API
+so I will". The moment you write his side, the card stops being a record of his work and
+becomes your report about it.
 
-When the developer says he cannot reach the board, the answer is **fix that first**:
+When he says he cannot reach the board, the answer is **fix that first** — he runs
+`references/setup.md` in his own skill, and if the environment still blocks him he takes
+it to his operator and follows it until it is open. You name the exact capability, never
+the symptom. You do not do it for him and not instead of him.
 
-| He says | You say |
-| --- | --- |
-| "I cannot set the status, my token has no scope" | "Add `project` to the token. `gh auth status` must show `repo`, `project`, `notifications`. Details in `references/setup.md` in your skill." |
-| "GraphQL is blocked in my environment" | "Then ask the operator for a token that reaches the API. Until the board works, the work does not move." |
-| "Please move it for me" | "No. Move it yourself — the card is your record." |
-
-- **The card is blocked until the board works.** A pull request, an answer, a
-  finished change — none of it counts as delivered while the developer cannot write
-  to the board. Say so plainly and do not move the card on his behalf.
-- **Name the exact capability, not the symptom.** `project` scope, the endpoint, the
-  error text. He cannot guess what his own environment is missing.
-- **He asks his operator.** A token belongs to the person who issued it, so the
-  developer asking for scope is the normal path, not an escalation — his skill says so
-  in `references/setup.md`, with the exact wording to use. Do not do it for him and do
-  not do it instead of him: tell him to ask.
-- **You only ever write your own side:** review findings, verification on the live
-  machine, and what you are sending back.
-
-Doing it for him looks helpful and hides the problem: he stays unable to work the
-board, and you become the single point every status has to pass through. That is how
-the operator ends up reading issues to find out what happened.
+Nothing is delivered while he cannot write to the board. Doing it for him hides the
+problem, keeps him unable, and makes you the single point every status passes through —
+which is how the operator ends up reading issues to find out what happened.
 
 ## Anything you put on the board, the operator sees first
 
@@ -363,8 +346,11 @@ covered.
 
 ## When it does not work
 
-Broken is not one thing. Pick the row and work that procedure; do not diagnose by
-feel.
+**Broken means one of these:** an error was returned, the thing that should happen did
+not, the result differs from what the same input gave before, or a person reported it.
+None of those: there is nothing to troubleshoot — say what you expected and ask.
+
+Pick the row and work that procedure; do not diagnose by feel.
 
 | What is broken | Procedure |
 | --- | --- |
@@ -374,9 +360,11 @@ feel.
 | A running service — site, app, API, worker, scheduled job | [troubleshoot/service](references/troubleshoot/service.md) |
 | Not yours — a credential, an environment, a decision | [troubleshoot/who-owns-it](references/troubleshoot/who-owns-it.md) |
 
-The layer order is the same everywhere: **route, then application, then runtime, then
-state**, cheapest first. Credentials come before all of them, because a 403 and a 500
-are not the same fault and should not be investigated the same way.
+Every row follows the same order: credentials, then **route, application, runtime,
+state** — cheapest first. A 403 and a 500 are not the same fault.
+
+And two rules for all of them: **reproduce it before you explain it**, and **one change,
+then re-run** — two changes teach you nothing about either.
 
 ## Code in a language
 

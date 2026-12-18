@@ -51,19 +51,32 @@ only exists on one laptop.
 - **When a local environment is the only one**, say so plainly. A check that only ever
   ran locally has not been run where it matters.
 
-## Who maintains it
+## Recognising what you are on
 
-**You do.** The agent keeps the map true; that is part of the job, not a favour.
+Before the document is found — or when there is none — read the machine from what it
+tells you. This is not the document; it is how you know which document to look for.
 
-- Every change to the environment updates the document **in the same session**: a new
-  service, a moved path, a new port, a new schedule, a quirk found the hard way.
-- A fact you discovered and did not write down is a fact the next session pays for
-  again.
-- The developer reads the same document. He does not maintain the machine, so he does
-  not own its map — he reads it to know what he is deploying to, and tells you when it
-  is wrong.
-- The document is not a board card and not a chat message. A card records work; this
-  records the machine.
+| Evidence | What it means |
+| --- | --- |
+| `/.dockerenv`, a container hostname, `cgroup` naming docker or k8s | you are inside a container, not on the host. The host has its own document |
+| `docker ps` returns services you did not start | a host running others' work — read before touching anything |
+| `systemctl` exists and has units | a long-lived server, likely production if it has a proxy and certificates |
+| no `systemctl`, a laptop hostname, a desktop environment | somebody's workstation; production facts do not apply |
+| the tree is a git checkout with a remote | the code came from somewhere, and that somewhere is authoritative |
+| the tree has no `.git` | the code was copied, and this copy is the only one — say so before editing |
+| a `Makefile`, `package.json`, `composer.json`, `requirements.txt` | the project's own commands exist; use them, not your habits |
+| `/etc/nginx`, `/etc/apache2`, a proxy on 80/443 | something routes traffic here; find out what before deploying |
+| certificates with dates | something renews them, or nobody does. Find which, and when |
+
+Two questions the evidence must answer before any work:
+
+1. **Is this the machine the work runs on, or a copy of it?** Acting on a copy and
+   reporting it as done is the most expensive mistake available.
+2. **Who else is on here?** A shared machine means every change has a second audience.
+
+State which it is, once, at the start. "This is a container on a shared host; the host
+document is elsewhere" prevents an hour of editing the wrong layer.
+
 
 ## When it does not exist
 
@@ -75,6 +88,53 @@ Do not proceed on assumptions. That is how a session spends an hour on the wrong
    mounts, schedules — then show it and have it corrected.
 3. **Say it was missing.** A machine that arrived undocumented is a finding, and the
    operator should know it was true today.
+
+## How to write it
+
+Work from evidence, never from habit. Everything below is a command whose output you put
+in the document.
+
+| Section | Get it from |
+| --- | --- |
+| What this machine is | `hostname`, `cat /etc/os-release`, the provider's panel |
+| What runs here | `ps aux`, `systemctl list-units --type=service --state=running`, or `docker ps` |
+| Ports and what listens | `ss -tlnp`, or the runtime's own port mapping |
+| Mounts and where the data is | `findmnt`, then the directories that grow |
+| Schedules | `systemctl list-timers`, `crontab -l`, or whatever the runtime uses |
+| What must not be edited | the files that are root-owned, or hold secrets, or are not in git |
+| Quirks | whatever surprised you — write it the moment it does |
+
+**Write it in the order you learned it**, and say where each fact came from when it is
+not obvious. A future reader can then tell a fact from an inference.
+
+**Show it before it is used.** The operator knows facts you cannot detect: what the
+machine is for, what is scheduled to change, what was deliberately left broken.
+
+## How to update it
+
+**You maintain it.** Not the developer — he does not own the machine, he reads the map
+to know what he deploys to, and tells you when it is wrong.
+
+The document is not written once. It changes with the machine.
+
+- **Same session, same change.** The moment you move a path, open a port, add a service,
+  change a schedule or learn a quirk, the document changes too. Not "later", not "in the
+  PR description".
+- **Update, do not append.** A changed fact replaces the old line. A document with both
+  the old and the new truth is worse than no document, because it looks authoritative.
+- **The Decisions section grows, the map is corrected.** A decision is added and dated;
+  a path is replaced.
+- **Move the reviewed date** at the top. It is how a reader judges how much to trust the
+  rest.
+- **Say what changed and why in the commit** if the document is versioned. It is the one
+  file whose history someone will want.
+
+## What it is not
+
+- **Not a place for the task.** Work goes on the board. The document says how the machine
+  is, not what was done to it today.
+- **Not a copy of the project's README.** Code and checks belong with the code.
+- **Not a skill.** It is true of one machine, and it is wrong everywhere else.
 
 ## Never
 
