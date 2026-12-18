@@ -134,11 +134,33 @@ Stop when you can answer all of these:
 - which shape it takes;
 - what data and rules it has to hold;
 - what already exists and must survive;
-- who decides the details you cannot invent.
+- who decides the details you cannot invent;
+- **who can reach the board, and from which machine.**
 
 If one of those is missing, that is the next question. If all of them are answered, the
 rest can be decided while building — and the operator should be told that building is
 starting, not asked to approve a plan.
+
+## Prove the board works before the project starts
+
+A board nobody can write to is not a board, and finding that out three tasks in stops
+everything that depends on it. So it is verified at intake, not assumed:
+
+```
+gh auth status                       # the account and the scopes
+one write: create the first card      # reads are not enough — statuses are writes
+read it back                          # the field and the status landed
+```
+
+- **The write is the test.** A session can read a board and still be unable to set a
+  status; that is a different permission and it is the one that blocks work.
+- **Every session that will work this project does it.** The devops session and the
+  developer's session are separate environments with separate credentials.
+- **Record the result** on the first card: which account, which machine, the date, and
+  whether the status write worked. That line is what a later session reads instead of
+  guessing.
+- **Fails here** → the project does not start. Fix access first; a repo whose agent
+  cannot record work is frozen before it has done anything.
 
 ## Questions that are usually wrong
 

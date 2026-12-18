@@ -6,13 +6,17 @@ Use when a board call fails, or a developer reports that his does.
 you are in: if it works for you, the board and the item are fine and it is his access
 or his tool. If it fails for you too, it is the board.
 
-## Credentials
+## Credentials and access
 
-401, 403, 404 on a private repository, `Permission denied (publickey)`, an expired
-token — **`references/setup.md`**, *When it fails*. Do not diagnose it here and do not
-restate it. What you say is: run the setup steps in `references/setup.md`.
+**An agent that cannot reach the board is its own scenario — `references/board-access.md`.**
+Diagnosis, who owns which fix, the order to get him back on, what to say, and the proof
+that it is fixed.
 
-That is the whole answer. The block is written there.
+Two rules from it, because they are the ones that get missed:
+
+- A stale skill comes before any diagnosis — it is the one cause he can fix alone.
+- A scope is a token setting; a refused endpoint is his environment. Different fixes,
+  different owners, and no token helps the second.
 
 ## What he reports, and what it means
 
