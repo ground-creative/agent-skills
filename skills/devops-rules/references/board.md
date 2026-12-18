@@ -285,6 +285,8 @@ done
   repository off the standard — pass 0 of the audit, and the same conclusion: fix it first.
 - **No commit and no card movement for a week** is a stalled project. Say that rather than
   reading out statuses.
+- **A card per finding** — many small cards that ship in one change make the board
+  unreadable. Name them and ask him to group them: *A card per finding* below.
 
 **4. Then advise.** The report is not the table — it is the table and what to do about it:
 the two views, anything stale with its age, anything wrong (an issue in a repo that has a
@@ -319,6 +321,19 @@ any. Keep it to what changes their next decision.
 7. Answer on the card: what you verified, what is live, what remains.
 
 Merging is never the delivery. The card moves to `Done` when the site serves it.
+
+## A card per finding — ask him to group
+
+A card for every line of a check is the board turned into a to-do list. When a triage or
+scan shows it, it is a finding like an issue in the repo — name it, and ask him to group
+it. You do not group it for him: the cards are his.
+
+- Name the cards that are one subject by number, and the card that should hold them —
+  usually the card the change already has.
+- He moves the items into one card's body, closes the others with a line naming where
+  they went, and keeps that card's status true.
+- Ask before reviewing any of them: a review of one card from a pile about to change is
+  a review of the wrong shape.
 
 ## Sending work back
 

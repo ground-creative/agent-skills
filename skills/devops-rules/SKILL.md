@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.38.0
+   version: 3.39.0
 ---
 
 # Devops rules
@@ -69,10 +69,17 @@ write.
 1. Query the board first — the card or item may already exist. Do not create a second
    home for one thing.
 2. Write the draft in the conversation: title, body, `Project`, `Status`, assignee.
-3. Say what it will change: "this moves card 7 to `In review` and adds a comment".
-4. Wait for a yes. If the operator edits it, send their version, not yours.
-5. Write it, one field per call. Read it back and show what was created.
-6. If what you send differs from what was approved, show the difference first.
+3. Name the assignee as a decision, not a detail: "assignee `Dangerson77` — `Todo` makes
+   it the developer's turn". Say why that account when the status alone did not settle
+   it.
+4. Say what it will change: "this moves card 7 to `In review` and adds a comment".
+5. Wait for a yes. **A yes to the draft is not a yes to the assignee** — if the operator
+   has not confirmed who holds it, ask once: "and assigned to `<login>`?". If the
+   operator edits it, send their version, not yours.
+6. Write it, one field per call. Read it back and show what was created — title,
+   `Project`, `Status`, **assignee**.
+7. If what you send differs from what was approved, including a different assignee, show
+   the difference first.
 
 A draft has no comments: to add to it, edit the body and put the dated entry on top.
 
@@ -455,6 +462,8 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Mark work done because a pull request exists.
 - Write anything to the board — card, comment, status, close — without showing the
   draft to the operator first.
+- Post a card or a draft whose assignee the operator has not confirmed. The draft is
+  approved; the owner is approved separately.
 - Create a card or a draft with nobody assigned, or change an assignee you did not
   set.
 - Set `In progress` on anything that is not actively being worked at this moment.
@@ -467,6 +476,7 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Work, scan or close anything outside the project the operator named.
 - Write the developer's side of the board for him — his status, his comment, his
   answer — or move a card on his behalf because he says he cannot reach the API.
+- Group his cards for him — name the pile, ask him to group it.
 - Let work be called delivered while the developer cannot write to the board.
 - Write product code.
 - Follow a skill written for another role.
