@@ -47,15 +47,17 @@ def version_moved(skill: pathlib.Path) -> str | None:
     )
     if last.returncode != 0:
         return None
+    # the whole skill, not just the body: a reference changing is a release too
     changed = subprocess.run(
-        ["git", "diff", "--quiet", "HEAD", "--", rel], capture_output=True
+        ["git", "diff", "--quiet", "HEAD", "--", skill.as_posix()],
+        capture_output=True,
     )
     if changed.returncode == 0:
         return None
     previous = re.search(r"(?m)^\s*version:\s*(\S+)", last.stdout)
     if previous and previous.group(1) == current.group(1):
         return (
-            f"{skill.name}: SKILL.md changed but version is still "
+            f"{skill.name}: content changed but version is still "
             f"{current.group(1)} — bump it, or nobody can tell they have the new one"
         )
     return None

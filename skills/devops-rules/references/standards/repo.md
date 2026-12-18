@@ -58,8 +58,11 @@ what the README says better.
   You are the developer: load the developer rules, work on `dev`, never track work in
   issues."
 - **Where work is planned** — the board URL and the `Project` value, in a block of its
-  own. This is the only place in the repository that names a board; a second copy in the
-  README or `ROLES.md` is a defect, because the two drift and nobody notices.
+  own, **and the line that repository issues are not used for tracking.** This is the only
+  place in the repository that names a board; a second copy in the README or `ROLES.md` is
+  a defect, because the two drift and nobody notices. The issues line is not a skill rule
+  borrowed — it is this repository's tracking, and an agent that has only read
+  `AGENTS.md` must know it before it opens an issue.
 - **The rules that are easy to break** — the three or four invariants of *this*
   repository: where secrets live, what must never be committed, which branch you
   write, what must be regenerated after a change, which directory is generated and
@@ -88,9 +91,9 @@ what the README says better.
 
 ## ROLES.md — who does what, and the consequence
 
-The file that decides the role, by the skills the agent has. It is the same file in
-every repository; only the board line differs. This is the whole mechanism — nothing
-else has to detect a role:
+The file that decides the role, by the skills the agent has. **Identical in every
+repository** — copy it, do not rewrite it. This is the whole mechanism; nothing else has
+to detect a role:
 
 ```markdown
 # Roles
@@ -112,12 +115,28 @@ with both is a session that will do the wrong one of them.
 Say so and ask for the one that fits the job. Do not start work without it: the board,
 the branches and the review all depend on knowing which side you are on.
 
+## Before you start
+
+Your role needs board access. Follow the setup steps in your skill
+(`references/setup.md`), then prove it with one write — a status, not a read.
+
+If you cannot write to the board, **no work moves forward**. The card is the only record
+of the work: without it nothing says who owns it or what happens next. Fix the access
+first — the setup steps, then your operator — and say so on the issue.
+
+Check your skill is current before you start. An old skill is an old instruction.
+
 ```
 
 Nothing else. **No board link** — the board is declared in `AGENTS.md`. `ROLES.md` is
 identical in every repository, which is what makes it copy-paste; a board line would
 make it the one file that has to be edited per project, and the second place the board
 is written.
+
+**Why the access block is in the repository as well as in the skill.** Every session
+reads this file; the skill is the thing that goes stale. A session that has opened
+`ROLES.md` has already been told, in the repo's own words, that it cannot start without
+the board — so the rule survives an agent running an old skill.
 
 The reasons this is written as a table of skills and not of people:
 
