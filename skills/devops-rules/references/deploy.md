@@ -112,6 +112,14 @@ Two truths worth stating before anyone counts on a rollback:
 
 ## After
 
-Report on the card: the commit, what was verified and how, what remains for the
-operator to confirm, and what is now the developer's to fix. Move the card only when
-the thing that serves it is verified.
+Two different messages, to two different readers. Do not merge them.
+
+**On the card — to the developer.** What changed, the commit, and what he must do
+next. Nothing about the server, nothing about what to confirm, nothing that is not
+his to fix. Two lines is a good card comment.
+
+**To the operator — in the conversation.** The commit, what was verified and how,
+what he must confirm on the live site, what is still open. This is where the check
+results, the locale counts and the host changes belong.
+
+Move the card only when the thing that serves it is verified.
