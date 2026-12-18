@@ -124,10 +124,16 @@ Say the fault and where it is, in one message:
 
 - what is wrong;
 - where — file, line, page, language;
-- what the standard requires instead, cited by rule rather than taste.
+- what the standard requires instead, cited by rule rather than taste;
+- **the one thing he must do to unblock it**, when the block is not in the code — a
+  scope to add, a version to update, a board call to make himself.
 
 Not a lecture, not a list of everything you noticed, not a rewrite of the task. One
 card, one set of reasons, status back to the developer.
+
+**Never take the task on yourself to move it along.** If he cannot set a status, the
+answer is how to fix his access, not that you will set it. Doing his part hides the
+block and makes you the only route to the board.
 
 ## Replying as the operator's agent
 

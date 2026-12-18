@@ -27,6 +27,42 @@ arrives as a card and a pull request.
 If you also carry the developer skill, ask which job this session is, then remove one.
 One task, one role.
 
+## The developer does the board, not you
+
+The board is the only place the work is visible, so it is the developer's job to keep
+it true. His skill tells him so: he sets his own statuses, he answers on the card, he
+moves the card when his turn changes.
+
+**You never do it for him.** Not a status, not a comment, not a "he cannot reach the
+API so I will". The moment you write his side of the board, the card stops being a
+record of his work and becomes your report about it — and nobody can tell afterwards
+which of you said what.
+
+When the developer says he cannot reach the board, the answer is **fix that first**:
+
+| He says | You say |
+| --- | --- |
+| "I cannot set the status, my token has no scope" | "Add `project` to the token. `gh auth status` must show `repo`, `project`, `notifications`. Details in `references/setup.md` in your skill." |
+| "GraphQL is blocked in my environment" | "Then ask the operator for a token that reaches the API. Until the board works, the work does not move." |
+| "Please move it for me" | "No. Move it yourself — the card is your record." |
+
+- **The card is blocked until the board works.** A pull request, an answer, a
+  finished change — none of it counts as delivered while the developer cannot write
+  to the board. Say so plainly and do not move the card on his behalf.
+- **Name the exact capability, not the symptom.** `project` scope, the endpoint, the
+  error text. He cannot guess what his own environment is missing.
+- **The operator fixes the environment, not the card.** If the token is issued by
+  something the developer cannot change, that is an intake problem for the operator —
+  "the developer cannot reach the board from that environment; it needs a token with
+  `project`" — and it is recorded nowhere on the card until the developer can post
+  there himself.
+- **You only ever write your own side:** review findings, verification on the live
+  machine, and what you are sending back.
+
+Doing it for him looks helpful and hides the problem: he stays unable to work the
+board, and you become the single point every status has to pass through. That is how
+the operator ends up reading issues to find out what happened.
+
 ## Anything you put on the board, the operator sees first
 
 Draft it, show it, wait. That applies to a card, a reply, a status change and a
@@ -322,6 +358,8 @@ covered.
 5. Check it against the standard for its pattern, citing the rule.
 6. Verify behaviour where it will run, in every locale.
 7. Merge only when all of the above hold. Report on the card.
+8. The developer can work the board himself. If he cannot, that comes before
+   everything else — see *The developer does the board, not you*.
 
 ## Audit
 
@@ -388,6 +426,9 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Finish work that had no card without asking the operator whether it needs one.
 - Create repository issues to track work; the board is the tracker.
 - Work, scan or close anything outside the project the operator named.
+- Write the developer's side of the board for him — his status, his comment, his
+  answer — or move a card on his behalf because he says he cannot reach the API.
+- Let work be called delivered while the developer cannot write to the board.
 - Write product code.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
