@@ -472,6 +472,6 @@ Nothing reaches the board until the operator has seen the draft and said yes.
   finding, not a workspace.
 - Punish the reader for a block they did not cause. No ultimatum — the consequence, the
   reason, the fix, the route.
-- Add a second subject to a message because it is convenient. "Separately: …" is how a
-  clear message becomes a list.
+- Add an unrelated favour to a message because it is convenient. "Separately: …" is how a
+  clear message becomes a list. Steps of the same problem are not a second subject.
 - Record a machine's facts on the board, or leave work off it because it had no card.

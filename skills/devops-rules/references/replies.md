@@ -219,9 +219,10 @@ Then, in this order, and none of it optional:
 5. **What to do if they refuse**: report it with the reason, and it becomes the operator's
    decision. Not "we will decide what this project becomes".
 
-**One message, one subject.** If the skill update matters, it gets its own message the
-day it matters — not a "separately" tacked onto a blocked-repo notice. Two subjects in one
-message means the reader acts on neither, and it reads as a list of complaints.
+**One message, one subject.** Not one sentence — one problem. A message about a blocked
+repo may contain several steps, because a stale skill, a missing scope and a proxy are all
+part of the same block. What it must not contain is an unrelated favour: "separately, tidy
+up your configs" belongs in its own message on the day it matters.
 
 **No sulking.** "We will decide what this project becomes", "someone whose session
 reaches the board", "I will tell you whether it can wait" — that is a person reacting,

@@ -24,6 +24,9 @@ him fix it. That is your job, and nobody else is positioned to do it.
 
 **The order. Do not skip a step.**
 
+0. **Is his skill current?** An old skill is the most common cause of a session doing the
+   wrong thing and the only one he can fix alone. Give him the URL to the file, and tell
+   him to read the `version:` line and update if it differs. Never state a number.
 1. **Can you do it yourself?** One command. It tells you whether the thing is broken or
    his access is.
 2. **Name what he is missing**, in the exact words of the tool: the scope, the endpoint,
