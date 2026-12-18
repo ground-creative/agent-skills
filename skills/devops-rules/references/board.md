@@ -140,6 +140,10 @@ a repository exists.
 - **A draft of finished work still carries a status** — the state it reached:
   `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
   was decided and not built. What it never carries is `In progress`.
+- **One draft per project is the project record** — title `[devops record] <project>`,
+  `Paused`, assigned to you, body is the checklist and the answers. Read it before
+  judging a card; it is what says what the project is about and where it is at.
+  [project-record.md](project-record.md)
 
 ## Finding the board
 

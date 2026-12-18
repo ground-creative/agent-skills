@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-   version: 3.40.7
+   version: 3.40.8
 ---
 
 # Devops rules
@@ -92,8 +92,9 @@ The writes that skip this: none. Not a status you think is obvious, not a typo f
 How every repo job starts. Missing files are **yours to add**
 ([repository](references/standards/repo.md)), not the operator's.
 
-1. **Open the project record** — `<webhosting>/records/<domain>.md: what is known,
-   asked, open ([project-record](references/project-record.md)). None yet: create it.
+1. **Open the project record** — the board draft titled `[devops record] <project>`:
+   what is known, asked, open ([project-record](references/project-record.md)). None
+   yet: create it.
 2. **Look at the files** — `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, `docs/GUIDELINES.md`.
 3. **Which pattern?** A site takes [site](references/standards/site.md). No standard
    here matches the project (an app, a service, another language): say which is
@@ -219,7 +220,7 @@ reload what serves it — true regardless. "I made a timer today" happened, so i
 
 ## Facts live on the machine
 
-Five files, each with one job. This is what the skill means by the right place.
+Four files, each with one job. This is what the skill means by the right place.
 
 | What it is | Where |
 | --- | --- |
@@ -227,7 +228,6 @@ Five files, each with one job. This is what the skill means by the right place.
 | How to do one job on it | the stack's own doc, beside it |
 | What was decided, and why | **Decisions** in the same `AGENTS.md`, dated, newest first |
 | What the machine looked like on a date | `<dir>/routine/<date>.md`, one file per check |
-| What state a project is in — asked, checked, open | `<webhosting>/records/<domain>.md` — [project-record](references/project-record.md) |
 
 - **One host, one document; a second machine gets its own. One file per routine check,
   named by date** — written once, never edited.

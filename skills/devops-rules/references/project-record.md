@@ -1,70 +1,79 @@
-# The project record — what state a site is in
+# The project record — one card per project
 
-One file per project, on the machine, edited in place. It is how you resume a project
-in seconds without reading the board: the board says who owes what today, and cards
-are closed and statuses change. This says where the project stands.
+What state a project is in: what is known, what was asked and what the answer was,
+what was checked and when, what is next. The board says whose turn it is today and
+cards close; this card does not move and holds the state.
 
-## Where it lives
+It lives on the board as a **draft item** — no issue, no repository file, nothing the
+developer has to trip over.
 
-Next to the other per-site facts on the host — not in the board, not in a card, not
-in the chat, and not inside the site's own checkout (that is a git repository; a file
-you put there is a change the developer did not ask for).
+## Finding it, creating it
 
-```
-<webhosting>/records/<domain>.md        e.g. /srv/containers/webhosting/records/sign2log.com.md
-```
+The title is the key: **`[devops record] <project>`** — e.g. `[devops record] sign2log.com`.
 
-One file per project, not one per day. Newest entry on top, the checklist above the
-entries. Edit it as things change — the checklist is the current state, the entries
-are the history.
+1. List the board items of the project and look for the title beginning `[devops record]`.
+2. Found → read the body. It is the whole record.
+3. Not found → create it:
 
-## The checklist — the same one every time
+| Field | Value |
+| --- | --- |
+| Title | `[devops record] <project>` |
+| Project | the project's value |
+| Status | `Paused` — nobody's turn; it is a record, not work |
+| Assignee | you |
 
-The items are fixed so two checks compare. Each holds an answer, its date, and where
-the question was asked (card number) when a person gave it.
-
-| # | Item | What it holds |
-| --- | --- | --- |
-| 1 | What it is | one paragraph; repository; board URL and `Project` value; branches (`dev`, `main`) |
-| 2 | Business facts | what the business offers, prices, FAQ, chat assistant, forms and their recipients — asked on card N on date; the answers here |
-| 3 | Personal data | which law, controller, legal basis, retention, visitor rights — [privacy.md](privacy.md) |
-| 4 | Live | URL, what serves it (vhost, container, docroot), the commit deployed, data path, backup |
-| 5 | Routes and languages | every route and every locale, checked 200 on a date |
-| 6 | Forms | each form: works end to end, where the submission lands, captcha (present? type? fails closed?), rate limit, notification |
-| 7 | Repo state | guidelines on the standard, checks pass, open PRs, the last live probe and its date |
-| 8 | Open | what is still unknown, asked and not answered, or blocked |
-
-## The entry
-
-One dated entry per check, newest first — what was looked at, what it returned, what
-it left open. Three or four lines, not an essay.
+Body: the checklist below, first line saying what the card is.
 
 ```markdown
-## 2026-12-18 — first record
+devops record — devops only. Not the standard, not tasks; tasks are cards.
 
-- **Routes:** /, /th, /zh, /ja, /ru, /admin — 200; /sitemap.xml 404 (PR #7 not merged).
-- **Forms:** one lead form POST /lead — submits, rate limit 5/hour returns 429, CSRF enforced. No captcha.
-- **Captcha:** none on the site.
-- **Asked on card #9:** business facts (offers, prices, FAQ, chat, forms) — waiting.
-- **Open:** guidelines replaced by the standard; developer's card #9 to bring code in line.
+## Checklist
+...
+## Next
+...
+## Notes
+...
 ```
 
-## When to write it
+## The checklist — overwrite each row in place
 
-- The first time you look at a project — create the record with the checklist and
-  what is known.
-- After any check: the live probe, a form test, a deploy, a review.
-- When a question is answered — the answer goes in the item, the card number beside
-  it.
-- When something changes state: the commit deployed, the checks passing, a form
-  fixed.
+| Item | What it holds |
+| --- | --- |
+| What it is | one line; repository; board URL and `Project`; `dev` → `main` |
+| Business facts | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers |
+| Personal data | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md)) |
+| Live | URL; what serves it; deployed commit; data path; backup |
+| Routes and languages | every route and locale, last checked date and result |
+| Forms | each form: works end to end; where the submission lands; captcha — present? type? fails closed?; rate limit; notification |
+| Mail / DNS | sender, SPF, DMARC, MX — a notification that gets quarantined is a product bug invisible in the code |
+| Accounts | admin or back-office users, who holds them |
+| Repo | guidelines on the standard, checks pass or fail, open PRs — checked date |
+| Open | what is next, what is waited on, what is blocked |
 
-## When to read it
+The **answers are the point**: a price, an FAQ, the name of the law, the controller —
+none of it is in git or in a card's status. The answer goes in the row with the card
+number and the date it came back on.
 
-Before anything about that project: the answer to "where is this?", "did we ask
-about the captcha?", "what did the operator say the prices are?" is in the file, and
-looking at it costs one `cat`.
+**Next** — the one thing to do now, and what is being waited on.
+**Notes** — what cost an hour to find and would cost it again.
 
-The routine check (`routine-check.md`) is the machine as a whole and is dated; a
-missing item in this record is not an error if nothing has ever asked for it — it is
-an open question to put on the next card.
+## Does not go in
+
+- Commit hashes, diffs, what changed in the code — `git log` has it. Only the
+  deployed commit as the *Live* row.
+- Card statuses and who owes what — the board has it.
+- A dated diary — overwrite the row; the *Checked* date is the history.
+- Host facts — paths, ports, how the machine is built: the host's `AGENTS.md`.
+- Anything written about the developer — the card sits on the board he reads.
+
+## When you touch it
+
+- First look at a project — find the record, or create it.
+- After a check (routes, form, deploy, review) — update the row and its date.
+- When an answer comes back — the answer into the row, with card number and date.
+- Before anything about the project — read it first.
+
+Editing the record is devops's own maintenance on a card nobody else holds: it is
+written directly. Every other board write is shown to the operator first.
+
+The developer does not edit or move it: a draft at `Paused` is not his.
