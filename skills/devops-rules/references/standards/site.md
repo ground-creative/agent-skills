@@ -8,8 +8,7 @@ This file is the one home of the rules for every server-rendered site. A reposit
 rewritten.
 
 Typical stack: HTML templates rendered on the server, PHP 8 for request handling and
-data, CSS compiled to one stylesheet, JavaScript only where it earns its keep. Other
-stacks follow their own equivalent of these rules.
+data, CSS compiled to one stylesheet, JavaScript only where it earns its keep.
 
 ## Structure
 
