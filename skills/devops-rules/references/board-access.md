@@ -61,24 +61,44 @@ In this order. A step is skipped only if it does not apply.
 The subject is **his problem, in his terms** — he cannot reach the board. Not "this card
 is blocked": he cannot see the card, so that names a thing he cannot look at.
 
+**Write it as a procedure, not as observations.** You know from this session that his
+skill is old, that his token has no scopes, that a proxy refuses him. A message that
+states those as facts is only true today and only for him — a fresh session reading the
+same words would be inventing. State the condition and the check instead, so the message
+is still correct in a month, for a different agent, on a different machine.
+
 ```
-**The repo is frozen. Nothing merges, nothing deploys, nothing moves until your
-session can reach the board.**
+**This repository is frozen. Without board access no work moves forward — this has
+to be fixed before anything else.**
 
 <why nothing else works — the status is the handover>
-<the error, in its own words>
-<whose change fixes it>
-<the exact text to carry to that person>
-<what to do if they refuse>
+
+**Follow the procedure to fix it.**
+
+**1. Check your skill version.** Open <URL> and read the `version:` line. If yours
+differs, save it over your copy and re-read it.
+
+**2. Fix the board access.** Follow `references/setup.md` in your own skill — the token
+block and the scopes. Do it with your operator; the token is theirs to issue. If a valid
+token still fails, the block is in the environment, not the token, and that is also
+theirs.
+
+**Report back:** what `gh auth status` prints, and whether a status write succeeded.
 ```
+
+| Write | Not |
+| --- | --- |
+| "Check your skill version against this URL" | "You are running an older one" |
+| "If a valid token still fails, the block is the environment" | "Your proxy is refusing you" |
+| "Follow `references/setup.md`" | "Run the token block, it needs repo, project, notifications" |
+| "Report what `gh auth status` prints" | "Post the version back" — when he can act alone |
 
 - **Say the consequence in total terms.** "The status will lag" is too small to produce
   action. The repository stops.
 - **Give the reason, not the rule.** Why a status is required, in one or two sentences.
 - **Give a paste-ready block** for whoever owns the fix. He should not have to rewrite
   your diagnosis.
-- **Say what does not happen meanwhile**, once. Then ask for the one thing that tells you
-  the block cleared.
+- **Ask only for what you need.** If his answer changes nothing you do next, do not ask.
 - **No ultimatum, no sigh.** The stronger the consequence, the plainer the sentence.
 
 ## Meanwhile

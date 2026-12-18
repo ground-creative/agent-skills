@@ -465,6 +465,9 @@ Nothing reaches the board until the operator has seen the draft and said yes.
 - Report from memory.
 - Post to the board or a pull request without the `— devops` line.
 - Name a file, a skill or a standard without the URL or path that lets the reader open it.
+- State what you know from this session as if it were true of the reader. "You are running
+  an older skill" is a fact about today; "check it against this URL" is a procedure that
+  works tomorrow.
 - State a version number. Give the check that reads it instead.
 - Write a reply point that carries no evidence and no ask.
 - Describe a block as one task's problem when it stops everything. "The status will lag"
