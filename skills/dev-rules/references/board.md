@@ -184,10 +184,15 @@ session, before the first change.
 - Whether a change needs a card is decided by one list, the one in *Work flow*
   step 2 of [SKILL.md](../SKILL.md). It is not repeated here.
 
-- Ask the Operator, one question at a time, in plain words:
+- Ask the Operator, in plain words, and **all the questions in one message** as a
+  numbered list — never one drip per message:
   - Change: what is needed?
   - Fix: what is broken, what should it do instead?
   - Why: what should it do for them?
+  - Business content: what the business does and offers, its prices, the FAQ and
+    the answers, what a chat assistant may say, which forms exist and where each
+    one goes. The repo cannot answer these; the Operator can. Ask for every one
+    you need in the same message as the rest.
   - Anything unclear.
 - Do not ask the Operator about a technology, structure, file, library, data store,
   hosting choice, or who decides one. Read the repository and code, decide

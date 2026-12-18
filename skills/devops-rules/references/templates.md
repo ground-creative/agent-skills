@@ -43,6 +43,13 @@ uses — one board, one shape.
   technical section, always.
 - **Questions**: numbered, and only when there are any. No section and no "none" line
   when the task raises none.
+- **The business questions are yours to ask, in one list.** Anything the site needs
+  that the repo cannot answer — what the business does and offers, what the prices
+  are, the FAQ and the answers, what a chat assistant is allowed to say, which forms
+  exist and where each one goes — is the operator's to supply. Put every one of them
+  on the card as numbered questions in the same post: the developer asks his
+  operator, not you. Do not drip one per message and do not wait for the answers
+  before saying the rest.
 - **The status says whose turn it is** — do not write a status footer in the body.
 
 ## A reply to the developer's report

@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.5.1
+  version: 3.5.2
 ---
 
 # Developer role and workflow
@@ -60,11 +60,15 @@ metadata:
 
 ## What you ask the Operator (non-tech only)
 
-One question at a time, in plain words:
+In plain words, and **all at once in one numbered list** — never one drip per message:
 
 - **Change**: what is needed?
 - **Fix**: what is broken, and what should it do instead?
 - **Why**: what should it do for them?
+- **Business content**: what the business does and offers, the prices, the FAQ and
+  its answers, what a chat assistant may say, which forms exist and where each one
+  goes. The repo cannot answer these; the Operator can. Ask for every one you need
+  in the same message as the rest.
 
 **Never ask the Operator** a technical question (technology, structure, file, library, data store, hosting choice, or who decides one). Read the repository and code, decide the technical side yourself, write your proposal on the card.
 

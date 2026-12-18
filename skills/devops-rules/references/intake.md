@@ -172,8 +172,8 @@ read it back                          # the field and the status landed
   what must exist on day one.
 - **"What are your colours and fonts?"** — real, but not at intake. Ask once the shape
   is settled and there is something to look at.
-- Ten questions in one message — the operator answers the easy three and the hard ones
-  get lost.
+- **A question the operator cannot answer from what they know** — the technical ones.
+  The business ones are theirs to answer, all of them in one numbered list.
 
 ## What to record, in one place
 

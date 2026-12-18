@@ -88,34 +88,40 @@ stacks follow their own equivalent of these rules.
 15. **Shared content has one home.** A block used on two pages is read from one
     source, never copied between them.
 
+16. **The business content is the owner's, never invented.** What the business does,
+    what it charges, the FAQ answers, what a chat assistant may say, which forms a
+    visitor can send and where they go — that is supplied by the operator, not
+    guessed. Missing facts go on the card as one list of questions. Every offer the
+    site states is real and every form works end to end.
+
 ## Discoverability and performance
 
-16. **SEO.** Per-page title, description, canonical and `hreflang`, plus favicon,
+17. **SEO.** Per-page title, description, canonical and `hreflang`, plus favicon,
     Open Graph and structured data; a sitemap of canonical indexable pages with
     accurate `lastmod`; generated `robots.txt`; staging that is access-protected
     rather than relying on `robots.txt`; 301s when URLs change; no broken internal
     links.
-17. **Performance.** Modern image formats with explicit dimensions, lazy below the
+18. **Performance.** Modern image formats with explicit dimensions, lazy below the
     fold and never the hero, subset local fonts, minified and cache-busted assets with
     long cache headers, a page-weight budget and Core Web Vitals targets, tested on a
     mobile viewport.
-18. **Ship less.** No framework, library, tracker or third-party service without a
+19. **Ship less.** No framework, library, tracker or third-party service without a
     documented purpose; weigh performance, privacy and security; minimize external
     requests.
 
 ## Accessibility and privacy
 
-19. **Accessibility to WCAG 2.2 AA.** Heading hierarchy, visible focus, no keyboard
+20. **Accessibility to WCAG 2.2 AA.** Heading hierarchy, visible focus, no keyboard
     traps, contrast, labelled fields, meaningful link text, adequate touch targets, no
     horizontal scrolling, zoom-safe; tested with a real keyboard and a screen reader.
-20. **Privacy and logging.** Collect only what the stated purpose needs; the privacy
+21. **Privacy and logging.** Collect only what the stated purpose needs; the privacy
     page states retention and deletion; application logs redact unnecessary personal
     data — the web server's own access logs are the accepted place for client
     addresses; marketing consent separate and never preselected.
 
 ## Data
 
-21. **A database only when needed.** Prepared statements, never string-concatenated
+22. **A database only when needed.** Prepared statements, never string-concatenated
     SQL; least-privilege accounts; credentials outside the served root and outside the
     repository.
 
