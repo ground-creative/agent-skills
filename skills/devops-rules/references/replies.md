@@ -57,8 +57,8 @@ summarise the conversation, do not explain why the work mattered.
 nothing he can act on. Say the work passes its checks; keep the numbers in the report.
 
 **No host facts.** Paths, vhosts, timers, backups and container names are invisible to
-him and irrelevant to the change. They go in the host document, or in the report to
-the operator.
+him and irrelevant to the change. They belong in the appropriate environment record; the
+operator receives only the relevant result in the report.
 
 **No open items that are not his.** "Operator confirmation outstanding", "backups
 parked", "content still needed" — none of that is his to fix, and putting it on his

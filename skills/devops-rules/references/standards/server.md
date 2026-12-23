@@ -1,23 +1,24 @@
 # The server pattern
 
 How a machine that runs projects is set up and kept. Independent of what runs on it:
-containers, bare services or both. This is the rule; the machine's own document says
+containers, bare services or both. This is the rule; the machine's environment record says
 which paths and commands apply there.
 
 ## The machine has a map
 
-Every host carries a document saying what runs where, how to reach it, how to
-validate and reload safely, which paths must not be edited, and what the known quirks
-are. If it does not exist, that is the first task — not a later one. A host nobody
-documented is a host nobody can hand over.
+Every host has `[devops environment] host:<host-id>` when shared, or the dedicated project's
+`[devops environment] <project>` record. It says what runs where, how to reach it, validate
+and reload safely, which paths must not be edited, and the known quirks. Create and maintain
+it through [../environment-record.md](../environment-record.md). A host nobody documented is
+a host nobody can hand over.
 
 ## Access and privilege
 
 - Day-to-day work happens as an unprivileged user. Root is for the operations that
   need it, not for exploring.
 - Know which groups grant power beyond their name. Membership of the container
-  runtime group is root-equivalent on most hosts; treat it as such and say so in the
-  map.
+  runtime group is root-equivalent on most hosts; treat it as such and record it in the
+  environment record.
 - Prefer a mechanism that does not need a password for the small, repeated operations
   the role actually performs, and keep interactive elevation for the destructive ones.
 - Every service that touches the network runs as a user that can only do its job.
@@ -110,9 +111,9 @@ certificate nobody can renew.
 
 ## What is not to be edited
 
-The map names them: the container runtime's database, certificate stores, private
-keys and the data directories of stateful services. Metadata inspection is fine; secret
-contents follow [../secrets.md](../secrets.md), including explicit authorization and
+The environment record names them: the container runtime's database, certificate stores,
+private keys and the data directories of stateful services. Metadata inspection is fine;
+secret contents follow [../secrets.md](../secrets.md), including explicit authorization and
 non-disclosure. Writing is how a host is lost.
 
 ## Things that grow, and what to do about them
@@ -154,15 +155,15 @@ Not a wall of theory — the things that are specific to a host like this:
 - **Logs do not contain secrets or customer data**; if they do, that is a defect with
   a fix, not a note.
 
-## The host document is a living thing
+## The environment record is a living thing
 
-The map of a machine is accurate on the day it is written and rots from then on.
+A machine's environment record is accurate on the day it is reviewed and rots from then on.
 
-- Every change to the host updates it in the same change: a new service, a moved
-  path, a new certificate, a changed port, a new scheduled job, a quirk discovered the
-  hard way.
-- The document names its own last-reviewed date. A map with no date is a guess.
-- A host with no map has no handover and no second operator.
+- Every standing change updates it in the same session: a new service, moved path,
+  certificate, changed port, new scheduled job or durable quirk. Approval and read-back
+  follow [../environment-record.md](../environment-record.md).
+- It names its last-reviewed date; dated observations are separate routine records.
+- A host without an environment record has no handover and no second operator.
 
 ## Standing up the same pattern elsewhere
 
@@ -177,16 +178,17 @@ second host, the shape is the same and only the names change:
    the document root as the only served path.
 4. Configuration files per site or per service, validated before every reload.
 5. One place for logs, rotated; one place for backups, off the host.
-6. Credentials and certificates as files on the host, never in an image.
-7. A host document from day one, written during setup, not after.
+6. Credentials through the approved deployment/secret mechanism, never baked into images;
+   encrypted host files only as the documented fallback.
+7. A host environment record from day one, created during setup, not after.
 
 What does not transfer: paths, container names, ports, and the quirks. Those go in
-the new host's document.
+the new host's environment record.
 
 ## The routine check
 
 A checklist is only useful if it is the same one every time and its last result is
-visible. Keep it in one place, with a date:
+visible. Keep dated observations in [../routine-check.md](../routine-check.md), with:
 
 - Space: free on the disk, biggest directories, inode usage.
 - Growth: the oldest log, the biggest log, the backup directory's size and age.

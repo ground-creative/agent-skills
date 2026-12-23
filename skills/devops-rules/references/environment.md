@@ -1,92 +1,84 @@
-# The environment document
+# Environment access and identity
 
-Use before touching anything, and whenever something about a machine surprises you.
+Use before any environment operation, and whenever the machine or connection surprises you.
+The full record schema and its board lifecycle are in
+[environment-record.md](environment-record.md). SSH setup is in [setup.md](setup.md).
 
-Every environment carries one document saying what it is and how to work on it. It is
-the first thing you read and the first thing you update. Local laptop, build box,
-staging, production, a device on a bench — each one has its own.
+## Read the runbook, then identify the runner
 
-## Find it, in this order
+1. Read repository `AGENTS.md` for the project declaration. On a board-backed project, find
+   `[devops environment] <project>` and any linked `[devops environment] host:<host-id>`.
+   On a boardless project, resolve the declared approved environment runbook, work-record and
+   observation locations. If absent, ask once and write those references before operating.
+2. Distinguish the **agent session**, the **command runner** executing your tools, and the
+   **requested target environment**. An editor workspace, local checkout or remote directory
+   does not establish any of them.
+3. Identify the runner using non-secret evidence: `hostname`, `id -un`, OS, container markers
+   and its stable identity file. Never dump processes, configuration or environment variables.
+4. Compare the runner and target. State whether work is local or requires SSH, a pipeline or
+   an authenticated host agent. Verify remote identity, account and host key before acting.
+5. If the record, identity, host key, account or permission is missing or contradictory, stop
+   ordinary work and ask once. Never guess from a hostname, repository name, directory or
+   memory. **New-host exception:** before a record/identity exists, only the bounded authorized
+   first-contact procedure in [setup.md](setup.md) may perform host enrollment, non-secret
+   identity discovery and identity-file creation. Reconnect, verify identity and create the
+   environment record before ordinary operations.
 
-1. **`AGENTS.md`** at the root of the working tree or the host's config directory. This
-   is the usual name, and it is the agent's file.
-2. **`CLAUDE.md`, `.github/copilot-instructions.md`, `README.md`** at the root, if there
-   is no `AGENTS.md`. A repo may use one of these as its machine-or-project note.
-3. **The operator's answer.** Nothing found: ask once — "where is the document for this
-   machine: what runs here, how to reload it, what must not be edited?" Do not guess from
-   what you remember of another machine.
-
-One document per environment. A repository's own README describes the code; the
-environment document describes the machine the code runs on. Two machines, two
-documents, never one shared file with sections for each.
+The identity file is only a machine marker: `~/.config/agent-ops/identity` for a single-user
+local machine, `/etc/agent-ops/identity` for a remote/shared host. It contains a stable
+`host_id`, no credentials and no environment details. Devops provisions it with approval
+during intake, records it in the environment record and verifies it at each connection.
 
 ## What it must contain
 
 Anything missing is the first thing you write, before the task you were given.
 
-| Section                                                                | Because                                               |
-| ---------------------------------------------------------------------- | ----------------------------------------------------- |
-| What this machine is — provider, OS, purpose                           | so a stranger knows whether they are on the right box |
-| What runs here — services, containers, processes, ports                | the map                                               |
-| How to reach it and how to act on it — the command prefix, the account | saves an hour of guessing per session                 |
-| How to validate and reload — the exact commands                        | the difference between a change and an outage         |
-| Where the data is                                                      | what a backup must cover, and what a delete destroys  |
-| What schedules exist, when they last ran, when they are next due       | the only answer to "is it alive"                      |
-| What must not be edited                                                | the files whose loss is not a git checkout away       |
-| Known quirks                                                           | the things that cost somebody a day                   |
-| What was decided, and why                                              | so it is not re-decided next month                    |
-| The date it was last reviewed                                          | a map with no date is a guess                         |
+| Section                                                                | Because                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------- |
+| What this machine is — provider, OS, purpose                           | so a stranger knows whether they are on the right box         |
+| What runs here — services, containers, processes, ports                | the map                                                       |
+| How to reach it and how to act on it — the command prefix, the account | saves an hour of guessing per session                         |
+| How to validate and reload — the exact commands                        | the difference between a change and an outage                 |
+| Where the data is                                                      | what a backup must cover, and what a delete destroys          |
+| What schedules exist, expected cadence and owner                       | defines what should run; observations live in routine records |
+| What must not be edited                                                | the files whose loss is not a git checkout away               |
+| Known quirks                                                           | the things that cost somebody a day                           |
+| What was decided, and why                                              | so it is not re-decided next month                            |
+| The date it was last reviewed                                          | a map with no date is a guess                                 |
 
 ## Local environments count
 
-A developer's machine, a build box, a test device — they are environments too, and they
-fail differently: a different runtime version, an extension nobody installed, a path that
-only exists on one laptop.
+A developer's machine, build box or test device is an environment too. The project record
+names whether a local checkout, preview or tools are available. Local checks never prove
+production behavior and never inherit production data or credentials.
 
-- **A local environment gets the same document**, shorter: what is installed, which
-  versions, how to run the checks, how to reach the shared services, and which of the
-  project's assumptions are not true there.
-- **Never assume the local machine resembles production.** "It works on my machine" is
-  a statement about the local document, not the code.
-- **When a local environment is the only one**, say so plainly. A check that only ever
-  ran locally has not been run where it matters.
+If staging is absent, record `none`; use a local preview or an explicitly authorized isolated
+shared-host preview. Separate configuration, runtime identity, data and credentials are
+required. Production is not the default staging substitute.
 
 ## Recognising what you are on
 
-Before the document is found — or when there is none — read the machine from what it
-tells you. This is not the document; it is how you know which document to look for.
+Hostname, OS, current account, container markers and the stable identity file are supporting
+evidence. A hostname can change or collide; a container hostname identifies a container, not
+its host. A git remote identifies source, not the deployed target. A proxy or certificate
+suggests a role but does not prove it.
 
-| Evidence                                                           | What it means                                                              |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| `/.dockerenv`, a container hostname, `cgroup` naming docker or k8s | you are inside a container, not on the host. The host has its own document |
-| `docker ps` returns services you did not start                     | a host running others' work — read before touching anything                |
-| `systemctl` exists and has units                                   | a long-lived server, likely production if it has a proxy and certificates  |
-| no `systemctl`, a laptop hostname, a desktop environment           | somebody's workstation; production facts do not apply                      |
-| the tree is a git checkout with a remote                           | the code came from somewhere, and that somewhere is authoritative          |
-| the tree has no `.git`                                             | the code was copied, and this copy is the only one — say so before editing |
-| a `Makefile`, `package.json`, `composer.json`, `requirements.txt`  | the project's own commands exist; use them, not your habits                |
-| `/etc/nginx`, `/etc/apache2`, a proxy on 80/443                    | something routes traffic here; find out what before deploying              |
-| certificates with dates                                            | something renews them, or nobody does. Find which, and when                |
+Stable host identity, authenticated access and the selected environment record must agree
+before work proceeds. Report the runner, target and connection, for example:
 
-Two questions the evidence must answer before any work:
-
-1. **Is this the machine the work runs on, or a copy of it?** Acting on a copy and
-   reporting it as done is the most expensive mistake available.
-2. **Who else is on here?** A shared machine means every change has a second audience.
-
-State which it is, once, at the start. "This is a container on a shared host; the host
-document is elsewhere" prevents an hour of editing the wrong layer.
+```text
+Runner: local container on laptop-1. Target: staging-vps-1 / project staging.
+Connection: ssh deploy@staging-vps-1. Identity verified: yes.
+```
 
 ## When it does not exist
 
-Do not proceed on assumptions. That is how a session spends an hour on the wrong host.
-
-1. **Ask the operator once**, naming what you need: "which machine is this, and where is
-   its document?"
-2. **Write the document from what you can see** — OS, running services, listening ports,
-   mounts, schedules — then show it and have it corrected.
-3. **Say it was missing.** A machine that arrived undocumented is a finding, and the
-   operator should know it was true today.
+1. Ask the operator once for the missing environment, host identity, address, URL, connection,
+   account, deployment, permissions, configuration/data, verification, recovery and access
+   owner — all in one numbered list.
+2. With approval, create the minimal `host_id` identity file and the complete environment
+   record through [environment-record.md](environment-record.md).
+3. Read both back. Missing identity or an unreadable record blocks the environment operation.
 
 ## How to write it
 
@@ -99,7 +91,7 @@ in the document.
 | What runs here               | `systemctl list-units --type=service --state=running`, or `docker ps`; process identity without command arguments |
 | Ports and what listens       | `ss -tlnp`, or the runtime's own port mapping                                                                     |
 | Mounts and where the data is | `findmnt`, then the directories that grow                                                                         |
-| Schedules                    | `systemctl list-timers`, `crontab -l`, or whatever the runtime uses, with secret values redacted before output    |
+| Schedules                    | approved redacting schedule reader or operator-supplied sanitized inventory; never raw `crontab -l` output        |
 | What must not be edited      | the files that are root-owned, or hold secrets, or are not in git                                                 |
 | Quirks                       | whatever surprised you — write it the moment it does                                                              |
 
@@ -116,34 +108,50 @@ machine is for, what is scheduled to change, what was deliberately left broken.
 
 ## How to update it
 
-**You maintain it.** Not the developer — he does not own the machine, he reads the map
-to know what he deploys to, and tells you when it is wrong.
+**Devops maintains the board environment record.** The developer does not edit it. Creation
+and substantive standing-policy changes require operator approval and read-back.
 
-The document is not written once. It changes with the machine.
+- **Same session, same change.** A moved path, opened port, new service, changed schedule or
+  newly learned standing quirk updates the record with the work.
+- **Update, do not append.** Replace stale facts and advance the reviewed date. A dated
+  routine record owns observations; a work card owns actions and verification.
+- Project records link to their shared-host record rather than copying its services, paths,
+  accounts, schedules, logs, backups or durable decisions.
+- If the record cannot be read or required standing changes cannot be saved, the environment
+  operation is incomplete. No local runbook fallback.
 
-- **Same session, same change.** The moment you move a path, open a port, add a service,
-  change a schedule or learn a quirk, the document changes too. Not "later", not "in the
-  PR description".
-- **Update, do not append.** A changed fact replaces the old line. A document with both
-  the old and the new truth is worse than no document, because it looks authoritative.
-- **The Decisions section grows, the map is corrected.** A decision is added and dated;
-  a path is replaced.
-- **Move the reviewed date** at the top. It is how a reader judges how much to trust the
-  rest.
-- **Say what changed and why in the commit** if the document is versioned. It is the one
-  file whose history someone will want.
+## Production and emergencies
+
+Production uses its reviewed pipeline/versioned deployment procedure. SSH may invoke that
+procedure or provide authorized read-only diagnostics. Direct changes require explicit
+break-glass approval, before/after evidence, verification and reconciliation into version
+control and the normal deployment path. Record the work on its card, or in the approved
+work-record location for an explicitly boardless project.
+
+A future authenticated host agent may act as a constrained executor for status, validation,
+deployment, rollback and smoke tests. It does not independently choose scope, acceptance or
+policy. Local devops retains coordination and board accountability.
+
+## Boardless projects
+
+Boardless projects have no board environment record. Before operating their environments, ask
+the operator for an explicitly approved access-controlled runbook with equivalent ownership,
+identity, access, deployment and recovery information. Never silently substitute repository
+`AGENTS.md`, a README or an arbitrary machine agent file.
 
 ## What it is not
 
-- **Not a place for the task.** Work goes on the board. The document says how the machine
-  is, not what was done to it today.
-- **Not a copy of the project's README.** Code and checks belong with the code.
-- **Not a skill.** It is true of one machine, and it is wrong everywhere else.
+- **Not a task or activity diary.** Work goes on work cards.
+- **Not a copy of repository instructions.** Code and checks belong with the code.
+- **Not a skill.** A skill holds rules for every host; the environment record holds one
+  project or shared host's facts.
 
 ## Never
 
 - Never put a machine's paths, ports or quirks into a skill. They are wrong on the next
   machine.
-- Never write the document from memory of a different machine.
-- Never let a discovered quirk stay in the conversation. It goes in the document, or it
-  is lost.
+- Never operate when runner identity, target identity, host key, account or permission is
+  unverified.
+- Never store secrets, private keys, session data or personal data in environment or identity
+  records.
+- Never let a discovered standing quirk stay only in chat or memory.

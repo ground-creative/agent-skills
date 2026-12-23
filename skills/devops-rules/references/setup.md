@@ -98,8 +98,58 @@ identify exposure locations without repeating the value and verify the replaceme
   redacted authentication state and scopes before believing the repository is gone.
 - **`Permission denied (publickey)`** — the key is not the one the remote expects.
   Confirm which key the tree is configured to use before generating a new one.
-- **A runtime refusing your commands** — privilege, not authentication. Find out
-  which account and group the operation needs; a host document should say.
+- **A runtime refusing your commands** — privilege, not authentication. Read the
+  environment record for the authorized account and operation; do not improvise elevation.
+
+## Remote-host SSH and identity
+
+Git hosting authentication is not runtime access. For an existing environment, read its
+[environment record](environment-record.md) for host ID, address, account, allowed operations
+and host-verification policy before connecting.
+
+1. **Use existing authorized access first.** Check local agent/credential availability through
+   a non-disclosing check. Do not generate another key merely because one is not visible.
+2. **If a dedicated key is needed, obtain operator approval.** Create it locally with
+   `ssh-keygen -t ed25519`, protect it with the system credential manager/SSH agent and give
+   the operator only the `.pub` public key. Never display or transmit the private key.
+3. **Authorize only the documented remote account.** The remote administrator installs the
+   public key for that account with least privilege: read-only diagnostics or the named
+   deployment procedure, not unrestricted root by default. Record owner, purpose and rotation
+   procedure in the environment record, never key material.
+4. **Verify the host before authentication.** Use its configured known-hosts entry or SSH CA.
+   If unknown or changed, stop and have the operator verify its fingerprint independently.
+   Never use `StrictHostKeyChecking=no` or blindly accept a new key.
+5. **Enroll or rotate trust explicitly.** After independent verification, the operator or
+   approved local trust procedure writes that verified host key/CA into the user's known-hosts
+   or SSH configuration. For rotation, preserve the old entry until the replacement connection
+   verifies, then remove the obsolete entry with approval. Reconnect and repeat identity checks.
+6. **Connect using the documented address/account and agent.** Confirm remote account and the
+   identity file (`/etc/agent-ops/identity`; local equivalent `~/.config/agent-ops/identity`)
+   with only its expected `host_id`. A mismatch stops ordinary work.
+7. **Test only the permitted operation** and return redacted results. A successful connection
+   does not prove permission to deploy, edit configuration or access another project's data.
+
+### First contact, before an environment record exists
+
+This is a bounded intake exception, not permission to operate the host:
+
+1. Obtain the operator's approval for first contact, the intended address/account, independent
+   host-fingerprint verification and non-secret discovery only.
+2. Establish verified host trust and authorized access as above. Run only `hostname`, `id -un`,
+   OS/container identification and an identity-file presence check; no services, configuration,
+   processes, data or environment dumps.
+3. Ask the operator to confirm the machine and stable `host_id`. With approval, the host
+   administrator creates `/etc/agent-ops/identity` (or the single-user local equivalent),
+   owned by that administrator and not writable by deployment accounts. It contains only
+   `host_id`, no secrets or environment details.
+4. Read it back, disconnect and reconnect through the verified trust path. Confirm account and
+   `host_id` again.
+5. Draft the complete environment record from sanitized evidence and operator answers, obtain
+   approval and read it back. Only then perform ordinary environment operations.
+
+The identity file is provisioned during this bootstrap; it is not a prerequisite for the
+initial non-secret discovery connection. If any bootstrap verification fails, stop without
+operating or creating a partial runbook.
 
 ## Never
 
@@ -111,3 +161,5 @@ identify exposure locations without repeating the value and verify the replaceme
   stopping the other.
 - Do not store anything sensitive in shell history, in a repository, or in a command
   line you will paste somewhere.
+- Do not disable host-key checking, use an undocumented account or assume an SSH connection
+  proves the target environment.

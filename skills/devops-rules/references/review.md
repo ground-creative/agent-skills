@@ -43,6 +43,10 @@ The description is what the developer believes they did. The diff is what they d
 
 ## Verify behaviour where it will run
 
+Before accessing a preview or running environment, complete
+[environment identity and access](environment.md). Use the selected project's environment
+record; code-only diff review does not require a host connection.
+
 Not on a local server, not on a colleague's machine. On the thing that behaves like
 production, through the real web server, with the real configuration path.
 

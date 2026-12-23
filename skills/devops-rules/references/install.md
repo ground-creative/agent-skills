@@ -47,7 +47,8 @@ already there.
 2. Note the blast radius: what else stops if this stops.
 3. If it stores data, it is on a volume or a directory that survives a restart, and
    that directory is in the backup.
-4. Update the environment document in the same change, not later.
+4. Update the appropriate [environment record](environment-record.md) in the same change,
+   with approval and read-back; do not create a local host document.
 
 ## Things that bite
 

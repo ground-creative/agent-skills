@@ -4,10 +4,14 @@ What state a project is in: what is known, what was asked and what the answer wa
 what was checked and when, what is next. Cards close; this record persists. Its title,
 `Project` value and devops assignee remain stable; its body and status change.
 
-It lives on the board as a **draft item** — no issue, no repository file, nothing the
-developer has to trip over. Every project with a declared board has one, and every task
-on that project touches it; explicitly boardless projects and work in `Miscellaneous`
-have no record.
+It lives on the board as a **draft item** — no issue, no repository file. Every project
+with a declared board has one; explicitly boardless projects and work in `Miscellaneous`
+have no board record. It is separate from `[devops environment] <project>`.
+
+The summary is restricted to authorized devops/operators. Personal-data answers, account
+holders and infrastructure references may be sensitive even without secrets. If the board
+cannot enforce that readership, store only non-sensitive state and a reference to the approved
+access-controlled record. Never place secret values or personal data in this summary.
 
 ## Finding it, creating it
 
@@ -42,14 +46,14 @@ every task, to what the task left:
 `Production` is never the record's — it is not a deployment. A finished task sets
 `Done`; the next task sets `In progress` again, then the state it leaves.
 
-The **assignee** is always you: the record never changes hands. That is the one
-exception to "the status decides the assignee" — the record's status says the
-project's state, its assignee says the record is devops's.
+The **assignee** is always you: the record never changes hands. Durable ownership is separate
+from `Status`; a project-state change never triggers reassignment.
 
 Body: the checklist below, first line saying what the card is.
 
 ```markdown
-devops record — devops only. Not the standard, not tasks; tasks are cards.
+devops record — authorized devops/operators only. Current project state, not tasks or
+environment specifications; tasks are work cards and environments have their own record.
 
 ## Checklist
 
@@ -70,18 +74,18 @@ devops record — devops only. Not the standard, not tasks; tasks are cards.
 
 ## The checklist — overwrite each row in place
 
-| Item                 | What it holds                                                                                                                 |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| What it is           | one line; repository; board URL and `Project`; `dev` → `main`                                                                 |
-| Business facts       | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers |
-| Personal data        | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md))   |
-| Live                 | URL; what serves it; deployed commit; data path; backup                                                                       |
-| Routes and languages | every route and locale, last checked date and result                                                                          |
-| Forms                | each form: works end to end; where the submission lands; captcha — present? type? fails closed?; rate limit; notification     |
-| Mail / DNS           | sender, SPF, DMARC, MX — a notification that gets quarantined is a product bug invisible in the code                          |
-| Accounts             | admin or back-office users, who holds them                                                                                    |
-| Repo                 | guidelines on the standard, checks pass or fail, open PRs — checked date                                                      |
-| Open                 | outstanding items and blockers, without repeating the current _Next_ action                                                   |
+| Item                 | What it holds                                                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| What it is           | one line; repository; board URL and `Project`; `dev` → `main`                                                                    |
+| Business facts       | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers    |
+| Personal data        | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md))      |
+| Live                 | public URL, deployed commit and last verified result; link `[devops environment] <project>` for runtime, data and backup details |
+| Routes and languages | every route and locale, last checked date and result                                                                             |
+| Forms                | each form: works end to end; where the submission lands; captcha — present? type? fails closed?; rate limit; notification        |
+| Mail / DNS           | sender, SPF, DMARC, MX — a notification that gets quarantined is a product bug invisible in the code                             |
+| Accounts             | admin or back-office users, who holds them                                                                                       |
+| Repo                 | guidelines on the standard, checks pass or fail, open PRs — checked date                                                         |
+| Open                 | outstanding items and blockers, without repeating the current _Next_ action                                                      |
 
 The **answers are the point**: a price, an FAQ, the name of the law, the controller —
 none of it is in git or in a card's status. The answer goes in the row with the card
@@ -105,8 +109,10 @@ checklist row, not in an accumulating _Next_ history.
 - Per-card status history or turn tracking — the board has it. _Next_ names only the
   current action and wait.
 - A dated diary — overwrite the row; the _Checked_ date is the history.
-- Host facts — paths, ports, how the machine is built: the host's `AGENTS.md`.
-- Anything written about the developer — the card sits on the board he reads.
+- Environment/host facts — paths, ports, runtimes, access or machine design. Link the
+  appropriate `[devops environment]` record; do not copy its contents here.
+- Instructions to the developer or their report. This summary is for authorized
+  devops/operators; developer communication belongs on the relevant work card.
 
 ## When you touch it
 
@@ -115,9 +121,9 @@ checklist row, not in an accumulating _Next_ history.
 - When you ask for something (business facts, personal data) — replace **Next** with the
   current ask and its card number; retain its date and answer in the relevant checklist row.
 - When an answer comes back — the answer into the row, with card number and date.
-- **Every board-backed project task ends with the record updated** — the state and _Next_
-  after the task, not left from before it. A task that changed nothing in the record was
-  not recorded.
+- **When current project state changes, update the record's state and _Next_** rather than
+  leaving them from before the work. Routine work progress remains on its work card; do not
+  rewrite this record merely to prove activity.
 - Before anything about the project — read it first.
 
 Editing the record is devops's own maintenance on a card nobody else holds: it is written

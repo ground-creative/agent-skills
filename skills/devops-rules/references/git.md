@@ -8,10 +8,10 @@ flow for authoring a change.
 
 ## The branches
 
-| Branch | Who writes | What it is |
-| --- | --- | --- |
-| `dev` | developer | where work lands |
-| `main` | you | released |
+| Branch | Who writes | What it is       |
+| ------ | ---------- | ---------------- |
+| `dev`  | developer  | where work lands |
+| `main` | you        | released         |
 
 **`main` is always the default branch.** A new repository starts with both branches,
 in the same session as its first commit: `main` holds the first commit (the code that
@@ -50,7 +50,7 @@ will use it.
 ## Working while the rules are being built
 
 The rules in this skill describe the track once it exists. Some sessions are spent
-building the track — the skill, the standard, the host document — and during those
+building the track — the skill, the standard, the environment record — and during those
 the work jumps around: a fix straight on `main`, a branch abandoned, a rule rewritten
 twice in an hour.
 

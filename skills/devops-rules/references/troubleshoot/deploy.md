@@ -15,12 +15,12 @@ Those two are often different. Until you know both, every theory is a guess.
 
 Do not roll back on the first failure. Find the class:
 
-| Failure | Usually |
-|---|---|
-| one page, one locale | the change itself |
+| Failure              | Usually                                           |
+| -------------------- | ------------------------------------------------- |
+| one page, one locale | the change itself                                 |
 | every page, one site | the runtime, the configuration, or a bad artefact |
-| every site | the machine: disk, container, proxy |
-| intermittent | state — cache, a connection pool, a lock |
+| every site           | the machine: disk, container, proxy               |
+| intermittent         | state — cache, a connection pool, a lock          |
 
 Ruling out the last two first is cheap and prevents rolling back a good release.
 
@@ -57,4 +57,6 @@ The commit that is live, what you verified and how, what you rolled back and why
 what remains. Numbers belong in the report to the operator, not on the developer's
 card.
 
-The paths for the machine you deployed to are in its own document.
+The paths for the machine you deployed to are in the selected
+[environment record](../environment-record.md). Verify the command runner, target and
+connection through [environment identity](../environment.md) before acting.

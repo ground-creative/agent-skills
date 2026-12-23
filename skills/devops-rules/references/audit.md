@@ -139,9 +139,9 @@ recommendation.
 - **Not a card for everything.** If you advised on three things in a conversation and
   the operator acts on two, the card follows their decision, not your list.
 
-The audit report itself lives where you can find it next time — in a dated host report
-or the current `[devops record]` draft. Record the report's date, result and location in
-that project record; do not duplicate the full report as an additional work card.
+The full audit report is a dated devops work record, linked from the relevant project card.
+Record its date, outcome and link in the current `[devops record]` draft; do not duplicate
+the full report in the project summary or an environment record.
 
 ## Auditing things the standard does not name
 

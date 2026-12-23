@@ -4,7 +4,7 @@ The messages **devops** posts, and the cards it creates. Each shape came from a 
 message on a real card and is kept in the words that worked.
 
 The developer writes most cards; its own body shape is in `dev-rules/references/board.md`
-(*The card body*). Devops writes cards too — for a finding it raised, for a standard that
+(_The card body_). Devops writes cards too — for a finding it raised, for a standard that
 does not exist, for work the operator asked for — and when it does, the shape is the same
 one, because the board has one card shape.
 
@@ -74,7 +74,7 @@ Still open from my side:
 - **Number your answers to his numbers.** If he asked three things, there are three
   answers with the same numbers, in the same order.
 - **A bold lead-in is the answer, not a label.** `**Board status:** this cannot be done
-  in my environment` — the bold words carry the topic, the rest carries the fact.
+in my environment` — the bold words carry the topic, the rest carries the fact.
 - **Only list what you actually owe.** "Still open from my side" is a short list of
   things you are going to do — not a restatement of his items, not what is not yours.
   If you owe nothing, leave the section out.
@@ -168,39 +168,36 @@ Report back here if you need help, or when you are done.
 
 Why it is written this way: [board-access.md](board-access.md).
 
-## A host draft — work with no project
+## A host work draft — work with no project
 
-The draft is how host work is remembered. One per subject, edited as it grows.
+This draft records one operational subject, not the environment specification. One per
+subject, edited as it grows; link `[devops environment] host:<host-id>` for standing facts
+and `[devops routine]` records for observations.
 
 **Title** — what was done and why it matters, not a list of topics:
 
 ```
-[HOST] <hostname> — <what was done> (<why, or what it replaced>)
-[HOST] srv2207039 — a daily timer runs app/cron.php (stopgap until cron is in the container)
+[HOST] <host-id> — <what was done> (<why, or what it replaced>)
+[HOST] srv-1 — a daily timer runs app/cron.php (stopgap until cron is in the container)
 ```
 
-Not `<hostname> (provider, ip) — scheduling, storage, backups`. That names three
-subjects and says nothing. A title must tell a reader what they will find and why it
-is worth opening.
-
-**Body** — newest entry first, each dated, each saying the same five things:
+**Body** — newest work entry first, each dated and saying the same five things:
 
 ```markdown
-# <hostname> — environment note
+# <host-id> — operational work
 
 ## <date> — <what was done>
 
-**What changed.** <the command, the file, the service. Name them.>
+**What changed.** <the command, file or service; link the environment change>
 
-**Why.** <the decision, and what was rejected instead. "Because it was asked for"
-is not why.>
+**Why.** <the reason for this action>
 
-**Verified.** <what you ran, what it returned. Not "looks fine".>
+**Verified.** <redacted check and result>
 
-**State.** finished / designed not built / blocked on X — and what remains.
+**State.** finished / blocked on X — and what remains
 
-**Open.** <what the operator must decide, or "none".>
+**Open.** <the operator decision, only when one exists>
 ```
 
-One subject per draft. A second host, or a second unrelated subject, is a second
-draft — never appended to the first.
+Do not copy host paths, access rules, runtime maps or backup policy into this work history.
+A second host or unrelated subject gets a separate work draft.

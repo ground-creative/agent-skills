@@ -3,7 +3,9 @@
 Use when putting a known commit onto a running system, or taking it back off.
 
 Run the steps in order; each is the rollback for the next. Machine paths and commands
-belong in that machine's host document, not here.
+belong in the appropriate [environment record](environment-record.md), not here. Before
+backup, deployment or rollback, complete [environment identity and access](environment.md):
+verify the command runner, target host, account, host key and permitted operation.
 
 ## Before anything
 

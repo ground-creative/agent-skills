@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.42.0
+  version: 3.43.0
 ---
 
 # Devops rules
@@ -107,27 +107,25 @@ in the repository.
 
 ## Before any task
 
-1. **Read the environment document** — what this machine is, what runs on it, how to
-   reach and reload it, what must not be edited. Find it: `AGENTS.md` at the working tree
-   or host config root, then `CLAUDE.md` / `.github/copilot-instructions.md` /
-   `README.md`, then ask the operator once. None found: write it from what you can see,
-   show it, have it corrected. Spec: [environment](references/environment.md).
-2. **You maintain it.** Every change to the machine updates it in the same session — a
-   moved path, a new port, a new schedule, a quirk found the hard way. A local machine
-   gets one too: versions, how to run the checks, which assumptions are not true there.
-3. **Read the repository's `AGENTS.md`.** It declares the board — the URL and the
-   `Project` value — or that the project is boardless, plus the branches, the checks,
-   and what not to touch. Then `ROLES.md` for which job you have. Files missing or the
-   code off the guidelines: the procedure is _A repository in thirty seconds_ above.
-4. **No board declaration: ask once** for the board URL and `Project` value, or an
-   explicitly boardless choice. Write the answer into `AGENTS.md`. Never guess a board,
-   and never work from memory or from a notification. Boardless work uses commits and
-   operator reports, not board cards or project records.
-5. **Scan the repository before you start** — open issues, open pull requests, the last
-   commit. A standalone issue not linked to the board is a second tracker and a finding;
-   an issue backing a board item is the card. So is a pull request nothing tracks.
-   Procedure: [board](references/board.md), _Checking activity_. Do this every session,
-   before the first change.
+1. **Read repository `AGENTS.md`** for the board or boardless declaration, `Project`, branches
+   and checks; then `ROLES.md`. Missing declaration: ask once for the board URL/`Project` or
+   explicitly boardless choice and write the answer there. Boardless work uses commits and
+   operator reports.
+2. **Before any environment operation, read the approved environment runbook.** On a
+   board-backed project this is `[devops environment] <project>` plus any linked shared-host
+   record; create it through [environment-record](references/environment-record.md) when
+   absent. Boardless projects use their declared approved runbook. No local host runbook.
+3. **Before an environment operation, identify the actual command runner and target.**
+   Verify stable `host_id`, current account, connection and host key before acting. Distinguish
+   agent session, local/container runner and remote target; an open directory proves none of
+   them. Code-only review requires no host connection. Procedure:
+   [environment](references/environment.md).
+4. **Maintain the environment record.** Standing host/environment changes update it in the same
+   session with approval and read-back. Work progress belongs on the work card; dated routine
+   observations belong in their own board record.
+5. **Scan the repository before the first change** — open issues, pull requests and last commit.
+   Only an unlinked standalone issue is a second tracker; a board-backed issue is the card.
+   Procedure: [board](references/board.md), _Checking activity_.
 
 ## One project at a time
 
@@ -138,8 +136,9 @@ nothing else.
 - A card in another project is not yours to read, move, close or comment on, in this
   session.
 - **Exception:** an explicitly operator-authorized host-wide routine check may read and
-  maintain the project records for board-backed projects on that host. It does not
-  authorize unrelated cards, other hosts or boardless projects.
+  maintain the linked environment, observation and current-state records for projects on
+  that host. It does not authorize unrelated cards or other hosts. Boardless projects use
+  their declared approved runbook/work/observation locations.
 - The operator names a second project: read that repository's `AGENTS.md` first, then
   work it. Do not carry the first project's assumptions across.
 - No project named, and `AGENTS.md` does not say: ask once. Never infer one from a
@@ -150,23 +149,19 @@ one instruction becomes six repositories' worth of damage.
 
 ### The work pulls the machine in
 
-A deploy needs a schedule; the schedule needs the runtime rebuilt; the runtime is the
-host's business. That is not two projects at once — it is one task whose record spans
-more than one place, and all of it happens in the same session.
+A deploy may require a host change; it remains one task with distinct records:
 
-| The piece                                                    | Where it goes                                                              |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| What the product now does, what shipped, how it was verified | **The project's card**, as a comment                                       |
-| What you did to the machine, why, how you verified it        | **A draft in `Miscellaneous`** — unless the project card already covers it |
-| How the machine is now built — the standing design           | **The host document**                                                      |
-| What the machine looked like today                           | **The host's routine file**, `<dir>/routine/<date>.md`                     |
+| The piece                                             | Where it goes                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| What shipped or changed, why, and how it was verified | **The work card**                                            |
+| The project's standing environment and access policy  | **`[devops environment] <project>`**                         |
+| Shared services, host paths/accounts and host policy  | **`[devops environment] host:<host-id>`**                    |
+| What a routine check observed today                   | **A dated routine record in the approved observation store** |
 
-- **Never two records of the same thing.** Before writing, ask what the sentence is:
-  _what I did_ goes on the board; _how the machine works_ goes in the host document. If
-  it is both, the board gets the act and the document gets the state.
-- A machine item with no home gets written into whichever project card was open, where
-  nobody maintaining the machine will ever read it.
-- More than one record is not more than one project. You still work one project.
+Never duplicate the same fact or activity across records. Link a shared-host record rather
+than copying it into each project. Environment records are restricted to authorized devops
+and operators; no credentials or personal data. More than one record is not more than one
+project.
 
 ## Who a card is assigned to
 
@@ -193,34 +188,22 @@ The rules that keep it useful:
 - A pause is not a handover, and completion is not a reassignment.
 - A draft is assignable too, and the assignment survives conversion to an issue.
 
-## Two things, two homes
+## Facts and work have separate records
 
-A fact and a piece of work do not go in the same place.
+|                               | What it is                                                                      | Where it goes                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Standing environment fact** | host, address, account, path, service, deployment, recovery or durable decision | The appropriate `[devops environment]` board record                            |
+| **Work**                      | what you did, why, how you verified it                                          | The work card when a board is declared; otherwise commits and operator reports |
+| **Observation**               | what a routine check measured on a date                                         | A dated record in the approved board or boardless observation store            |
 
-|            | What it is                                               | Where it goes                                                                        |
-| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **A fact** | how the machine works, where things are, how to do a job | **on the machine**, in the file the skill names                                      |
-| **Work**   | what you did, why, how you verified it                   | **on the board** when a board is declared; otherwise in commits and operator reports |
+The test: _would this still be true if nobody had done anything?_ Paths, ports and reload
+procedures are standing facts. "I made a timer today" is work. Environment records contain
+sensitive infrastructure metadata and must be restricted to authorized devops/operators.
+Follow [secrets](references/secrets.md); never record credentials or personal data.
 
-The test: _would this still be true if nobody had done anything?_ Paths, ports, how to
-reload what serves it — yes, a fact. "I made a timer today" happened, so it is work.
-
-## Facts live on the machine
-
-Four files, each with one job. This is what the skill means by the right place.
-
-| What it is                                                         | Where                                                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- |
-| How to work on the machine — paths, ports, do-not-edit, procedures | the host's `AGENTS.md`                                     |
-| How to do one job on it                                            | the stack's own doc, beside it                             |
-| What was decided, and why                                          | **Decisions** in the same `AGENTS.md`, dated, newest first |
-| What the machine looked like on a date                             | `<dir>/routine/<date>.md`, one file per check              |
-
-- **One host, one document; a second machine gets its own. One file per routine check,
-  named by date** — written once, never edited.
-- **The table that answers "did it run".** Under _Scheduled work_: every recurring job,
-  last run, next due.
-- **Nothing here goes in a skill** — a skill holds rules true on every host.
+There is no mandatory host `AGENTS.md`, local host runbook or duplicate local environment
+copy. A shared machine has one `[devops environment] host:<host-id>` record. Its expected
+schedule definitions live there; dated observations do not overwrite them.
 
 ## Work lives on the board
 
@@ -278,8 +261,8 @@ has. Restate only what the reader does not have.
   operator reports instead.
 - **Never write it after the fact without saying so.** "Recorded on 17 December for
   work done on 17 December" and "recorded three weeks later" are different claims.
-- **A draft is not a diary.** One per subject, newest entry on top, edited as it
-  grows. Not one draft per day, and not a card per event.
+- **A work draft is not a diary.** One per subject, newest entry on top, edited as it grows.
+  Dated `[devops routine]` records are the exception: one immutable record per completed check.
 
 ## Task index
 
@@ -287,29 +270,30 @@ Pick the row for the job. A procedure with numbered parts can be run one part at
 time — say which part when you report, so the operator knows what was and was not
 covered.
 
-| The task is                                                                                       | Procedure                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Understand a machine I have never worked on                                                       | [environment](references/environment.md) — find it, read it, keep it true                                                                                                     |
-| Ship a reviewed change                                                                            | [deploy](references/deploy.md)                                                                                                                                                |
-| Show unreleased work first                                                                        | [preview](references/preview.md)                                                                                                                                              |
-| Review a change and decide whether to merge                                                       | [review](references/review.md)                                                                                                                                                |
-| Run the board: triage, statuses, closing                                                          | [board](references/board.md) — ours, theirs, whose turn                                                                                                                       |
-| Put a project on the board, or take it off                                                        | [board](references/board.md) — the sweep, in one session                                                                                                                      |
-| Check for standalone issues acting as a second tracker                                            | [board](references/board.md) — a finding, not a task                                                                                                                          |
-| Write a card, write a reply                                                                       | [replies](references/replies.md)                                                                                                                                              |
-| The shape to fill in — a card, a reply, sending work back, shipping, a blocked repo, a host draft | [templates](references/templates.md)                                                                                                                                          |
-| Find what does not meet the standard (pass 0 first, then 1–4)                                     | [audit](references/audit.md)                                                                                                                                                  |
-| Install or configure something on a server                                                        | [install](references/install.md)                                                                                                                                              |
-| Check the machine's health (8 groups, run one)                                                    | [routine-check](references/routine-check.md)                                                                                                                                  |
-| Git: branches, deploying, history, recovery                                                       | [git](references/git.md)                                                                                                                                                      |
-| Secret storage, redacted diagnostics, deployment, rotation or disclosure                          | [secrets](references/secrets.md)                                                                                                                                              |
-| Credentials, tokens, keys, 401/403                                                                | [setup](references/setup.md)                                                                                                                                                  |
-| A new project arrives                                                                             | [intake](references/intake.md)                                                                                                                                                |
-| What state is this project in, or resume it                                                       | [project-record](references/project-record.md)                                                                                                                                |
-| Personal data, consent, retention, jurisdictions                                                  | [privacy](references/privacy.md) — ask first, then check                                                                                                                      |
-| Write a draft recording host work                                                                 | [board](references/board.md) — format under _Work lives on the board_                                                                                                         |
-| Record how a host is built, or what was decided                                                   | the host's own `AGENTS.md`                                                                                                                                                    |
-| The standard to measure against                                                                   | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
+| The task is                                                              | Procedure                                                                                                                                                                     |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Understand an environment, connect or verify identity                    | [environment](references/environment.md)                                                                                                                                      |
+| Create or maintain the environment runbook                               | [environment-record](references/environment-record.md)                                                                                                                        |
+| Ship a reviewed change                                                   | [deploy](references/deploy.md)                                                                                                                                                |
+| Show unreleased work first                                               | [preview](references/preview.md)                                                                                                                                              |
+| Review a change and decide whether to merge                              | [review](references/review.md)                                                                                                                                                |
+| Run the board: triage, statuses, closing                                 | [board](references/board.md)                                                                                                                                                  |
+| Put a project on the board, or take it off                               | [board](references/board.md)                                                                                                                                                  |
+| Check for standalone issues acting as a second tracker                   | [board](references/board.md)                                                                                                                                                  |
+| Write a card, write a reply                                              | [replies](references/replies.md)                                                                                                                                              |
+| Card/reply shapes                                                        | [templates](references/templates.md)                                                                                                                                          |
+| Find what does not meet the standard                                     | [audit](references/audit.md)                                                                                                                                                  |
+| Install or configure something on a server                               | [install](references/install.md)                                                                                                                                              |
+| Check the machine's health (8 groups, run one)                           | [routine-check](references/routine-check.md)                                                                                                                                  |
+| Git: branches, deploying, history, recovery                              | [git](references/git.md)                                                                                                                                                      |
+| Secret storage, redacted diagnostics, deployment, rotation or disclosure | [secrets](references/secrets.md)                                                                                                                                              |
+| Credentials, SSH keys, connection setup, 401/403                         | [setup](references/setup.md)                                                                                                                                                  |
+| A new project arrives                                                    | [intake](references/intake.md)                                                                                                                                                |
+| What state is this project in, or resume it                              | [project-record](references/project-record.md)                                                                                                                                |
+| Personal data, consent, retention, jurisdictions                         | [privacy](references/privacy.md) — ask first, then check                                                                                                                      |
+| Write a draft recording host work                                        | [templates](references/templates.md)                                                                                                                                          |
+| Record standing environment/host facts or decisions                      | [environment-record](references/environment-record.md)                                                                                                                        |
+| The standard to measure against                                          | [repository](references/standards/repo.md) · [server](references/standards/server.md) · [container](references/standards/container.md) · [site](references/standards/site.md) |
 
 ## When it does not work
 
@@ -497,5 +481,5 @@ the board only after the operator has seen its complete draft and said yes.
   reason, the fix, the route.
 - Add an unrelated favour to a message because it is convenient. "Separately: …" is how a
   clear message becomes a list. Steps of the same problem are not a second subject.
-- Record a machine's facts on the board, or omit the required board record for board-backed
-  work.
+- Operate an unidentified or unauthorized environment, use a local host-runbook fallback,
+  store secrets in environment records, or omit the required work record for board-backed work.

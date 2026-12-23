@@ -125,6 +125,10 @@ Put them where they will be used, not in a chat log that dies with the session:
    the pattern.
 3. **The gaps** — anything unanswered that blocks building, as numbered questions on the
    board-backed card or to the operator for boardless work. Not a list of nice-to-haves.
+4. **The environment record** — before the first environment operation, create or read
+   `[devops environment] <project>` through [environment-record.md](environment-record.md).
+   Gather its host IDs, addresses, access and operating procedures. Boardless projects require
+   the explicitly approved equivalent runbook instead.
 
 ## Knowing when to stop asking
 
@@ -149,9 +153,9 @@ everything that depends on it. So it is verified at intake when a board was chos
 assumed:
 
 ```
-gh auth status                       # the account and the scopes
-one write: create the first card      # reads are not enough — statuses are writes
-read it back                          # the field and the status landed
+non-disclosing authentication check      # account and scopes, never a token
+one write: create the first card          # reads are not enough — statuses are writes
+read it back                              # the field and the status landed
 ```
 
 - **The write is the test.** A session can read a board and still be unable to set a

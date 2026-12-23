@@ -59,5 +59,6 @@ Read the protection rules, then say which of these it is by name:
 - Never `git clean -fdx` where the runtime data lives. It is not tracked, so it is not
   recoverable.
 
-The repository layout, the branch model and the checks for this machine are in its own
-document, not here.
+The repository layout, branch model and checks remain repository instructions. Host-specific
+connection and runtime facts are in the selected [environment record](../environment-record.md);
+verify identity before manipulating a deployed tree.

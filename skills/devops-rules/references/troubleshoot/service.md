@@ -82,5 +82,8 @@ Do not skip to the application because the application is what you know.
 - Never conclude a service is fine because a health check says so — a health check that
   does not touch the failing path passes while the service is broken.
 
-The paths, ports and container names for the machine you are on are in its own
-document. They do not belong here, and they are wrong on the next machine.
+The paths, ports and container names for the selected machine are in its
+[environment record](../environment-record.md). Verify command runner, target and connection
+through [environment identity](../environment.md) before acting.
+
+## Never again

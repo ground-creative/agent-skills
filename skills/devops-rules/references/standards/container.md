@@ -49,8 +49,8 @@ change.
 - Data lives outside the served or executable tree.
 - Permissions are arranged so the runtime user can write and a human can still read.
   A data directory only root can touch is a data directory that will be lost.
-- A volume's contents are backed up by whatever backs up the host — say which, in
-  the map.
+- A volume's contents are backed up by whatever backs up the host — name the backup
+  procedure in the appropriate project or shared-host environment record.
 
 ## Networking
 

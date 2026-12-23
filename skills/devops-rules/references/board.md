@@ -47,31 +47,41 @@ Setting a status never closes an issue.
 
 ## Read the project, every time
 
-Never work from memory or from an inbox. The query below returns every open item in
-the project with its status, assignee and last comment, which is everything a
-triage needs.
+Never work from memory or from an inbox. Return open board-backed issues and persistent
+drafts in the declared `Project`, including their status, owner, recent activity and draft
+body. Read the authenticated account through the non-disclosing check in
+[setup.md](setup.md), not raw credential output.
 
 ```bash
 gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   projectV2(number: <nr>) { items(first: 50, after: $cursor) {
     pageInfo { hasNextPage endCursor }
-    nodes {
+    nodes { id type
       fieldValues(first: 20) { nodes {
         ... on ProjectV2ItemFieldSingleSelectValue { name field {
           ... on ProjectV2SingleSelectField { name } } } } }
-      content { ... on Issue {
-        number title url state
-        assignees(first: 5) { nodes { login } }
-        comments(last: 3) { nodes { author { login } createdAt } } } }
+      content {
+        ... on Issue { number title url state updatedAt
+          assignees(first: 5) { nodes { login } }
+          comments(last: 3) { nodes { author { login } createdAt } } }
+        ... on DraftIssue { title body updatedAt
+          assignees(first: 5) { nodes { login } } }
+      }
     } } } } }' -F 'cursor=' \
-  --jq '.data.organization.projectV2.items.nodes[] | select(.content.number) |
-    {n: .content.number, title: .content.title, state: .content.state,
-     status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
-     who: ([.content.assignees.nodes[].login] | join(",")),
-     lastBy: (.content.comments.nodes | last | .author.login)}'
+  --jq '.data.organization.projectV2.items.nodes[]
+    | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>"))
+    | select(.type == "DRAFT_ISSUE" or .content.state == "OPEN")
+    | {id, type, n: .content.number, title: .content.title,
+       status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
+       who: ([.content.assignees.nodes[].login] | join(",")),
+       updated: .content.updatedAt, body: .content.body,
+       lastBy: (.content.comments.nodes | last | .author.login)}'
 ```
 
-Paginate while `hasNextPage`.
+Replace `<org>`, `<nr>` and `<project>` from repository `AGENTS.md`. Paginate with
+`endCursor` while `hasNextPage`. Drafts have no issue number or comments; read their bodies.
+Fetch only fields needed for the task when restricted infrastructure records are outside the
+current scope.
 
 ## What is going on: the two views
 
@@ -93,18 +103,16 @@ So the two questions have two answers and both belong in a report:
   status and assignee do not have to agree. The `[devops record]` remains assigned to
   devops whatever its project state.
 
-The query gives one list. The filter is a `group_by` on the assignee — `$me` is the account
-`gh auth status` names:
+Apply this grouping filter **to the already project-filtered results** from the query above.
+Supply `$me` from the non-disclosing authentication check; do not run an unscoped board query:
 
 ```bash
-  --jq '
-    [ .data.organization.projectV2.items.nodes[]
-      | {n: (.content.number // "-"), title: .content.title,
-         status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
-         who: ([.content.assignees.nodes[].login] | join(",")),
-         updated: .content.updatedAt} ]
-    | group_by(if .who | test($me) then "ours" else "theirs" end)
-    | map({view: (.[0].who | if test($me) then "ours" else "theirs" end), items: .})'
+  --arg me '<authenticated-account>' --jq '
+    [ .[]
+      | select(.who != "")
+      | {n, title, status, who, updated} ]
+    | group_by(if .who == $me then "ours" else "theirs" end)
+    | map({view: (if .[0].who == $me then "ours" else "theirs" end), items: .})'
 ```
 
 - **ours** — assigned to my account: the work I hold.
@@ -135,9 +143,12 @@ a repository exists.
 - **A draft is for work with no project.** What was done to a machine, what was
   decided, what was rejected, how it was verified. One per subject, dated body,
   newest entry first — the format is in the skill under _Work lives on the board_.
-- **A draft is not for facts that would be true anyway.** Paths, ports, the docroot
-  layout, how to reload a service — those live on the machine, in the file the skill
-  names. A draft full of them is a second, staler copy of the host document.
+- **Standing environment facts have their own persistent drafts** —
+  `[devops environment] <project>` and, for shared machines,
+  `[devops environment] host:<host-id>`. Paths, ports, docroots and reload procedures belong
+  there under the restricted-readership and approval rules in
+  [environment-record.md](environment-record.md). Do not duplicate them in work cards or
+  project summaries.
 - **A draft of finished work still carries a status** — the state it reached:
   `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
   was decided and not built. What it never carries is `In progress`.
@@ -157,8 +168,9 @@ not `ROLES.md`. A board written in two files drifts, and nobody notices until on
 them is wrong.
 
 1. **`AGENTS.md`** — read the board block. If it declares a board, use it. If it declares
-   the project boardless, skip board queries, cards and project records; use commits and
-   operator reports.
+   the project boardless, skip board queries/cards and use its durable non-secret references
+   to the approved environment runbook, work records and observation store. Environment
+   operations stop when those references are absent or unreadable.
 2. **No `AGENTS.md`, or no board declaration in it** — ask the operator once: "which
    board URL and `Project` value do these cards live in, or is this project boardless?"
    Write the answer into `AGENTS.md` so the question does not return. Do not start work
@@ -190,11 +202,17 @@ and a card sweep — done in one session, never half of it.
 
 **Off the board.**
 
-1. Close or hand over the open cards first. A card nobody will look at again is worse
+1. Close or hand over open work cards first. A card nobody will look at again is worse
    than no card.
-2. Edit `AGENTS.md`: replace the board block with "no board here" and say how work is
-   recorded instead.
-3. Say what happened to each card — closed, kept, or moved.
+2. Choose and approve the access-controlled boardless environment runbook plus its work and
+   immutable-observation stores. Migrate the project environment runbook, project summary and
+   routine history, then read them back. Do not close them as ordinary work.
+3. Edit `AGENTS.md`: replace the board block with "no board here" and durable non-secret
+   references to those approved runbook/work/observation locations. Environment operations
+   cannot continue until those references resolve.
+4. Say what happened to each work card — closed, kept or moved. Keep shared-host records used
+   by other board-backed projects shared; never move or delete them for one departing project.
+   Remove only the departing project's link after its replacement runbook is verified.
 
 Both directions are a decision the operator makes. Ask, show the edit, then do it.
 
@@ -220,34 +238,54 @@ gh issue list --repo <owner>/<repo> --state open --json number,title,author,crea
 
 ## Checking activity — the whole picture
 
-"The activity check" is not one query. A board where every status is correct can still be
-a project that has gone quiet, or one where the developer is working in the wrong place.
-Check four things, then advise.
+Start with **DevOps's own work items**, not the project summary: assigned to the authenticated
+DevOps account at `Waiting` or `In review`, plus operational work currently `In progress`.
+Read their recent comments and updates. Persistent `[devops record]`, `[devops environment]`
+and `[devops routine]` drafts are context/reference records, not automatically tasks to act on.
 
-**1. The board, with dates.** The query must return when each item last moved:
+Then read the relevant `[devops record] <project>` for its last verified state, open work and
+current next action. Its status never overrides newer card evidence. If absent, continue the
+board/repository check and create it from verified findings; absence is not inactivity.
+
+Finally check recent Developer cards, replies and relevant PR/deployment evidence in the same
+project scope. Report what requires DevOps action, what waits on someone else and what changed
+since the last check. A general "check my activity" may enumerate DevOps-owned items across
+projects, but reads only those items and the project records they explicitly reference.
+
+The detailed checks below provide dates, stale-work signals and repository reconciliation.
+
+**1. The board, with dates.** Use sibling `Issue` and `DraftIssue` fragments and filter
+explicitly on this project's `Project` value:
 
 ```bash
 gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
   projectV2(number: <nr>) { items(first: 50, after: $cursor) {
     pageInfo { hasNextPage endCursor }
-    nodes {
+    nodes { id type
       fieldValues(first: 20) { nodes {
         ... on ProjectV2ItemFieldSingleSelectValue { name field {
           ... on ProjectV2SingleSelectField { name } } } } }
-      content { ... on Issue {
-        number title url state updatedAt
-        assignees(first: 5) { nodes { login } }
-        comments(last: 1) { nodes { author { login } createdAt } } }
-        ... on DraftIssue { title updatedAt assignees(first: 5) { nodes { login } } } }
+      content {
+        ... on Issue { number title url state updatedAt
+          assignees(first: 5) { nodes { login } }
+          comments(last: 1) { nodes { author { login } createdAt } } }
+        ... on DraftIssue { title updatedAt
+          assignees(first: 5) { nodes { login } } }
+      }
     } } } } }' -F 'cursor=' \
-  --jq '.data.organization.projectV2.items.nodes[] |
-    {n: (.content.number // "-"), title: .content.title,
-     status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
-     who: ([.content.assignees.nodes[].login] | join(",")),
-     updated: .content.updatedAt,
-     lastBy: (.content.comments.nodes | last | .author.login),
-     lastAt: (.content.comments.nodes | last | .createdAt)}'
+  --jq '.data.organization.projectV2.items.nodes[]
+    | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>"))
+    | select(.type == "DRAFT_ISSUE" or .content.state == "OPEN")
+    | {n: (.content.number // "-"), title: .content.title,
+       status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
+       who: ([.content.assignees.nodes[].login] | join(",")),
+       updated: .content.updatedAt,
+       lastBy: (.content.comments.nodes | last | .author.login),
+       lastAt: (.content.comments.nodes | last | .createdAt)}'
 ```
+
+Paginate while `hasNextPage`. Replace `<org>`, `<nr>` and `<project>` from repository
+`AGENTS.md`; never infer the scope.
 
 **2. Age.** Compare `updated` and `lastAt` with **today's date — and get it, do not assume
 it.** The dates on every item came from GitHub's clock, so `now` has to come from the same

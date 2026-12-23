@@ -3,7 +3,15 @@
 Use when unreleased work has to be seen or verified before its domain moves.
 
 The rule everywhere: unreleased code runs somewhere other than the live tree, at an
-address you can hand to a person. The mechanism differs per environment; these do not:
+address you can hand to a person. Before creating, accessing or removing a preview, complete
+[environment identity and access](environment.md). Persistent preview configuration belongs
+in the project's environment record; setup/teardown progress belongs on its work card, or the
+approved work-record location for an explicitly boardless project.
+
+If no staging environment exists, record that fact. A local or explicitly authorized isolated
+shared-host preview is acceptable; production is not the default substitute.
+
+The mechanism differs per environment; these do not:
 
 ## The rules
 

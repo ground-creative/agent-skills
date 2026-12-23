@@ -8,53 +8,37 @@ Record the result where the next person will find it.
 
 ## Where the record lives
 
-The host, next to its own documentation — not in the board, not in a card, not in a
-chat. It is where the subject is, an operator with shell access can read it, and it
-survives the conversation.
+Every check produces one immutable board draft after its result is complete and approved:
 
-**One file per check, named by date.** Not one growing file:
-
-```
-<sitemap>/routine/2026-12-17.md
-<sitemap>/routine/2026-12-10.md
+```text
+[devops routine] <host-id> / <YYYY-MM-DD>T<HH-mm-ss>Z / <check-id>
 ```
 
-Why this and not an append-only file: an append-only log needs prepending to keep
-newest first, which is a rewrite of the whole file every time, and it grows without
-bound while going unread. A dated file is written once and never edited.
+For a project-only check use `[devops routine] <project> / <YYYY-MM-DD>T<HH-mm-ss>Z /
+<check-id>`; include its `host_id` and unique check ID in the body. The timestamp and check ID
+distinguish separate groups, repeated checks and corrections on one date.
 
-## Reading it
+Keep active progress on the work card while the check runs. Once complete, create the draft
+already at `Done`, assigned to the authenticated devops account, with the project value when
+project-scoped and `Miscellaneous` for a host-only check. Show the complete result before
+creation, read it back, then never edit it. A correction is a new unique record whose body
+contains `Supersedes: <check-id>`; never rewrite the original.
 
-Recent history is the last few files — no parsing, no scrolling:
+These records contain infrastructure observations and are restricted to authorized
+devops/operators. If board visibility cannot enforce that, ask for an approved
+access-controlled equivalent before recording. Never include secrets or personal data.
 
-```bash
-ls -1 <dir>/routine/ | sort | tail -5          # the last five checks
-cat <dir>/routine/$(ls -1 <dir>/routine/ | sort | tail -1)   # the latest
-grep -l "Open:" <dir>/routine/*.md              # every check that left something open
-```
+Read recent records by exact title/timestamp, check ID and project/host scope. The latest
+non-superseded record is the latest observation, not proof of current state; current activity
+still comes from cards and repository/deployment evidence.
 
-The latest file is the current state of the machine. Nothing else needs to be
-maintained.
+Retention is a policy decision recorded in the environment record. Any archival or deletion
+requires operator approval; never run automatic deletion from the check itself.
 
-## Trimming it
-
-Each file is a few lines; a year of weekly checks is about 2 KB, so this is not a
-space problem. Trim on age, not size:
-
-```bash
-find <dir>/routine -name '*.md' -mtime +365 -delete    # keep a year
-```
-
-Run it from the same place the check runs — a calendar reminder, a scheduled job, or
-a line in the check itself. Or keep the last N files:
-
-```bash
-ls -1t <dir>/routine/*.md | tail -n +53 | xargs -r rm    # keep the newest 52
-```
-
-Two rules: never edit a dated file after writing it, and never let the directory grow
-without a deletion rule — an unread log with no retention is the same mistake as an
-unrotated log.
+On an explicitly boardless project, use the approved runbook's named access-controlled
+observation store and work-record location instead. Its environment runbook must name both;
+otherwise stop and ask before the check. The same unique IDs, result approval, read-back,
+immutability and supersession rules apply.
 
 ## What an entry contains
 
@@ -76,8 +60,10 @@ Open: no backup of any kind. Reported to the operator.
 A check that found nothing still records the numbers — "all fine" alone is
 indistinguishable from a check that never happened.
 
-The board gets a card only when a check finds something that needs doing. The record
-itself does not belong there — a growing list inside a project is noise.
+A finding that needs action also gets a work record linking the dated observation: a work
+card on a board-backed project, or the boardless project's approved work-record location.
+That record owns subsequent progress; the observation remains unchanged. Do not copy a
+growing history into an environment or project record.
 
 ## The check
 
@@ -159,19 +145,18 @@ That is enough to decide. A long report is not a better check.
 
 ## Recording
 
-Write the entry to `<dir>/routine/<date>.md` in the shape shown under _What an entry
-contains_. One file per check, written once, never edited afterwards.
+Create the dated board record in the shape shown under _What an entry contains_. One record
+per check, approved, read back and never edited afterwards.
 
-Then update the host's own map if the check revealed that the map is wrong — a port
-that moved, a service that is not where it is described, a job that nobody knew was
-scheduled. A check that finds nothing wrong but leaves the map stale has done half its
-job.
+If the check reveals that a standing fact is wrong — a moved port, changed service or unknown
+schedule — propose the correction to the appropriate `[devops environment]` record, obtain
+approval and read it back. Do not duplicate observations into that standing record.
 
 ## The project records
 
-Only when the operator explicitly authorized a host-wide check: read each board-backed
-project record on this host — `[devops record] <project>`. Records retain their devops
-assignee and current status; do not set every record to `In progress`. Skip boardless
-projects, unrelated cards and other hosts. Read what each project is, where it is at,
-which _Checked_ dates are stale and what is open. A stale row is a finding for the report;
-updating that row is the record's own edit.
+Only for an explicitly authorized host-wide check: read the shared-host environment record
+and follow its maintained **Project environment records** links. A dedicated host instead
+uses its sole project environment record. Do not scan unrelated cards or other hosts.
+Boardless projects require their explicitly approved runbook. Read each project's current
+next action, open work and stale verification dates; update only records whose current state
+actually changed.
