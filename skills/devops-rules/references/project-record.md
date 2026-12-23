@@ -74,18 +74,18 @@ environment specifications; tasks are work cards and environments have their own
 
 ## The checklist — overwrite each row in place
 
-| Item                 | What it holds                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Item                 | What it holds                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | What it is           | one line; full repository URL; board URL and `Project`; `dev` → `main`. This is how board-first work discovers repository `AGENTS.md` |
-| Business facts       | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers    |
-| Personal data        | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md))      |
-| Live                 | public URL, deployed commit and last verified result; link `[devops environment] <project>` for runtime, data and backup details |
-| Routes and languages | every route and locale, last checked date and result                                                                             |
-| Forms                | each form: works end to end; where the submission lands; captcha — present? type? fails closed?; rate limit; notification        |
-| Mail / DNS           | sender, SPF, DMARC, MX — a notification that gets quarantined is a product bug invisible in the code                             |
-| Accounts             | admin or back-office users, who holds them                                                                                       |
-| Repo                 | guidelines on the standard, checks pass or fail, open PRs — checked date                                                         |
-| Open                 | outstanding items and blockers, without repeating the current _Next_ action                                                      |
+| Business facts       | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers         |
+| Personal data        | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md))           |
+| Live                 | public URL, deployed commit and last verified result; link `[devops environment] <project>` for runtime, data and backup details      |
+| Routes and languages | every route and locale, last checked date and result                                                                                  |
+| Forms                | each form: works end to end; where the submission lands; captcha — present? type? fails closed?; rate limit; notification             |
+| Mail / DNS           | sender, SPF, DMARC, MX — a notification that gets quarantined is a product bug invisible in the code                                  |
+| Accounts             | admin or back-office users, who holds them                                                                                            |
+| Repo                 | guidelines on the standard, checks pass or fail, open PRs — checked date                                                              |
+| Open                 | outstanding items and blockers, without repeating the current _Next_ action                                                           |
 
 The **answers are the point**: a price, an FAQ, the name of the law, the controller —
 none of it is in git or in a card's status. The answer goes in the row with the card

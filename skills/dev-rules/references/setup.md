@@ -13,7 +13,7 @@ Separate missing tooling, missing authentication and missing authorization.
    approval for a machine change and do not use interactive privilege escalation through the
    agent. Verify `gh --version`.
 2. Authenticate locally with `gh auth login --hostname github.com --web --git-protocol https
-   --scopes repo,project,notifications`; the user completes browser sign-in. Never paste a
+--scopes repo,project,notifications`; the user completes browser sign-in. Never paste a
    password, token, cookie or private key into chat, cards or commands.
 3. Identify the account with `gh api user --jq '.login'`. Do not dump raw `gh auth status` or
    credential configuration into model context.

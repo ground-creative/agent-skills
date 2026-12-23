@@ -17,7 +17,7 @@ three different failures; never treat them as one.
    approval when installation changes the machine; do not use interactive privilege escalation
    through the agent. Verify `gh --version` after installation.
 2. **Authenticate locally.** Prefer `gh auth login --hostname github.com --web --git-protocol
-   https --scopes repo,project,notifications`. The operator completes browser sign-in locally.
+https --scopes repo,project,notifications`. The operator completes browser sign-in locally.
    Never paste a password, token, cookie or private key into chat, cards or commands.
 3. **Identify the account.** `gh api user --jq '.login'` returns only the login. Verify this
    is the DevOps account expected for the board. Do not dump `gh auth status` or credential
