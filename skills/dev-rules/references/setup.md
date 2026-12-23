@@ -12,9 +12,9 @@ Separate missing tooling, missing authentication and missing authorization.
    GitHub CLI package/release instructions. Follow the project's installation policy, obtain
    approval for a machine change and do not use interactive privilege escalation through the
    agent. Verify `gh --version`.
-2. Authenticate locally with `gh auth login --hostname github.com --web --git-protocol https
---scopes repo,project,notifications`; the user completes browser sign-in. Never paste a
-   password, token, cookie or private key into chat, cards or commands.
+2. Authenticate locally with `gh auth login --hostname github.com --git-protocol https`.
+   Choose **Paste an authentication token** and enter a classic PAT directly in the terminal.
+   Never paste a password, token, cookie or private key into chat, cards or commands.
 3. Identify the account with `gh api user --jq '.login'`. Do not dump raw `gh auth status` or
    credential configuration into model context.
 4. Read the selected board/cards. For work that requires recording, prove an authorized status
@@ -33,11 +33,12 @@ error again before changing credentials.
 
 ## Say to the user
 
-Browser authentication — say exactly this block and wait:
+Token authentication — say exactly this block and wait:
 
-> I will use GitHub CLI's local browser authentication with only `repo`, `project` and
-> `notifications` scopes. Complete the browser login locally and tell me whether it
-> succeeded. Never paste a password or token here.
+> Create or update a **classic** PAT with `repo`, `project`, `notifications`, `read:org`
+> and `workflow`, and a limited expiry. I will start GitHub CLI's interactive token login.
+> Choose **Paste an authentication token** and enter it directly in the terminal. Never
+> paste a password or token here. Do not select `admin:org`.
 
 SSH key — say exactly this block and wait:
 
@@ -50,31 +51,35 @@ Say nothing beyond the block.
 ## Do
 
 ```bash
-gh auth login --web --git-protocol ssh --scopes repo,project,notifications
+gh auth login --hostname github.com --git-protocol https
+# Choose: Paste an authentication token
+# Authenticate Git with your GitHub credentials: Yes when Git HTTPS access is wanted
 ssh-keygen -t ed25519                            # then give the user only the public key
 ssh -T git@github.com                             # expect "Hi <username>!"
 gh api -X PUT repos/<owner>/<repo>/subscription   # watch, once per repo
 ```
 
-Verify only account and required scopes through the non-disclosing check. Never display a
-token. Browser OAuth creates its own authorization; do not mix it with instructions to
-create a personal access token. Follow [secrets.md](secrets.md) if any credential appears.
+Verify the account with `gh api user --jq '.login'` and test the actual board. Never display
+a token. Browser OAuth is a separate flow; do not mix it with this PAT procedure. Follow
+[secrets.md](secrets.md) if any credential appears.
 
 ## Authentication rules
 
-- Scopes: `repo`, `project`, `notifications`. No others.
-- Use browser OAuth or a user-entered local credential, never a token pasted into chat or a
-  command argument. For a user-managed PAT, its name records its expiry.
-- `gh project` subcommands ask for `read:org`; use `gh api graphql` with
-  `organization(login: …)` instead.
+- For the interactive token login, select exactly `repo`, `project`, `notifications`,
+  `read:org`, and `workflow`. These are classic-PAT scopes, not fine-grained permission names.
+  The latter two are CLI authentication requirements; `read:org` is not `admin:org`.
+- The user enters the token locally, never in chat or a command argument. Its name records
+  its limited expiry.
+- `workflow` permits workflow-file changes; grant it because the CLI's interactive PAT login
+  validates it, not because ordinary board work requires workflow edits.
 
 ## Expired or revoked credential — every call returns 401
 
-1. Run browser OAuth again with the same three scopes, or ask the user to re-enter their
-   locally managed credential directly in the terminal.
-2. Verify only account and scopes through the non-disclosing check.
-3. Tell the user to revoke the old credential if it is still active.
-4. Continue the job.
+1. Create or update a classic PAT with the same five scopes and limited expiry.
+2. Run the interactive token login above and enter it directly in the terminal.
+3. Verify the account and board access without displaying the credential.
+4. Tell the user to revoke the old credential if it is still active.
+5. Continue the job.
 
 ## Compromised credential
 

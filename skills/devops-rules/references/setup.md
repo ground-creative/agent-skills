@@ -16,9 +16,9 @@ three different failures; never treat them as one.
    verify the installed source/version according to the host's installation policy. Ask for
    approval when installation changes the machine; do not use interactive privilege escalation
    through the agent. Verify `gh --version` after installation.
-2. **Authenticate locally.** Prefer `gh auth login --hostname github.com --web --git-protocol
-https --scopes repo,project,notifications`. The operator completes browser sign-in locally.
-   Never paste a password, token, cookie or private key into chat, cards or commands.
+2. **Authenticate locally with a classic PAT.** Use the interactive token flow below, not
+   browser OAuth for constrained access. The operator selects **Paste an authentication token**
+   and enters it directly in the terminal. Never paste it into chat, cards or commands.
 3. **Identify the account.** `gh api user --jq '.login'` returns only the login. Verify this
    is the DevOps account expected for the board. Do not dump `gh auth status` or credential
    configuration into model context.
@@ -57,8 +57,10 @@ board owner authorize it.
 | SSH or a deploy key for the deployed tree | fetch the commit being deployed              | `Permission denied (publickey)` at deploy time    |
 | Access to the runtime                     | validate, reload, smoke test                 | cannot verify anything you deploy                 |
 
-`read:org` is not required: `gh project` subcommands want it, but the same data comes
-from `gh api graphql` with `organization(login: …)`.
+The interactive GitHub CLI token login additionally validates **`read:org`** and **`workflow`**.
+Grant those two for this authentication path. `read:org` is read-only membership/project access;
+it is not `admin:org`. `workflow` permits workflow-file changes. Neither is optional in the
+interactive PAT flow even when board reads themselves use GraphQL.
 
 ## Check first
 
@@ -72,27 +74,28 @@ If authentication and scopes are correct, read a redacted error again before cha
 
 ## The credential
 
-- One credential per purpose. A user-managed PAT is named with its expiry so its death is
-  predictable: `<role>-<yyyy-mm-dd>`.
-- Scopes: `repo`, `project`, `notifications`. Nothing else.
-- A PAT expires after 90 days. Browser OAuth uses its own authorization lifecycle; verify
-  the granted scopes rather than claiming a separately created PAT governs it.
+- One classic PAT per purpose, named with its expiry: `<role>-<yyyy-mm-dd>`.
+- For the interactive token login, select exactly `repo`, `project`, `notifications`,
+  `read:org`, and `workflow`. These are classic-PAT scopes, not fine-grained permission names.
+  The latter two are CLI authentication requirements; `read:org` is not `admin:org`.
+- Set a limited expiry. Browser OAuth has its own application permissions and is not the
+  default for this constrained PAT flow.
 - A credential is never written to a card, commit, log, message or command argument. Only
   the approved secret store or configuration file may persist it, under
   [secrets.md](secrets.md).
-- If a command needs more scope than this, that is a finding to report, not a reason
-  to mint a wider credential.
+- If a command needs more scope than this, report it rather than silently widening access.
 
 ## Ask for the rights, and say it in one block
 
 When the fix needs a human — a token minted, a key added, a proxy allowlisted — give
 them one block, exactly, and nothing around it.
 
-Browser authentication:
+Token authentication:
 
-> I will use GitHub CLI's local browser authentication with only `repo`, `project` and
-> `notifications` scopes. Complete the browser login locally and tell me whether it
-> succeeded. Never paste a password or token here.
+> Create or update a **classic** PAT with `repo`, `project`, `notifications`, `read:org`
+> and `workflow`, and a limited expiry. I will start GitHub CLI's interactive token login.
+> Choose **Paste an authentication token** and enter it directly in the terminal. Never
+> paste a password or token here. Do not select `admin:org`.
 
 SSH key:
 
@@ -103,25 +106,27 @@ SSH key:
 Then:
 
 ```bash
-gh auth login --web --git-protocol ssh --scopes repo,project,notifications
+gh auth login --hostname github.com --git-protocol https
+# Choose: Paste an authentication token
+# Authenticate Git with your GitHub credentials: Yes when Git HTTPS access is wanted
 ssh-keygen -t ed25519                            # give the operator only the public key
 ssh -T git@<code host>                           # expect "Hi <username>!"
 gh api -X PUT repos/<owner>/<repo>/subscription   # watch, once per repo
 ```
 
-Do not request or display a token. Verify only account and required scopes through the
-non-disclosing credential check. For a project-managed PAT, the operator enters it directly
-into the local authentication prompt instead; never mix that flow with browser OAuth.
+Do not request or display a token. Verify the account with `gh api user --jq '.login'`,
+then test the actual board. Browser OAuth is a separate flow and must not be mixed with
+this PAT procedure.
 
 ## Expired or revoked credential
 
 Every call returns 401.
 
-1. Run browser OAuth again with the same three scopes, or have the operator re-enter the
-   project-managed credential directly in the local terminal.
-2. Verify only account and scopes through the non-disclosing check.
-3. Tell the operator to revoke the old credential if it remains active.
-4. Continue the job.
+1. Create or update a classic PAT with the same five scopes and limited expiry.
+2. Run the interactive token login above and enter it directly in the local terminal.
+3. Verify the account and board access without displaying the credential.
+4. Tell the operator to revoke the old credential if it remains active.
+5. Continue the job.
 
 ## Compromised credential
 
