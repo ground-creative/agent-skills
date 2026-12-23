@@ -6,10 +6,12 @@ The full record schema and its board lifecycle are in
 
 ## Read the runbook, then identify the runner
 
-1. Read repository `AGENTS.md` for the project declaration. On a board-backed project, find
-   `[devops environment] <project>` and any linked `[devops environment] host:<host-id>`.
-   On a boardless project, resolve the declared approved environment runbook, work-record and
-   observation locations. If absent, ask once and write those references before operating.
+1. Resolve the project declaration from repository `AGENTS.md` when working repository-first,
+   or discover that repository URL from the board's `[devops record] <project>` when working
+   board-first. Read instructions remotely; no clone is required. On a board-backed project,
+   find `[devops environment] <project>` and any linked shared-host record. On a boardless
+   project, resolve its declared approved environment/work/observation locations; ask once
+   and write any missing references before operating.
 2. Distinguish the **agent session**, the **command runner** executing your tools, and the
    **requested target environment**. An editor workspace, local checkout or remote directory
    does not establish any of them.

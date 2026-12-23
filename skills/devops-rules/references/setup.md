@@ -1,10 +1,51 @@
 # Setup: credentials this role needs
 
-Use when a board call, merge or deploy fails on authentication: 401, 403, 404 on a
-private repository, or a public-key refusal.
+Use before board work, or when a board, merge or deploy fails on authentication,
+authorization or tooling: missing `gh`, 401, 403, a private-resource 404, or a public-key
+refusal. The operations side has the same account boundaries as the developer skill, with
+different rights.
 
-The operations side of the same accounts the developer skill covers, with different
-rights.
+## Board access comes first
+
+For a board-activity request, do not require a repository. The board is the entry point and
+is private by default. Missing tooling, missing authentication and missing authorization are
+three different failures; never treat them as one.
+
+1. **Check the local capability.** If `gh` is absent, follow the operating system's supported
+   installation procedure or the official GitHub CLI release/package instructions. Pin or
+   verify the installed source/version according to the host's installation policy. Ask for
+   approval when installation changes the machine; do not use interactive privilege escalation
+   through the agent. Verify `gh --version` after installation.
+2. **Authenticate locally.** Prefer `gh auth login --hostname github.com --web --git-protocol
+   https --scopes repo,project,notifications`. The operator completes browser sign-in locally.
+   Never paste a password, token, cookie or private key into chat, cards or commands.
+3. **Identify the account.** `gh api user --jq '.login'` returns only the login. Verify this
+   is the DevOps account expected for the board. Do not dump `gh auth status` or credential
+   configuration into model context.
+4. **Check authorization, separately from authentication.** Request the selected board and
+   determine whether the account can read its cards/drafts. For board-backed work that requires
+   recording, prove an authorized status write and read it back. Read access alone is not write
+   access.
+5. **Ask the operator for exactly what is missing.** Name the board URL/ID, the DevOps login,
+   the organization/project, and whether read or write access failed. Request that the board
+   owner grant that account the appropriate project role and any required organization
+   membership. Authentication cannot grant organization or board permission by itself.
+6. **Report only redacted failure evidence.** `401` means missing/expired/revoked credentials;
+   `403` or missing scope means insufficient permission; a private-board `404` may mean
+   unauthorized or absent and must not be called nonexistent. An environment refusing the API
+   belongs to the operator/network owner. Stay on the access thread until the required board
+   read/write works or the operator owns the remaining decision.
+
+Use this operator request when permission is missing:
+
+> Board: <board URL/ID>. DevOps account: <login>. Please grant this account the required
+> organization/project membership and board role for <read-only review / card and status
+> writes>. Authenticate locally if needed; do not send me a token. The current failure is
+> <redacted error and endpoint>.
+
+No repository access, environment runbook or SSH credential is required merely to check board
+activity. If the account lacks board permission after local authentication, stop and let the
+board owner authorize it.
 
 ## What this role needs, and nothing more
 

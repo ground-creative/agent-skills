@@ -110,7 +110,9 @@ changes. A dedicated host is reached through its sole project environment record
 
 ## Find it, create it, edit it
 
-1. Read repository `AGENTS.md` to identify the board and project.
+1. In board-first work, find `[devops record] <project>` on the selected board and use its
+   repository URL to read repository `AGENTS.md` remotely when repository instructions are
+   needed. In repository-first work, read its `AGENTS.md` for the board and project.
 2. Find `[devops environment] <project>` before the first environment operation and whenever
    resuming the project. If present, read it and its shared-host reference.
 3. If absent, gather evidence and ask the operator **once, in one numbered list**, for every

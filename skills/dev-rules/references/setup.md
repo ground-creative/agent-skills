@@ -1,17 +1,35 @@
 # Setup
 
-Run this when a board or git job fails on login, token, SSH or repo watch.
-Fix the piece that fails, then return to [board.md](board.md).
+Run this before board work, or when a board/git job fails on tooling, login, authorization,
+token, SSH or repo watch. Fix the piece that fails, then return to [board.md](board.md).
 
-## Check
+## Check and recover board access
 
-Use the project's non-disclosing credential check to return only account, required scopes,
-authentication state and remote host. Do not return raw `gh auth status` or `git remote -v`
-output: either can contain sensitive data, and a remote URL can embed a credential. Without
-an approved redacting check, ask the user to run those commands locally and report only those
-fields. Redaction after tool output is too late.
+The board is private by default and does not require a public web fetch or repository clone.
+Separate missing tooling, missing authentication and missing authorization.
 
-All fine: setup is not the problem.
+1. If `gh` is absent, use the operating system's supported installation procedure or official
+   GitHub CLI package/release instructions. Follow the project's installation policy, obtain
+   approval for a machine change and do not use interactive privilege escalation through the
+   agent. Verify `gh --version`.
+2. Authenticate locally with `gh auth login --hostname github.com --web --git-protocol https
+   --scopes repo,project,notifications`; the user completes browser sign-in. Never paste a
+   password, token, cookie or private key into chat, cards or commands.
+3. Identify the account with `gh api user --jq '.login'`. Do not dump raw `gh auth status` or
+   credential configuration into model context.
+4. Read the selected board/cards. For work that requires recording, prove an authorized status
+   write and read it back; a successful read does not prove write permission.
+5. If permission is missing, ask the user for one precise action: name the board URL/ID,
+   Developer login, organization/project, redacted failure and whether read or write access is
+   needed. The board owner must grant the account the required organization/project membership
+   and role; authentication alone cannot grant it.
+6. `401` means expired/revoked/missing authentication; `403`/missing scope means insufficient
+   permission; a private-resource `404` may mean unauthorized, not absent. If the environment
+   blocks the API, its owner fixes that. Stay on the access thread until the required board
+   access works or the operator owns the remaining decision.
+
+If authentication and board permissions are correct, setup is not the problem. Read a redacted
+error again before changing credentials.
 
 ## Say to the user
 

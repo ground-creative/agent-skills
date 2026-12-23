@@ -76,7 +76,7 @@ environment specifications; tasks are work cards and environments have their own
 
 | Item                 | What it holds                                                                                                                    |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| What it is           | one line; repository; board URL and `Project`; `dev` → `main`                                                                    |
+| What it is           | one line; full repository URL; board URL and `Project`; `dev` → `main`. This is how board-first work discovers repository `AGENTS.md` |
 | Business facts       | what the business does and offers, prices, FAQ, chat assistant, forms and their recipients — asked card #N, date; the answers    |
 | Personal data        | which law, controller, legal basis, retention, visitor rights — asked card #N, date; the answers ([privacy.md](privacy.md))      |
 | Live                 | public URL, deployed commit and last verified result; link `[devops environment] <project>` for runtime, data and backup details |

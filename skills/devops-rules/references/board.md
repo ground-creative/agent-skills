@@ -162,26 +162,36 @@ a repository exists.
 
 ## Finding the board
 
-**One home: the repository's `AGENTS.md`.** It declares the board and the `Project`
-value, or an explicitly boardless choice, in one block. Nowhere else — not the README,
-not `ROLES.md`. A board written in two files drifts, and nobody notices until one of
-them is wrong.
+There are two entry modes; do not confuse them.
 
-1. **`AGENTS.md`** — read the board block. If it declares a board, use it. If it declares
-   the project boardless, skip board queries/cards and use its durable non-secret references
-   to the approved environment runbook, work records and observation store. Environment
-   operations stop when those references are absent or unreadable.
-2. **No `AGENTS.md`, or no board declaration in it** — ask the operator once: "which
-   board URL and `Project` value do these cards live in, or is this project boardless?"
-   Write the answer into `AGENTS.md` so the question does not return. Do not start work
-   until the declaration exists.
+### Board-first activity
 
-Never guess a board from a repository name, an organisation, or a previous
-repository's board. Two projects on one board are normal; the `Project` value is what
-keeps them apart.
+1. Obtain the board URL/ID from the operator's request or existing DevOps context. If absent,
+   ask once. Operational boards are private by default.
+2. Follow [setup.md](setup.md): identify missing tooling separately, authenticate locally,
+   identify the DevOps account and request the required organization/project permission.
+3. Query DevOps-owned items and recent activity across that board. Do not require repository
+   access and do not use public fetching to bypass privacy.
+4. Read relevant `[devops record]` drafts for context. Their **What it is** row supplies the
+   repository URL; a selected card may also link its backing repository.
+5. Only when selected work requires it, read that repository's root `AGENTS.md` through
+   authorized remote access. No local clone is needed for instructions. A private-repository
+   404 is an access issue to resolve, not evidence that the repository is absent.
 
-One project per session: the repository you were pointed at. Do not scan another
-project's cards, and do not work a card from a repository nobody named.
+### Repository-first work
+
+For a named repository's change, review or audit, its root `AGENTS.md` is the **one home** of
+its board URL and `Project`, or an explicitly boardless choice—not the README or `ROLES.md`.
+Read it before project-scoped triage. If the declaration is absent, ask once for the board
+URL/`Project` or boardless choice and write it there before work.
+
+Boardless projects use the durable non-secret environment/work/observation references declared
+in `AGENTS.md`. Environment operations stop when those references are absent or unreadable.
+Never guess a board from a repository name, organization or previous project.
+
+One project per session unless the operator asks for a general DevOps activity check. In that
+case enumerate DevOps-owned items across the selected board, then read only those items and
+their referenced project records; do not scan unrelated repositories.
 
 ## Putting a project on the board, or taking it off
 

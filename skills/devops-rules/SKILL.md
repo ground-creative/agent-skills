@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.43.0
+  version: 3.44.0
 ---
 
 # Devops rules
@@ -78,6 +78,26 @@ consequential handover unless it changes one of those decisions. For an approval
 write, say exactly what will change and confirm the assignee separately when it was not
 already explicit. Send the approved version, one field per call, read it back and show
 any difference before changing it further.
+
+## Two entry points: board or repository
+
+**For "check the board", "check activity" or "what needs my attention", start with the
+board.** Obtain its URL/ID from the request or existing DevOps context; if unknown, ask the
+operator once. Follow [setup](references/setup.md) to authenticate and prove board access.
+Query DevOps-owned work and recent activity, then read the relevant `[devops record]`. A
+repository is not required for this answer.
+
+When selected work requires a repository, use its URL from the project record or selected
+card. Read repository `AGENTS.md` through authorized remote access; no local clone is needed
+just to read instructions. A private repository's 404 is an access finding, not proof of
+absence.
+
+**For a repository change, review, audit or other named-repo work, start with that
+repository's `AGENTS.md`.** It declares the board or boardless choice and `Project`; then run
+project-scoped triage before work. Do not turn a board-only request into a repository scan.
+
+Operational boards are private by default; no public-fetch fallback. Environment records
+require role-appropriate readership per [environment-record](references/environment-record.md).
 
 ## A repository in thirty seconds
 
