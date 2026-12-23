@@ -2,11 +2,11 @@
 
 Three branches, three roles:
 
-| Branch | Who | What |
-| --- | --- | --- |
-| feature branch, from `dev` | Developer | your change |
-| `dev` | Developer | your finished change joins it by pull request; Reviewer reviews and merges |
-| `main` | Reviewer | merged from `dev` after review; deployed to production |
+| Branch                     | Who       | What                                                                       |
+| -------------------------- | --------- | -------------------------------------------------------------------------- |
+| feature branch, from `dev` | Developer | your change                                                                |
+| `dev`                      | Developer | your finished change joins it by pull request; Reviewer reviews and merges |
+| `main`                     | Reviewer  | merged from `dev` after review; deployed to production                     |
 
 - You work on `dev` or a branch from it. You never commit to, push or merge
   `main`, and you never merge a pull request.
@@ -30,13 +30,22 @@ Three branches, three roles:
 
 ## Commit
 
-1. Check what you will commit: `git status`, then `git diff`.
+1. Check what you will commit with `git status` and `git diff --stat`. Before any raw diff
+   enters model context, run the project's value-suppressing scanner over tracked content,
+   filenames and build context. A scanner must return only file/line, rule and redacted key
+   metadata. Without one, ask Reviewer to review secret-bearing hunks locally; do not inspect
+   them raw.
 2. Stage specific paths with `git add <path>`. Never `git add -A`.
 3. Write the message as a short imperative subject, a blank line, then the
    reason for the change in the body.
-4. Stop if the tree holds a secret — `.env`, credentials, `*.key`, `*.pem`, a
-   token, a connection string. Fix `.gitignore` first.
-5. Stop if the tree holds generated output the project does not commit on
+4. Run the project's redacted configuration check over staged content. Stop on any actual
+   credential — not only `.env`, `*.key` or `*.pem` — or scanner finding. Report only the
+   key and location; never copy a value or matching line into a message. Follow
+   [secrets.md](secrets.md) for remediation and disclosure response.
+5. Fix `.gitignore`, generated assets and archive exclusions before staging again. Review
+   configuration changes only through the value-suppressing scanner/redacted diff; raw
+   inspection is not a substitute for the check.
+6. Stop if the tree holds generated output the project does not commit on
    purpose. Ask.
 
 ## Push and pull request
@@ -45,10 +54,10 @@ Three branches, three roles:
 2. Open the pull request into `dev`.
 3. Put four things in the description: what changed; why; how it was verified,
    with the commands and what they returned; what a Reviewer must know —
-   config key, migration, deploy step, deliberate follow-up.
-4. Name the board card the pull request belongs to (its title and, when the
-   board links one, its number) in the description. Never a repository issue —
-   see the rule below.
+   config key, migration, deploy step, deliberate follow-up. Redact command output.
+4. Name the board card the pull request belongs to (its title and, when it has a
+   board-backed issue, its number) in the description. Never reference a separate
+   unlinked issue as another tracker — see the rule below.
 5. Keep one topic per pull request. Raise an unrelated bug as its own board card.
 
 ## Conflict
@@ -75,4 +84,7 @@ Three branches, three roles:
 - `git reset --hard` or `git clean -fdx` to tidy up.
 - Rebase a shared branch.
 - Invent a conflict resolution in code you did not write.
-- Create, edit, comment on, close or otherwise use repository issues (`gh issue ...`) to track work. All work is tracked as items on the project board, per [board.md](board.md). When a PR description or commit needs to reference the work, name the board card instead.
+- Create, edit, comment on or otherwise use an unlinked standalone repository issue as a
+  second tracker. An issue backing a board item is the card: you may write its report and
+  comments per [board.md](board.md). Never close or reopen that issue; Reviewer owns its
+  state. On an explicitly boardless project, use commits and operator reports instead.

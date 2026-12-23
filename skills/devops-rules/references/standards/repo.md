@@ -16,8 +16,8 @@ Retrofit order, because a repository in use cannot be rewritten in one commit:
    file most often left as a one-liner.
 2. **`ROLES.md`** — who does what here, by skill. Even if the answer is "one person
    does everything", say so; the next agent needs to know.
-3. **`README.md`** — what the project is and how to run it, with no *Where the work is
-   planned* section: the board is not a README fact and does not belong in it.
+3. **`README.md`** — what the project is and how to run it, with no _Where the work is
+   planned_ section: the board is not a README fact and does not belong in it.
 4. **`CLAUDE.md`** — the pointer. One line, `@AGENTS.md`.
 5. **`.gitignore`** and **`.env.example`** — check, do not assume. An environment
    file that was never committed is still a key nobody documented.
@@ -32,15 +32,15 @@ commit cannot be reviewed, and an unreviewed standard is a document nobody follo
 
 ## Files
 
-| File | What it is for |
-| --- | --- |
-| `AGENTS.md` | The entry point, and **the only home of the board**: the URL and the `Project` value, the branches, the checks, what not to touch |
-| `ROLES.md` | Who does what here, by skill — and no board link |
-| `README.md` | What this is, how to run it, the checks, the directory map. No agent instructions |
-| `CLAUDE.md` | `@AGENTS.md` and nothing else: one source of truth for every agent |
-| `.gitignore` | Environment files, uploads, runtime data, dependencies, build output |
-| `.env.example` | Every runtime key, what it does, what happens when it is blank |
-| `docs/GUIDELINES.md` | The pattern standard ([site.md](site.md) for a site), copied verbatim, plus `## This repository` where it differs |
+| File                 | What it is for                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`          | The entry point, and **the only home of the board**: the URL and the `Project` value, the branches, the checks, what not to touch |
+| `ROLES.md`           | Who does what here, by skill — and no board link                                                                                  |
+| `README.md`          | What this is, how to run it, the checks, the directory map. No agent instructions                                                 |
+| `CLAUDE.md`          | `@AGENTS.md` and nothing else: one source of truth for every agent                                                                |
+| `.gitignore`         | Environment files, uploads, runtime data, dependencies, build output                                                              |
+| `.env.example`       | Every runtime key, what it does, what happens when it is blank                                                                    |
+| `docs/GUIDELINES.md` | The pattern standard ([site.md](site.md) for a site), copied verbatim, plus `## This repository` where it differs                 |
 
 ## docs/GUIDELINES.md — the copy, not a new standard
 
@@ -54,7 +54,7 @@ a copy is not edited to taste:
   names of the directories that hold views, text and data, the escaping helper, the
   config file, the checks. Ten lines, not a new rule book.
 - **Not the README.** The stack, the directory tree, how to run it, the check
-  commands: the README owns the *where*.
+  commands: the README owns the _where_.
 - **Not another repository.** Another repo's guidelines are not the source and not a
   model. The source is this skill's pattern file.
 - When the pattern file changes, the repo copy is updated from it.
@@ -77,13 +77,13 @@ what the README says better.
 - **Which role you are** — and the consequence of getting it wrong. "Changing code?
   You are the developer: load the developer rules, work on `dev`, never track work in
   issues."
-- **Where work is planned** — the board URL and the `Project` value, in a block of its
-  own, **and the line that repository issues are not used for tracking.** This is the only
-  place in the repository that names a board; a second copy in the README or `ROLES.md` is
-  a defect, because the two drift and nobody notices. The issues line is not a skill rule
-  borrowed — it is this repository's tracking, and an agent that has only read
-  `AGENTS.md` must know it before it opens an issue.
-- **The rules that are easy to break** — the three or four invariants of *this*
+- **Where work is planned** — the board URL and the `Project` value, or an explicit
+  boardless declaration, in a block of its own. State that board-backed issues are cards
+  and unlinked standalone issues are not a second tracker. This is the only place in the
+  repository that names a board; a second copy in the README or `ROLES.md` is a defect,
+  because the two drift and nobody notices. An agent that has only read `AGENTS.md` must
+  know that before it opens an issue.
+- **The rules that are easy to break** — the three or four invariants of _this_
   repository: where secrets live, what must never be committed, which branch you
   write, what must be regenerated after a change, which directory is generated and
   must not be hand-edited.
@@ -120,10 +120,10 @@ to detect a role:
 
 Which job you have is decided by which skill you carry, not by taste.
 
-| You have | You are | You do |
-| --- | --- | --- |
-| `dev-rules` | **Developer** | Change code on `dev`, open pull requests into `dev`, answer on the card. |
-| `devops-rules` | **Devops** | Review, merge, deploy, verify, run the board. Never author product code. |
+| You have       | You are       | You do                                                                   |
+| -------------- | ------------- | ------------------------------------------------------------------------ |
+| `dev-rules`    | **Developer** | Change code on `dev`, open pull requests into `dev`, answer on the card. |
+| `devops-rules` | **Devops**    | Review, merge, deploy, verify, run the board. Never author product code. |
 
 ## Both skills loaded
 
@@ -137,12 +137,15 @@ the branches and the review all depend on knowing which side you are on.
 
 ## Before you start
 
-Your role needs board access. Follow the setup steps in your skill
-(`references/setup.md`), then prove it with one write — a status, not a read.
+When `AGENTS.md` declares a board, your role needs board access. Follow the setup steps
+in your skill (`references/setup.md`), then prove it with one write — a status, not a
+read. An explicitly boardless project uses commits and operator reports instead.
 
-If you cannot write to the board, **no work moves forward**. The card is the only record
-of the work: without it nothing says who owns it or what happens next. Fix the access
-first — the setup steps, then your operator — and say so on the issue.
+If board-backed work cannot be written to the board, **no board-dependent work moves
+forward**. The card is the only record of that work: without it nothing says who owns it
+or what happens next. Fix access first — the setup steps, then your operator. Report the
+block to your operator and on the relevant card when accessible; never create a
+standalone issue for it.
 
 Check your skill is current before you start. An old skill is an old instruction.
 
@@ -150,7 +153,6 @@ Check your skill is current before you start. An old skill is an old instruction
 
 `AGENTS.md` in this repository says where the board is, which branch you write, and
 where the standard for a change lives. Read it before your first change.
-
 ```
 
 Nothing else. **No board link** — the board is declared in `AGENTS.md`. `ROLES.md` is
@@ -173,8 +175,10 @@ The reasons this is written as a table of skills and not of people:
 - "None loaded, ask" is the rule that prevents work starting with no board and no
   branch discipline.
 
-Both roles read the board. The developer reads their own cards and answers on them;
-devops reads every card, reviews, merges and closes. Neither role works from memory.
+On board-backed projects, both roles read the board. The developer reads their own cards
+and answers on them; devops reads every card, reviews, merges and records operational
+completion. Neither role works from memory. Boardless projects use commits and reports.
+
 ## CLAUDE.md — a pointer, never a copy
 
 ```
@@ -217,15 +221,16 @@ file alone.
 
 Run this against any repository, new or old, and record the date:
 
-| Present | If missing |
-| --- | --- |
-| `AGENTS.md` with the board block and the quirks | build it from the list above |
-| `ROLES.md` naming the roles, with no board line | write it, including "one person does all" |
-| README with no agent instructions | move any board or role text into `AGENTS.md` |
-| `CLAUDE.md` exactly `@AGENTS.md` | replace whatever is there |
-| `.gitignore` covering env, data, uploads, build output | fix before the next commit |
-| `.env.example` matching the keys the code reads | derive it from the code |
-| `docs/GUIDELINES.md` copied from the pattern standard and its checks | copy [site.md](site.md) in; add `## This repository` |
+| Present                                                                   | If missing                                           |
+| ------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `AGENTS.md` with a board or explicit boardless declaration and the quirks | build it from the list above                         |
+| `ROLES.md` naming the roles, with no board line                           | write it, including "one person does all"            |
+| README with no agent instructions                                         | move any board or role text into `AGENTS.md`         |
+| `CLAUDE.md` exactly `@AGENTS.md`                                          | replace whatever is there                            |
+| `.gitignore` covering env, data, uploads, build output                    | fix before the next commit                           |
+| `.env.example` matching the keys the code reads                           | derive it from the code                              |
+| `docs/GUIDELINES.md` copied from the pattern standard and its checks      | copy [site.md](site.md) in; add `## This repository` |
 
-A repository missing more than two of these gets a card of its own; it cannot be
-retrofitted inside an unrelated change.
+A repository missing more than two of these needs a dedicated standards change. On a
+board-backed project that is its own card; on a boardless project it is a separately
+reviewed change, not part of unrelated work.

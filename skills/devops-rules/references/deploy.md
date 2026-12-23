@@ -25,21 +25,30 @@ Back up what cannot be recovered from the repository:
 - whatever routes traffic to it — server config, proxy config, DNS records;
 - the record of where the backup went, in a place you will still find tomorrow.
 
-The repository is recoverable. Data, configuration and routing are not.
+The repository is recoverable. Data, configuration and routing are not. Backups containing
+secrets are encrypted, access-controlled and stored separately; follow
+[secrets.md](secrets.md) without displaying their contents.
 
 ## Configuration migration
 
 A rebuild renames keys, moves a file out of the served root, or changes which
 configuration file is read. Treat that as a migration, not a copy.
 
-- Read the old configuration and list every key and whether it holds a value. Never
-  print secret values.
+- Use the approved secret-aware configuration tool to compare old and new key names and
+  presence. Do not read or dump the whole file; its output is model context.
+- Record only which required keys are present, missing or renamed, never their values.
+- Write or rotate secrets through the deployment/secret-management mechanism with explicit
+  operator authorization. If no non-disclosing mechanism exists, the operator performs the
+  secret-entry step locally.
 - Write the new configuration at the path the new code expects, outside the served
-  root.
+  root and normally outside the application checkout.
 - Confirm it is ignored by version control, and confirm the application can read it
-  from the environment it actually runs in — not from your shell alone.
-- Keep the old file in the backup. Never leave two configuration files where one
-  application might read the wrong one.
+  from the environment it actually runs in — not from your shell alone. Check runtime
+  account, owner, group, mode and parent-directory access.
+- Keep the old file only in the protected backup. Never leave two configuration files where
+  one application might read the wrong one.
+- Verify the replacement and revoke the old credential after an intentional rotation;
+  removing a file does not revoke its secret.
 
 ## Verify before it is live
 
@@ -122,4 +131,5 @@ his to fix. Two lines is a good card comment.
 what he must confirm on the live site, what is still open. This is where the check
 results, the locale counts and the host changes belong.
 
-Move the card only when the thing that serves it is verified.
+Move a board-backed card to `Production` only when the deployed change is verified live;
+use `Done` when work is finished without going live.

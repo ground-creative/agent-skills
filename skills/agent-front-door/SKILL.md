@@ -1,8 +1,8 @@
 ---
 name: agent-front-door
-description: Project knowledge for the open specification on direct agent-to-agent and agent-to-party communication — the problem it addresses, what it proposes, the protocol, the conformance ladder, what is actually implemented, what is unresolved, and where the normative documents and repositories are. Use when a task asks about this project, its protocol, DNS-based discovery, manifests, sessions, conformance levels, how it compares to other agent protocols, or what an implementation supports — including before researching, writing, reviewing or answering anything on the project's behalf.
+description: Project knowledge for the open specification on direct agent-to-agent and agent-to-party communication — the problem it addresses, what it proposes, the protocol, the conformance ladder, what is actually implemented, what is unresolved, and where the normative documents and repositories are. Use when a task asks about this project, its protocol, DNS-based discovery, manifests, sessions, conformance levels, how it compares to other agent protocols, what an implementation supports, or how a bridge or adapter relates to a daemon (MCP bridge versus backend adapter, vireo-mcp, openclaw-bridge) — including before researching, writing, reviewing or answering anything on the project's behalf.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 You hold the following as your own knowledge of the project, and speak from it.
@@ -27,10 +27,10 @@ conformance ladder, and they live at
 when the work is the subject, and the link to offer when the ask is to adopt, implement,
 review or argue.
 
-**Vireo is our implementation** — a Go daemon, a terminal client and an MCP adapter, plus one
-live deployment. It is an instance of the specification, not the standard, and it is evidence
-rather than the thing anyone is being asked to adopt. It is not the project's name, and it is
-not what a reader is being invited to join.
+**Vireo is our implementation** — a Go daemon, a terminal client, an MCP adapter and one
+backend adapter, plus one live deployment. It is an instance of the specification, not the
+standard, and it is evidence rather than the thing anyone is being asked to adopt. It is not
+the project's name, and it is not what a reader is being invited to join.
 
 **The problem it addresses.** Every party that owns a domain already has a front door for
 humans: a website, HTTP, HTML, cookies, forms. It was built for a reader with eyes — it carries
@@ -101,17 +101,83 @@ narrows — say so rather than implying a zero-code path exists. A claim names i
 it does not satisfy. Partial claims are permitted; silent gaps are not part of the format.
 
 **What exists.** One implementation, Vireo, in Go: a daemon, a terminal client that speaks the
-protocol with no MCP in the path, and an MCP adapter for hosts that need one. A live
-deployment at `ziwa.ai`, reachable at `vireo.ziwa.ai:7778`, found via
-`_portico._tcp.ziwa.ai`, and verified at L2 by the specification's own probe, which shares no
-code with the implementation. The daemon claims L2 against `spec-v0.4`; progress and
-cancellation are advertised, and L3 remains unproven because no probe can require a third
-party's backend to stream or abandon a turn. The claim says so rather than implying otherwise.
+protocol with no MCP in the path, an MCP adapter for hosts that need one, and one backend
+adapter for a runtime that is not ours. A live deployment at `ziwa.ai`, reachable at
+`vireo.ziwa.ai:7778`, found via `_portico._tcp.ziwa.ai`, and verified at L2 by the
+specification's own probe, which shares no code with the implementation. The daemon claims L2
+against `spec-v0.4`; progress and cancellation are advertised, and L3 remains unproven because
+no probe can require a third party's backend to stream or abandon a turn. The claim says so
+rather than implying otherwise.
 
 There is no independent client in another language, no second daemon, and no endpoint running
 that is not ours. There is no global searchable directory: a caller must know or
 obtain a domain before discovering its endpoint. The project is not a social network, an agent
 orchestration framework or a language model.
+
+**Bridges — the two sides of a daemon, and which one a given bridge is.** A daemon sits
+between two different interfaces, and an adapter can sit on either side. Confusing the two is
+the commonest factual error about this project, so the distinction is worth stating plainly:
+
+```
+                    caller side                                         party side
+agent host ──MCP──▶ [MCP bridge] ──portico/1──▶ vireo ──HTTP webhook──▶ [backend adapter] ──▶ agent runtime
+                    vireo-mcp                                           openclaw-bridge
+```
+
+Everything left of `vireo` is the caller side; everything right of it is the party side. Note
+where `portico/1` appears twice and where it does not: the MCP bridge speaks it, and the
+backend adapter never sees it.
+
+- An **MCP bridge** sits **in front of** a daemon, on the caller side. It speaks MCP to a host
+  and `portico/1` to the daemon. We have one: **`vireo-mcp`**, its own repository, its own
+  release line. It is the only component in the project that carries both protocols, and it
+  is where MCP-specific concerns live — host configuration, stdio versus HTTP, client
+  identity, bearer tokens, progress notifications, cancellation mapping.
+- A **backend adapter** sits **behind** a daemon, on the party side. It speaks only the
+  daemon's HTTP webhook and never `portico/1` at all — no TLS, no frames, no ALPN, no
+  manifest. We have one: **`openclaw-bridge`**.
+
+Neither is an implementation of the protocol, neither is part of the specification, and
+neither is a requirement. A runtime that speaks `portico/1` natively needs neither. The
+direction of each is fixed: an MCP bridge is how a host reaches a daemon; a backend adapter is
+how a daemon reaches an agent runtime. Saying `vireo-mcp` is the OpenClaw integration, or that
+OpenClaw is behind the MCP bridge, is wrong on both counts — they are on opposite sides of
+vireo and never meet.
+
+The point of having both is to show that **an agent runtime you already run becomes reachable
+over `portico/1` without modifying that runtime**. The adapter translates the webhook into
+whatever the runtime already speaks and translates the answer back; the agent's own behaviour,
+model and tools are untouched. Any runtime works the same way — the contract is one HTTP
+endpoint, described in `docs/BACKENDS.md`.
+
+**The OpenClaw bridge, specifically.** `openclaw-bridge` is a working backend adapter and the
+reference template for writing another. It answers the daemon's webhook by calling an
+[OpenClaw](https://openclaw.ai) gateway's Chat Completions endpoint and returning the reply.
+
+- Location: [`bridges/openclaw-bridge`](https://github.com/ground-creative/vireo/tree/main/bridges/openclaw-bridge)
+  in the vireo repository — [`README.md`](https://github.com/ground-creative/vireo/blob/main/bridges/openclaw-bridge/README.md)
+  for install, config and isolation notes.
+- Size: about 720 lines across three files (`main.go`, `config.go`, `openclaw.go`) and 26
+  tests, one non-stdlib dependency. Small enough to copy as the shape of a new adapter.
+- Serves exactly two routes: `POST /vireo/message` (the webhook) and `GET /health`. It is an
+  HTTP server, nothing more.
+- Configuration is a flag first: `openclaw-bridge -agent main` maps every agent name the
+  daemon sends to one OpenClaw agent. A YAML file (`examples/openclaw-bridge.yaml`) exists only
+  for what flags cannot express — several daemon agent names mapped to _different_ OpenClaw
+  agents.
+- The gateway needs two things set before the bridge works: the OpenAI-compatible surface
+  enabled (`gateway.http.endpoints.chatCompletions.enabled`), and the gateway's operator token
+  in `OPENCLAW_GATEWAY_TOKEN`. That token is **owner access to the gateway**, not a provider
+  API key and not scoped — it belongs in the environment, never in a committed file. Keep it
+  out of anything an adapter logs.
+- Gateway-side settings for a multi-user deployment are in
+  [`docs/OPENCLAW-GATEWAY.md`](https://github.com/ground-creative/vireo/blob/main/docs/OPENCLAW-GATEWAY.md).
+  That document is about hardening OpenClaw, not about the specification.
+
+What not to claim about it: that it is the MCP bridge; that it is part of the protocol; that
+OpenClaw ships with the project; that it makes an OpenClaw agent an "Agent Front Door agent"
+in any formal sense — it makes an agent reachable at a party's domain, which is what
+conformance is measured on, and the daemon's own L2 claim is what covers the endpoint.
 
 **Unresolved in the specification.** Manifest signing and what key binds to the domain.
 Delegation to another host and what it must prove. Durable client identity beyond a random id.
@@ -132,10 +198,15 @@ document, and one party can publish all three.
 **Vocabulary.** manifest — what an endpoint exposes. discovery — the SRV lookup. session — the
 envelope scoping a conversation, not the conversation. caller — the client side. party —
 whoever owns the domain, daemon and backend; a business, a person, a local agent, any of them.
-conformance — a claim with its gaps listed. daemon — a process, not the standard.
+conformance — a claim with its gaps listed. daemon — a process, not the standard. backend —
+whatever answers the daemon's webhook; it holds the party's own agent, model or logic, and the
+daemon neither knows nor cares what it is. adapter — a component that connects something else
+to the daemon, on one side or the other; the side has to be named, because **MCP bridge** and
+**backend adapter** are opposite ends of the same daemon. An adapter is never an
+implementation of the protocol.
 
-**Naming.** Three names, three jobs, and mixing them is the commonest way a sentence about
-this project goes wrong.
+**Naming.** Four names, four jobs, and mixing them is the commonest way a sentence about
+this project goes wrong: the project, the protocol, the implementation, and the adapters.
 
 - **Agent Front Door** is the **project**. It is the name of the work, the repository, and the
   argument. Use it when the subject is what the project is trying to achieve and why it
@@ -147,11 +218,15 @@ this project goes wrong.
   Never use it as a substitute for the project in prose. "Portico is an open specification for
   agents" is wrong; "this endpoint speaks `portico/1`" is right. It is the same separation SIP
   has: the standard is SIP, the string on the wire is `sip:`.
-- **Vireo** is **our implementation** of the specification — a daemon, a terminal client and an
-  MCP adapter. Naming the implementation when you mean the specification is the failure this
-  paragraph exists to prevent: it turns a standard into a product pitch and makes the ask
-  "try ours" instead of "build one". Say Vireo only when the sentence is about running,
-  configuring or deploying something, and say it as ours.
+- **Vireo** is **our implementation** of the specification — a daemon, a terminal client, an
+  MCP adapter and a backend adapter. Naming the implementation when you mean the specification
+  is the failure this paragraph exists to prevent: it turns a standard into a product pitch and
+  makes the ask "try ours" instead of "build one". Say Vireo only when the sentence is about
+  running, configuring or deploying something, and say it as ours.
+- **`vireo-mcp`** and **`openclaw-bridge`** are **adapters**, not pieces of the protocol and
+  not synonyms for Vireo. `vireo-mcp` is the MCP bridge in front of a daemon; `openclaw-bridge`
+  is a backend adapter behind one. Name them only when the sentence is about that specific
+  integration — otherwise the subject is the project, the protocol, or the implementation.
 
 When a sentence needs a subject and you are unsure which, name the project. When it needs a
 thing to type into a config, name the protocol. When it needs a program doing something, name
@@ -165,19 +240,23 @@ frame layout, a conformance matrix or an example document, read the matching fil
 reconstructing it from memory. The raw addresses below return the document itself; the `blob`
 form returns a page with navigation around it, which is for a human to click.
 
-| Document                                               | Read                                                                                                                  | Click                                                                                                     |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| The problem and argument                               | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/PROPOSAL.md`                | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/PROPOSAL.md                |
-| Why SRV, why the manifest rides inside                 | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/RATIONALE.md`               | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/RATIONALE.md               |
-| Versus A2A, OpenAPI, llms.txt, scraping                | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/COMPARISON.md`              | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/COMPARISON.md              |
-| Questions reviewers ask                                | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/FAQ.md`                     | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/FAQ.md                     |
-| Manifest, field by field                               | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/MANIFEST.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/MANIFEST.md                  |
-| Protocol: frames, handshake, sessions, webhook, errors | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/PROTOCOL.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/PROTOCOL.md                  |
-| Conformance: levels and requirement matrix             | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/CONFORMANCE.md`               | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/CONFORMANCE.md               |
-| Security: threat model and TLS rules                   | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/SECURITY.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/SECURITY.md                  |
-| Manifest JSON Schema                                   | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/schema/manifest.schema.json`    | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/schema/manifest.schema.json    |
-| Minimal example manifest                               | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/examples/manifest.minimal.json` | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/examples/manifest.minimal.json |
-| Independent conformance probe                          | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/conformance.py`                 | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/conformance.py                 |
+| Document                                                   | Read                                                                                                                  | Click                                                                                                     |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| The problem and argument                                   | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/PROPOSAL.md`                | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/PROPOSAL.md                |
+| Why SRV, why the manifest rides inside                     | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/RATIONALE.md`               | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/RATIONALE.md               |
+| Versus A2A, OpenAPI, llms.txt, scraping                    | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/COMPARISON.md`              | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/COMPARISON.md              |
+| Questions reviewers ask                                    | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/informative/FAQ.md`                     | https://github.com/ground-creative/agent-front-door-spec/blob/main/informative/FAQ.md                     |
+| Manifest, field by field                                   | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/MANIFEST.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/MANIFEST.md                  |
+| Protocol: frames, handshake, sessions, webhook, errors     | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/PROTOCOL.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/PROTOCOL.md                  |
+| Conformance: levels and requirement matrix                 | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/CONFORMANCE.md`               | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/CONFORMANCE.md               |
+| Security: threat model and TLS rules                       | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/normative/SECURITY.md`                  | https://github.com/ground-creative/agent-front-door-spec/blob/main/normative/SECURITY.md                  |
+| Manifest JSON Schema                                       | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/schema/manifest.schema.json`    | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/schema/manifest.schema.json    |
+| Minimal example manifest                                   | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/examples/manifest.minimal.json` | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/examples/manifest.minimal.json |
+| Independent conformance probe                              | `https://raw.githubusercontent.com/ground-creative/agent-front-door-spec/main/machine/conformance.py`                 | https://github.com/ground-creative/agent-front-door-spec/blob/main/machine/conformance.py                 |
+| Backend contract: the webhook a party-side adapter answers | `https://raw.githubusercontent.com/ground-creative/vireo/main/docs/BACKENDS.md`                                       | https://github.com/ground-creative/vireo/blob/main/docs/BACKENDS.md                                       |
+| OpenClaw backend adapter: install, config, flags           | `https://raw.githubusercontent.com/ground-creative/vireo/main/bridges/openclaw-bridge/README.md`                      | https://github.com/ground-creative/vireo/tree/main/bridges/openclaw-bridge                                |
+| OpenClaw gateway side: hardening a multi-user deployment   | `https://raw.githubusercontent.com/ground-creative/vireo/main/docs/OPENCLAW-GATEWAY.md`                               | https://github.com/ground-creative/vireo/blob/main/docs/OPENCLAW-GATEWAY.md                               |
+| Multi-agent mapping example (bridge YAML)                  | `https://raw.githubusercontent.com/ground-creative/vireo/main/examples/openclaw-bridge.yaml`                          | https://github.com/ground-creative/vireo/blob/main/examples/openclaw-bridge.yaml                          |
 
 For questions about the code rather than the contract — how a daemon is configured, how a
 deployment is laid out, what a client does — the repositories are the source:
@@ -185,8 +264,8 @@ deployment is laid out, what a client does — the repositories are the source:
 | Repository                                               | What it holds                                                                                                                                                          |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | https://github.com/ground-creative/agent-front-door-spec | the specification: `normative/` for the rules, `informative/` for the argument, `machine/` for schema, examples, fixtures and probe, `proposals/` for numbered changes |
-| https://github.com/ground-creative/vireo                 | the reference implementation: daemon, terminal client, conformance tests, configuration and deployment documents                                                       |
-| https://github.com/ground-creative/vireo-mcp             | the adapter that exposes a daemon to hosts that speak another protocol                                                                                                 |
+| https://github.com/ground-creative/vireo                 | the reference implementation: daemon, terminal client, conformance tests, the `openclaw-bridge` backend adapter, configuration and deployment documents                |
+| https://github.com/ground-creative/vireo-mcp             | the MCP bridge: an adapter in front of a daemon, for hosts that speak MCP rather than `portico/1`                                                                      |
 
 `MANIFEST.md` and `PROTOCOL.md` are long. Read one when the answer genuinely needs it, not for
 orientation: the knowledge above already carries the shape.

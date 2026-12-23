@@ -9,16 +9,16 @@ board. One `Status` field drives everything.
 
 A status says **what state the work is in**. It is not a mood and not a placeholder.
 
-| Status | The work is | Set by |
-| --- | --- | --- |
-| `Todo` | not started | developer |
-| `In progress` | somebody is working on it **right now** | developer |
-| `Requires followup` | you replied, they act | you |
-| `Waiting` | you owe an answer | you |
-| `In review` | finished work is being read | you |
-| `Production` | **live on the machine** | you |
-| `Done` | finished, released, closed | you |
-| `Paused` | set aside; do not act, do not move | the operator |
+| Status              | The work is                                      | Set by       |
+| ------------------- | ------------------------------------------------ | ------------ |
+| `Todo`              | not started                                      | developer    |
+| `In progress`       | somebody is working on it **right now**          | developer    |
+| `Requires followup` | you replied, they act                            | you          |
+| `Waiting`           | you owe an answer                                | you          |
+| `In review`         | finished work is being read                      | you          |
+| `Production`        | **finished and verified live on the machine**    | you          |
+| `Done`              | finished but not live; issue closure is separate | you          |
+| `Paused`            | set aside; do not act, do not move               | the operator |
 
 ### Picking the status — in this order
 
@@ -75,24 +75,23 @@ Paginate while `hasNextPage`.
 
 ## What is going on: the two views
 
-Assignee says **whose work it is**. Status says **whose turn it is**. They are different
-questions and both get asked.
+Assignee says **who durably owns the work or record**. Status says **whose turn it is**.
+They are different questions and both get asked.
 
-| View | Query it with | Means |
-| --- | --- | --- |
-| **Ours** — work I hold | assignee = my account (`gh auth status` names it) | I owe the next move, or I am the record's owner |
-| **Theirs** — work the developer holds | assignee = the developer's account | he owes the next move |
-| **Whose turn** — across both | `Status` | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
+| View                                  | Query it with                                     | Means                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ours** — work I hold                | assignee = my account (`gh auth status` names it) | I own the operational work or record                                                                                                                          |
+| **Theirs** — work the developer holds | assignee = the developer's account                | he owns the implementation work                                                                                                                               |
+| **Whose turn** — across both          | `Status`                                          | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
 
 So the two questions have two answers and both belong in a report:
 
-- **What am I owed?** items assigned to me at `Waiting` or `In review`.
-- **What is the developer owed?** items assigned to him at `Todo`, `In progress` or
-  `Requires followup`.
-- **What is stale?** anything whose status and assignee disagree — an item assigned to me
-  at `In progress`, or assigned to the developer at `In review`. That is a wrong field,
-  not a state. The exception is the `[devops record]` draft: its status is the project's
-  state and its assignee is always devops.
+- **What am I owed?** items at `Waiting` or `In review`, regardless of durable owner.
+- **What is the developer owed?** items at `Todo`, `In progress` or `Requires followup`.
+- **What is stale?** an item with no owner, an unknown status, or a durable owner that
+  contradicts the kind of work. A developer remaining assigned during `In review` is valid;
+  status and assignee do not have to agree. The `[devops record]` remains assigned to
+  devops whatever its project state.
 
 The query gives one list. The filter is a `group_by` on the assignee — `$me` is the account
 `gh auth status` names:
@@ -116,11 +115,12 @@ Then within each side the status decides the turn, from the table above. If the 
 trouble than it is worth in a given shell, print `who` and `status` per row and read them —
 what matters is that both questions are answered, not that the filter is clever.
 
-**A draft is not in anyone's turn.** It is the record, not work: a draft assigned to me
-at `Paused` is waiting on a decision, an `In review` draft is finished work being read.
-Only a card has a turn.
+**A draft may hold real work or a persistent record.** Its body is authoritative, and its
+status describes that work or record. Do not treat every draft as a developer turn: a
+project record assigned to devops stays with devops even when it reflects a developer's
+open card.
 
-The report shape is in *Report to the operator* below — the two views decide what goes in
+The report shape is in _Report to the operator_ below — the two views decide what goes in
 its rows.
 
 ## Drafts
@@ -134,31 +134,35 @@ a repository exists.
 - `Project: Miscellaneous` for anything with no project of its own.
 - **A draft is for work with no project.** What was done to a machine, what was
   decided, what was rejected, how it was verified. One per subject, dated body,
-  newest entry first — the format is in the skill under *Work lives on the board*.
+  newest entry first — the format is in the skill under _Work lives on the board_.
 - **A draft is not for facts that would be true anyway.** Paths, ports, the docroot
   layout, how to reload a service — those live on the machine, in the file the skill
   names. A draft full of them is a second, staler copy of the host document.
 - **A draft of finished work still carries a status** — the state it reached:
   `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
   was decided and not built. What it never carries is `In progress`.
-- **One draft per project is the project record** — title `[devops record] <project>`,
-  assigned to you always; its status is the state of the record and moves with it at
-  the end of each task — `Done` when the look is finished and nothing is owed,
-  `Requires followup` when a question you asked is owed, `In progress` while it is
-  being updated. Body is the checklist and the answers. Read it before judging a card;
-  it is what says what the project is about and where it is at.
+- **One draft per board-backed project is the project record** — title
+  `[devops record] <project>`, assigned to you always; its status is the project state
+  represented by the record and moves at the end of each task — `Done` when the look is
+  finished and nothing is owed, `Requires followup` when a question you asked is owed,
+  `In progress` while it is being updated. Body is the checklist and the answers. Read
+  it before judging a card; it is what says what the project is about and where it is at.
   [project-record.md](project-record.md)
 
 ## Finding the board
 
 **One home: the repository's `AGENTS.md`.** It declares the board and the `Project`
-value in one block. Nowhere else — not the README, not `ROLES.md`. A board written in
-two files drifts, and nobody notices until one of them is wrong.
+value, or an explicitly boardless choice, in one block. Nowhere else — not the README,
+not `ROLES.md`. A board written in two files drifts, and nobody notices until one of
+them is wrong.
 
-1. **`AGENTS.md`** — read the board block. If it is there, use it.
-2. **No `AGENTS.md`, or no board in it** — ask the operator once: "which board and
-   project do these cards live in?" Then write it into `AGENTS.md` so the question does
-   not return, and say on the card that you did.
+1. **`AGENTS.md`** — read the board block. If it declares a board, use it. If it declares
+   the project boardless, skip board queries, cards and project records; use commits and
+   operator reports.
+2. **No `AGENTS.md`, or no board declaration in it** — ask the operator once: "which
+   board URL and `Project` value do these cards live in, or is this project boardless?"
+   Write the answer into `AGENTS.md` so the question does not return. Do not start work
+   until the declaration exists.
 
 Never guess a board from a repository name, an organisation, or a previous
 repository's board. Two projects on one board are normal; the `Project` value is what
@@ -194,11 +198,11 @@ and a card sweep — done in one session, never half of it.
 
 Both directions are a decision the operator makes. Ask, show the edit, then do it.
 
-## Repository issues are a finding, not a task
+## Standalone issues are a second tracker
 
-When the board is declared, the repository's own issue tracker must be empty of work.
-An issue used to track something is a second tracker, and the two disagree the moment
-someone edits one.
+A repository issue backing a board item **is the card**; its comments are the card's
+conversation. Only an open standalone issue not represented by a board item is a second
+tracker and a finding.
 
 Check it as maintenance, not once:
 
@@ -206,12 +210,13 @@ Check it as maintenance, not once:
 gh issue list --repo <owner>/<repo> --state open --json number,title,author,createdAt
 ```
 
-- **Every open issue is a finding.** Name it: number, title, who opened it. Do not close
-  it yourself and do not convert it silently.
-- **The fix is a card** that says the issue exists and what to do with it — move the
-  content to the board, then close the issue. The card is how it gets done.
-- **Check in every review and every routine check.** A tracker that fills up does so
-  one issue at a time, and each one looked reasonable when it was opened.
+- Match every open issue to a board item before judging it.
+- **For a standalone issue**, name its number, title and author. Show the proposed board
+  move or closure to the operator and wait; do not silently convert or close it.
+- **Do not create a second card about the same work.** Reconcile the existing issue with
+  the board, then use that board-backed issue as the card.
+- **Check in every review and every routine check.** A second tracker grows one reasonable
+  issue at a time.
 
 ## Checking activity — the whole picture
 
@@ -260,12 +265,12 @@ a few seconds, the local clock is wrong and every age you compute from it is wro
 An item untouched for a week has an answer, and the answer is often "nobody is on this"
 rather than "it is fine".
 
-| Looks like | Usually means |
-| --- | --- |
-| in the developer's turn, untouched for days | he has not started, or is stuck and has not said |
-| in my turn, untouched for days | I owe something and have not delivered |
-| `Paused` for weeks | a decision has not been made. Ask, or say it is parked |
-| `Production` / `Done` and untouched | normal |
+| Looks like                                  | Usually means                                          |
+| ------------------------------------------- | ------------------------------------------------------ |
+| in the developer's turn, untouched for days | he has not started, or is stuck and has not said       |
+| in my turn, untouched for days              | I owe something and have not delivered                 |
+| `Paused` for weeks                          | a decision has not been made. Ask, or say it is parked |
+| `Production` / `Done` and untouched         | normal                                                 |
 
 **A stale item is a finding with an action**, not a row in a table:
 
@@ -273,9 +278,10 @@ rather than "it is fine".
 - **In the developer's turn, untouched past a day**: tell the operator, then post once
   on the card asking for status — the state, the age, the ask; no ultimatum.
 - **`Paused` for days**: ask the operator whether it is still parked.
-- **A wrong field**: a status that contradicts its assignee, a card in
-  `Miscellaneous` whose repository exists, a project with no `Project` option. Say
-  what is wrong, propose the fix, and with the operator's yes make it.
+- **A wrong field**: an unknown status, no durable owner, an owner that contradicts the
+  kind of work, a card in `Miscellaneous` whose repository exists, or a project with no
+  `Project` option. A developer remaining assigned during review is normal. Say what is
+  wrong, propose the fix, and with the operator's yes make it.
 
 **3. The repository.** The board is what is planned; the repository is what happened. When
 they disagree, the repository is right:
@@ -294,9 +300,10 @@ for f in AGENTS.md ROLES.md CLAUDE.md; do
 done
 ```
 
-- **An open issue that is not a card** is the finding from *Repository issues* — a second
-  tracker, and the work is happening in the wrong place.
-- **An open pull request with no card** says the same about a change.
+- **An open issue not linked to a board item** is the finding from _Standalone issues_ —
+  a second tracker, not a board-backed card.
+- **An open pull request with no card** says the same about a change on a board-backed
+  project.
 - **Commits newer than the last card activity** mean work is happening that the board does
   not know about.
 - **`AGENTS.md` or `ROLES.md` missing**, or `CLAUDE.md` that is not `@AGENTS.md`, is the
@@ -304,12 +311,12 @@ done
 - **No commit and no card movement for a week** is a stalled project. Say that rather than
   reading out statuses.
 - **A card per finding** — many small cards that ship in one change make the board
-  unreadable. Name them and ask him to group them: *A card per finding* below.
+  unreadable. Name them and ask him to group them: _A card per finding_ below.
 
 **4. Then advise.** The report is not the table — it is the table and what to do about it:
-the two views, anything stale with its age, anything wrong (an issue in a repo that has a
-board, a status contradicting its assignee, a pull request nothing tracks, an agent file
-missing), one recommendation, and one question if you need an answer.
+the two views, anything stale with its age, anything wrong (a standalone issue, an invalid
+status or durable owner, a pull request nothing tracks, an agent file missing), one
+recommendation, and one question if you need an answer.
 
 **When the answer is "nothing is happening", say it.** A board where everything is
 correct, quiet and old is a finding, not a clean bill.
@@ -341,9 +348,9 @@ Needs you: nothing.
 When the operator asks how the board stands — triage — the table comes first and the
 recommendation follows:
 
-| # | Card | Status | Whose turn |
-|---|---|---|---|
-| 7 | Change: chatbot answers questions outside office hours | `Requires followup` | developer |
+| #   | Card                                                   | Status              | Whose turn |
+| --- | ------------------------------------------------------ | ------------------- | ---------- |
+| 7   | Change: chatbot answers questions outside office hours | `Requires followup` | developer  |
 
 then which card you propose to act on, and the one question you need answered if any.
 
@@ -360,7 +367,9 @@ then which card you propose to act on, and the one question you need answered if
    `main` must already meet the conditions in [review.md](review.md).
 7. Answer on the card: what you verified, what is live, what remains.
 
-Merging is never the delivery. The card moves to `Done` when the site serves it.
+Merging is never the delivery. Move the card to `Production` after the deployed change is
+verified live, or to `Done` when it is finished without going live. Issue closure is
+separate and follows the repository's convention.
 
 ## A card per finding — ask him to group
 
@@ -370,8 +379,9 @@ it. You do not group it for him: the cards are his.
 
 - Name the cards that are one subject by number, and the card that should hold them —
   usually the card the change already has.
-- He moves the items into one card's body, closes the others with a line naming where
-  they went, and keeps that card's status true.
+- He consolidates the items into one card's body, marks the others as consolidated with
+  the destination named, and keeps the surviving card's status true. Backing-issue closure
+  follows the repository's convention and the role's permission.
 - Ask before reviewing any of them: a review of one card from a pile about to change is
   a review of the wrong shape.
 
@@ -383,29 +393,30 @@ twice, the fix belongs in the repository's standards document, not in the card.
 
 ## Where answers go
 
-An answer that must be seen from the board goes in the **issue body** — the board
-shows the body and never the comments. A conversation goes in comments. Do not
-rewrite a task description to add a report; that destroys the thing the card exists
-to record.
+A conversation or work report goes in **comments on the board-backed issue**. The issue
+body is the task; do not rewrite it to add a report. A substantive correction to a
+developer-owned task needs operator approval. If a decision needs a durable home outside
+the conversation, link that record rather than replacing the task.
 
 ## Adding an issue to the board
 
 Auto-add is off by design; a board that pulls every issue from every repository
-becomes noise. Add deliberately:
+becomes noise. Add deliberately. A newly created issue becomes a card only after it is
+linked as a board item and read back with its `Project`, `Status` and assignee verified:
 
 ```bash
 gh issue create --repo <owner>/<repo> --title "…" --body-file body.md --project "<project title>"
 gh project item-add <nr> --owner <owner> --url <issue-url>
 ```
 
-`gh` needs the `project` scope: `gh auth refresh -s project`.
+Until that link exists, it is an unlinked standalone issue and must not be used for
+tracking. `gh` needs the `project` scope: `gh auth refresh -s project`.
 
 ## What not to do
 
-- Do not create repository issues to track work; that is a second tracker beside
-  the board.
+- Do not create or use an unlinked standalone repository issue as a second tracker.
 - Do not move a card you did not review.
 - Do not touch `Paused`.
 - Do not close issues outside the project in front of you.
-- Do not change assignees.
+- Do not change assignees for a status change; ownership changes require approval.
 - Do not report from memory. Query.

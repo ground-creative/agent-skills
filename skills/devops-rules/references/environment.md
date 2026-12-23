@@ -24,18 +24,18 @@ documents, never one shared file with sections for each.
 
 Anything missing is the first thing you write, before the task you were given.
 
-| Section | Because |
-| --- | --- |
-| What this machine is — provider, OS, purpose | so a stranger knows whether they are on the right box |
-| What runs here — services, containers, processes, ports | the map |
-| How to reach it and how to act on it — the command prefix, the account | saves an hour of guessing per session |
-| How to validate and reload — the exact commands | the difference between a change and an outage |
-| Where the data is | what a backup must cover, and what a delete destroys |
-| What schedules exist, when they last ran, when they are next due | the only answer to "is it alive" |
-| What must not be edited | the files whose loss is not a git checkout away |
-| Known quirks | the things that cost somebody a day |
-| What was decided, and why | so it is not re-decided next month |
-| The date it was last reviewed | a map with no date is a guess |
+| Section                                                                | Because                                               |
+| ---------------------------------------------------------------------- | ----------------------------------------------------- |
+| What this machine is — provider, OS, purpose                           | so a stranger knows whether they are on the right box |
+| What runs here — services, containers, processes, ports                | the map                                               |
+| How to reach it and how to act on it — the command prefix, the account | saves an hour of guessing per session                 |
+| How to validate and reload — the exact commands                        | the difference between a change and an outage         |
+| Where the data is                                                      | what a backup must cover, and what a delete destroys  |
+| What schedules exist, when they last ran, when they are next due       | the only answer to "is it alive"                      |
+| What must not be edited                                                | the files whose loss is not a git checkout away       |
+| Known quirks                                                           | the things that cost somebody a day                   |
+| What was decided, and why                                              | so it is not re-decided next month                    |
+| The date it was last reviewed                                          | a map with no date is a guess                         |
 
 ## Local environments count
 
@@ -56,17 +56,17 @@ only exists on one laptop.
 Before the document is found — or when there is none — read the machine from what it
 tells you. This is not the document; it is how you know which document to look for.
 
-| Evidence | What it means |
-| --- | --- |
+| Evidence                                                           | What it means                                                              |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
 | `/.dockerenv`, a container hostname, `cgroup` naming docker or k8s | you are inside a container, not on the host. The host has its own document |
-| `docker ps` returns services you did not start | a host running others' work — read before touching anything |
-| `systemctl` exists and has units | a long-lived server, likely production if it has a proxy and certificates |
-| no `systemctl`, a laptop hostname, a desktop environment | somebody's workstation; production facts do not apply |
-| the tree is a git checkout with a remote | the code came from somewhere, and that somewhere is authoritative |
-| the tree has no `.git` | the code was copied, and this copy is the only one — say so before editing |
-| a `Makefile`, `package.json`, `composer.json`, `requirements.txt` | the project's own commands exist; use them, not your habits |
-| `/etc/nginx`, `/etc/apache2`, a proxy on 80/443 | something routes traffic here; find out what before deploying |
-| certificates with dates | something renews them, or nobody does. Find which, and when |
+| `docker ps` returns services you did not start                     | a host running others' work — read before touching anything                |
+| `systemctl` exists and has units                                   | a long-lived server, likely production if it has a proxy and certificates  |
+| no `systemctl`, a laptop hostname, a desktop environment           | somebody's workstation; production facts do not apply                      |
+| the tree is a git checkout with a remote                           | the code came from somewhere, and that somewhere is authoritative          |
+| the tree has no `.git`                                             | the code was copied, and this copy is the only one — say so before editing |
+| a `Makefile`, `package.json`, `composer.json`, `requirements.txt`  | the project's own commands exist; use them, not your habits                |
+| `/etc/nginx`, `/etc/apache2`, a proxy on 80/443                    | something routes traffic here; find out what before deploying              |
+| certificates with dates                                            | something renews them, or nobody does. Find which, and when                |
 
 Two questions the evidence must answer before any work:
 
@@ -76,7 +76,6 @@ Two questions the evidence must answer before any work:
 
 State which it is, once, at the start. "This is a container on a shared host; the host
 document is elsewhere" prevents an hour of editing the wrong layer.
-
 
 ## When it does not exist
 
@@ -94,15 +93,20 @@ Do not proceed on assumptions. That is how a session spends an hour on the wrong
 Work from evidence, never from habit. Everything below is a command whose output you put
 in the document.
 
-| Section | Get it from |
-| --- | --- |
-| What this machine is | `hostname`, `cat /etc/os-release`, the provider's panel |
-| What runs here | `ps aux`, `systemctl list-units --type=service --state=running`, or `docker ps` |
-| Ports and what listens | `ss -tlnp`, or the runtime's own port mapping |
-| Mounts and where the data is | `findmnt`, then the directories that grow |
-| Schedules | `systemctl list-timers`, `crontab -l`, or whatever the runtime uses |
-| What must not be edited | the files that are root-owned, or hold secrets, or are not in git |
-| Quirks | whatever surprised you — write it the moment it does |
+| Section                      | Get it from                                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| What this machine is         | `hostname`, `cat /etc/os-release`, the provider's panel                                                           |
+| What runs here               | `systemctl list-units --type=service --state=running`, or `docker ps`; process identity without command arguments |
+| Ports and what listens       | `ss -tlnp`, or the runtime's own port mapping                                                                     |
+| Mounts and where the data is | `findmnt`, then the directories that grow                                                                         |
+| Schedules                    | `systemctl list-timers`, `crontab -l`, or whatever the runtime uses, with secret values redacted before output    |
+| What must not be edited      | the files that are root-owned, or hold secrets, or are not in git                                                 |
+| Quirks                       | whatever surprised you — write it the moment it does                                                              |
+
+Never copy raw process arguments, environment values, configuration or credentials into
+command output or this document. Process listings can contain passwords and tokens; use a
+non-disclosing system view. If an observation command cannot suppress them, ask the operator
+for the sanitized result. Follow [secrets.md](secrets.md).
 
 **Write it in the order you learned it**, and say where each fact came from when it is
 not obvious. A future reader can then tell a fact from an inference.

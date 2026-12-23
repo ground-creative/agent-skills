@@ -5,16 +5,20 @@ kind of service changes the detail, not the procedure.
 
 ## The order, always
 
-1. **Reproduce it.** One command, the same way each time, before any theory.
-2. **Read the actual error.** Not the summary, not what it usually means.
+1. **Reproduce it.** One command, the same way each time, before any theory. Its output must
+   pass through the project's approved value-suppressing diagnostic mechanism.
+2. **Read the actual error through that redacting mechanism.** Logs, traces, configuration,
+   data files and command output can contain credentials or personal data; raw reads are not
+   permitted. Without an approved redacting reader, ask the operator to supply only the
+   sanitized error and category. Follow [../secrets.md](../secrets.md).
 3. **Name the layer**, and test the cheapest first:
 
-| Layer | Ask | Typical tell |
-|---|---|---|
-| **Route** | did the request arrive at the right place? | 404, 502, 504, wrong service answering, TLS failure, connection refused |
-| **Application** | did the code do what it says? | 500, empty body, 200 with nothing in it, a job that exits non-zero |
-| **Runtime** | is the thing that serves it running? | down, restarting, healthy but stale, out of memory |
-| **State** | is the data what you think? | works once then not, right file wrong contents, cache, disk full |
+| Layer           | Ask                                        | Typical tell                                                            |
+| --------------- | ------------------------------------------ | ----------------------------------------------------------------------- |
+| **Route**       | did the request arrive at the right place? | 404, 502, 504, wrong service answering, TLS failure, connection refused |
+| **Application** | did the code do what it says?              | 500, empty body, 200 with nothing in it, a job that exits non-zero      |
+| **Runtime**     | is the thing that serves it running?       | down, restarting, healthy but stale, out of memory                      |
+| **State**       | is the data what you think?                | works once then not, right file wrong contents, cache, disk full        |
 
 Do not skip to the application because the application is what you know.
 
@@ -61,13 +65,17 @@ Do not skip to the application because the application is what you know.
 - **Cache** — the most common cause of "I changed it and nothing happened". Confirm the
   change is on disk, then that it is being served, then that it is not cached.
 - **Permissions** — a file that cannot be written looks like an application bug. Check
-  the owner and mode of the file that failed, not its directory.
+  the owner and mode of the file and its parent directories.
 - **Disk and inodes** — a full disk produces every error at once. Check both before any
   theory about code.
-- **The data** — the file is there and its contents are wrong. Read it.
+- **The data** — compare only the required fields through an approved redacted reader.
+  Do not read unknown file contents raw; ask the operator for sanitized values when no such
+  reader exists.
 
 ## Never
 
+- Never expose raw logs, traces, configuration, environment, process arguments or unknown
+  data files to model context while diagnosing a service.
 - Never change something you do not understand to see whether it helps. That turns one
   fault into two, and the second has no error message.
 - Never test a production fix by repeating the failing action until it works.

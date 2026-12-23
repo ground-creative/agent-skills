@@ -81,13 +81,13 @@ shape in one sentence they can disagree with:
 > "Mostly pages and forms with a contact form — a server-rendered site, not a web app.
 > Is that right?"
 
-| What they described | The shape |
-| --- | --- |
-| Pages people read, a form, content that changes now and then | server-rendered site |
-| Accounts, plans, entitlements, an app-like interface | a web application |
-| APIs, background jobs, integrations, no interface of its own | a service |
-| Data collection, scheduled work, reports | a job or a data service |
-| Something that already exists and is being replaced | read that first, then decide |
+| What they described                                          | The shape                    |
+| ------------------------------------------------------------ | ---------------------------- |
+| Pages people read, a form, content that changes now and then | server-rendered site         |
+| Accounts, plans, entitlements, an app-like interface         | a web application            |
+| APIs, background jobs, integrations, no interface of its own | a service                    |
+| Data collection, scheduled work, reports                     | a job or a data service      |
+| Something that already exists and is being replaced          | read that first, then decide |
 
 If two shapes fit, say which you would pick and why in one line, and let them correct
 you.
@@ -117,13 +117,14 @@ one with none.
 
 Put them where they will be used, not in a chat log that dies with the session:
 
-1. **The card** — the plain-words summary: what it is, who for, what exists, what is
-   outside the software, what must be true before launch. This is what the operator
-   re-reads in three weeks.
-2. **The repository, once it exists** — `AGENTS.md` for the board and the branches,
-   the README's first two sentences for what it is, and the standard for the pattern.
-3. **The gaps** — anything unanswered that blocks building, as numbered questions on
-   the card. Not a list of nice-to-haves.
+1. **On a board-backed project, the card** — the plain-words summary: what it is, who
+   for, what exists, what is outside the software, what must be true before launch.
+   Boardless projects keep that summary in repository documentation and the operator report.
+2. **The repository, once it exists** — `AGENTS.md` for the board or boardless declaration
+   and the branches, the README's first two sentences for what it is, and the standard for
+   the pattern.
+3. **The gaps** — anything unanswered that blocks building, as numbered questions on the
+   board-backed card or to the operator for boardless work. Not a list of nice-to-haves.
 
 ## Knowing when to stop asking
 
@@ -135,16 +136,17 @@ Stop when you can answer all of these:
 - what data and rules it has to hold;
 - what already exists and must survive;
 - who decides the details you cannot invent;
-- **who can reach the board, and from which machine.**
+- **for board-backed work, who can reach the board, and from which machine.**
 
 If one of those is missing, that is the next question. If all of them are answered, the
 rest can be decided while building — and the operator should be told that building is
 starting, not asked to approve a plan.
 
-## Prove the board works before the project starts
+## Prove the board works before a board-backed project starts
 
 A board nobody can write to is not a board, and finding that out three tasks in stops
-everything that depends on it. So it is verified at intake, not assumed:
+everything that depends on it. So it is verified at intake when a board was chosen, not
+assumed:
 
 ```
 gh auth status                       # the account and the scopes
@@ -177,6 +179,8 @@ read it back                          # the field and the status landed
 
 ## What to record, in one place
 
-Keep the intake answers in the card body, so the thread is the history and the body is
-the current truth. When an answer changes, update the body and say what changed on the
-card — not twice in two places.
+For board-backed work, keep the intake answers in the card body, so the thread is the
+history and the body is the current truth. When an answer changes, update the body and
+say what changed on the card — not twice in two places. For explicitly boardless work,
+keep the current answers in repository documentation and record accepted changes in
+commits and operator reports.

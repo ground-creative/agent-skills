@@ -84,16 +84,16 @@ itself does not belong there — a growing list inside a project is noise.
 Eight groups. Run them in order for a full check, or pick the one you were asked
 about. None depends on another.
 
-| Group | Question it answers |
-| --- | --- |
-| 1 Space | Is the disk filling? |
-| 2 Growth | What is getting bigger, and is it bounded? |
-| 3 Exposure | What is reachable that should not be? |
-| 4 Certificates | What expires soonest, and did renewal run? |
-| 5 Scheduled work | Did the jobs run and succeed? |
-| 6 Runtime health | Are the services up, and why did they restart? |
-| 7 Backups | When was the last one, and has a restore been tried? |
-| 8 Updates | What is held back or unpinned? |
+| Group            | Question it answers                                  |
+| ---------------- | ---------------------------------------------------- |
+| 1 Space          | Is the disk filling?                                 |
+| 2 Growth         | What is getting bigger, and is it bounded?           |
+| 3 Exposure       | What is reachable that should not be?                |
+| 4 Certificates   | What expires soonest, and did renewal run?           |
+| 5 Scheduled work | Did the jobs run and succeed?                        |
+| 6 Runtime health | Are the services up, and why did they restart?       |
+| 7 Backups        | When was the last one, and has a restore been tried? |
+| 8 Updates        | What is held back or unpinned?                       |
 
 Each group below says what to run and what is worth noticing.
 
@@ -159,8 +159,8 @@ That is enough to decide. A long report is not a better check.
 
 ## Recording
 
-Write the entry to `<dir>/routine/<date>.md` in the shape shown under *What an entry
-contains*. One file per check, written once, never edited afterwards.
+Write the entry to `<dir>/routine/<date>.md` in the shape shown under _What an entry
+contains_. One file per check, written once, never edited afterwards.
 
 Then update the host's own map if the check revealed that the map is wrong — a port
 that moved, a service that is not where it is described, a job that nobody knew was
@@ -169,8 +169,9 @@ job.
 
 ## The project records
 
-Each project on the host has a record draft on the board — `[devops record] <project>`,
-assigned to devops at `In progress`. Read every one: what the project is, where it
-is at, which *Checked* dates are stale, what is open. A stale row is a finding for
-the report; updating the row is the record's own edit. One read tells you what the
-host check does not: which project this is and what state it is in.
+Only when the operator explicitly authorized a host-wide check: read each board-backed
+project record on this host — `[devops record] <project>`. Records retain their devops
+assignee and current status; do not set every record to `In progress`. Skip boardless
+projects, unrelated cards and other hosts. Read what each project is, where it is at,
+which _Checked_ dates are stale and what is open. A stale row is a finding for the report;
+updating that row is the record's own edit.

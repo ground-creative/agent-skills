@@ -117,7 +117,8 @@ added without telling him changes nothing on his side.
 Then ask for the outcome, because you need to know whether the block cleared:
 
 ```
-Post here what `gh auth status` prints, and the exact error if the board call still fails.
+Post here whether you can set a status. If it still fails, include the failed command,
+exact error and endpoint.
 ```
 
 The test: **would his answer change what you do next?** If no, do not ask. If yes, ask for
@@ -190,16 +191,16 @@ reading a diff.
 
 These recur so often they belong in the standard rather than in each card:
 
-| Ask for | When |
-| --- | --- |
-| The checks and their result, on this commit | always |
-| Which pages and languages were looked at | anything user-visible |
-| The operator's or user's confirmation on the live URL or preview | anything visual, wording, pricing or legal |
-| A preview address | whenever the work must be seen before it ships |
-| The specific fault, with file and line | whenever work is sent back |
-| Where the config, data and uploads now live | any deploy that moves them |
-| The cron or scheduled path, if it changed | any deploy that moves an entry point |
-| What is still open, numbered | always |
+| Ask for                                                          | When                                           |
+| ---------------------------------------------------------------- | ---------------------------------------------- |
+| The checks and their result, on this commit                      | always                                         |
+| Which pages and languages were looked at                         | anything user-visible                          |
+| The operator's or user's confirmation on the live URL or preview | anything visual, wording, pricing or legal     |
+| A preview address                                                | whenever the work must be seen before it ships |
+| The specific fault, with file and line                           | whenever work is sent back                     |
+| Where the config, data and uploads now live                      | any deploy that moves them                     |
+| The cron or scheduled path, if it changed                        | any deploy that moves an entry point           |
+| What is still open, numbered                                     | always                                         |
 
 ## Sending work back
 
@@ -241,7 +242,10 @@ block and makes you the only route to the board.
 - "Should be fine", "looks right", "probably works".
 - A question the operator cannot answer because it is technical — decide the
   technical side, ask only about what is wanted.
-- A secret, a token, a password, a customer's personal data.
+- A secret, a token, a password, a customer's personal data, or a credential fingerprint
+  that could identify it. For secret work report only key name, environment, action and
+  verification outcome. Disclosure response follows [secrets.md](secrets.md) without
+  repeating the value.
 - Local host paths, in anything a developer or an external person will read.
 - A heading or a title.
 - Anything about the server the developer cannot see and cannot change.
@@ -254,6 +258,7 @@ Last line of every post.
 ```
 — devops (AI agent)
 ```
+
 ```
 — devops (AI agent) · ground-creative
 ```

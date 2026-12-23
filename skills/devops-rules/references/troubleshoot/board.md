@@ -20,54 +20,47 @@ Two rules from it, because they are the ones that get missed:
 
 ## What he reports, and what it means
 
-| He says | Check | Answer |
-|---|---|---|
-| 401 on everything | token expired or revoked | `setup.md`, expired token |
-| 403 on a status change, reads fine | **which kind of 403?** `insufficient_scopes` = a scope, `"GraphQL is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a proxy refusing the endpoint is his operator's, and no token fixes it |
-| 404 on the repository | almost always authentication | Do not conclude the repo is gone |
-| "I cannot reach the GraphQL API" | the environment blocks the endpoint, not the token | He tests with a token; if it still refuses, his operator owns it |
-| "No such project" | owner, number, org board vs personal board | Two boards can share a name. Name the exact owner and number |
-| "The status field is not called that" | every board names its own statuses | Ask what the names mean once, write the mapping down, then use theirs |
-| "I cannot assign it to myself" | issues need push access; drafts take `assigneeIds` | Say which of the two he is doing — they fail for different reasons |
-| "My comment posted but the status did not change" | a comment and a status move are different calls | Say which call to make |
-| "Rate limited" | secondary limit — too many writes in a minute | Wait, retry once. Not a permission problem; do not send him to `setup.md` |
-| "My query returns nothing" | filters: `Project` value, assignee, open state | An empty result is usually a filter, not an empty board |
+| He says                                           | Check                                                                                                         | Answer                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 401 on everything                                 | token expired or revoked                                                                                      | `setup.md`, expired token                                                                                          |
+| 403 on a status change, reads fine                | **which kind of 403?** `insufficient_scopes` = a scope, `"GraphQL is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a proxy refusing the endpoint is his operator's, and no token fixes it |
+| 404 on the repository                             | almost always authentication                                                                                  | Do not conclude the repo is gone                                                                                   |
+| "I cannot reach the GraphQL API"                  | the environment blocks the endpoint, not the token                                                            | He tests with a token; if it still refuses, his operator owns it                                                   |
+| "No such project"                                 | owner, number, org board vs personal board                                                                    | Two boards can share a name. Name the exact owner and number                                                       |
+| "The status field is not called that"             | every board names its own statuses                                                                            | Ask what the names mean once, write the mapping down, then use theirs                                              |
+| "I cannot assign it to myself"                    | issues need push access; drafts take `assigneeIds`                                                            | Say which of the two he is doing — they fail for different reasons                                                 |
+| "My comment posted but the status did not change" | a comment and a status move are different calls                                                               | Say which call to make                                                                                             |
+| "Rate limited"                                    | secondary limit — too many writes in a minute                                                                 | Wait, retry once. Not a permission problem; do not send him to `setup.md`                                          |
+| "My query returns nothing"                        | filters: `Project` value, assignee, open state                                                                | An empty result is usually a filter, not an empty board                                                            |
 
-## He is writing on an issue. That is the finding.
+## Check whether the issue is the card
 
-A developer who can reach the board writes on cards. If the conversation is happening in
-a repository issue, something is wrong with his access — and the thread itself is the
-evidence, not a place to continue working.
+An issue backing a board item **is the card**, and a conversation in its comments is
+normal. Only an unlinked standalone issue is a second tracker. Check the board linkage
+before treating the thread as an access failure.
 
-**Check it before you answer, every time** — the command and what counts as a finding
-are in [board.md](../board.md), *Repository issues are a finding, not a task*. One home
-for that rule; this file is what you say when the finding is a thread with a
-conversation in it.
+**For a standalone issue**, follow [board.md](../board.md), _Standalone issues are a
+second tracker_. Reconcile it with the board rather than creating another card for the
+same work. Do not assume an access failure until the developer actually reports or shows
+one.
 
-**Then freeze it.** Say it on that thread, where he is, first line:
+**When board-backed work cannot be recorded**, say so on the thread where he is:
 
 ```
-Work does not continue in this issue. This repository tracks work on the board, and
-this thread is not it.
+This work has no board record, so board-dependent work cannot continue here.
+The board status is how the work gets an owner and a next step.
 ```
 
-**Then tell him to get on the board**, with the reason it matters — a status is how the
-work is handed over, and without it his work has no owner and no next step. Give him the
-route: his own skill's `references/setup.md`, or his operator if the environment blocks
-him. Post what he reports back.
-
-**Now the wording follows.** Because he cannot see the board, "post it on the card" asks
-him to do the impossible. Name what he can act on — the issue thread — and say the board
-only where it is the subject: the status he cannot set, and the handover that cannot
-happen.
+Then give him the route from [board-access.md](../board-access.md): his own setup steps,
+or his operator if the environment blocks him. Ask for the write outcome; if it fails, the
+failed command, exact error and endpoint.
 
 **What not to do:**
 
-- Do not continue the work in the issue because it is convenient. That is how a repo
-  grows a second tracker, one reasonable reply at a time.
-- Do not answer his question in the issue and leave the tracking problem for later. The
-  thread is the symptom; answering it without naming it makes the symptom permanent.
-- Do not convert the issue to a card yourself. He works the board, not you.
+- Do not flag a board-backed issue merely because it is a repository issue.
+- Do not continue board-dependent work in a standalone issue because it is convenient.
+- Do not silently convert or close the issue. Show the proposed reconciliation first.
+- Do not write the developer's report or required status for him.
 
 ## Drafts are not issues
 

@@ -31,13 +31,24 @@ waiting for a reboot.
 
 ## Secrets on the host
 
-- Secrets live on the host, outside anything served or versioned, readable only by
-  the account that needs them.
-- Never in the repository, never in an image, never in a compose file that is
-  committed, never in a chat message or a log line.
-- One file per concern, documented by a template with empty values.
-- Rotation must be possible without rebuilding anything. If it is not, the secret is
-  in the wrong place.
+- `.env`, PHP configuration and every other secret-bearing format are plaintext files unless
+  encrypted storage is explicitly provided; no extension makes a secret safe.
+- Production secrets come from deployment injection or a secrets manager; a documented
+  encrypted host file is the fallback. Local secrets use the developer's user/runtime-readable
+  ignored file or local secret store.
+- Real files live outside anything served, committed or normally checked out. Owner, group,
+  mode and parent-directory permissions grant only the runtime and authorized operator the
+  required access. Never elevate privileges merely to inspect or edit one.
+- Never in a repository, image, committed compose file, chat, card, log, shell history,
+  command argument or AI-provider context. Diagnostics report key presence and redacted
+  metadata, not values.
+- One credential per concern, documented by a template with empty values. Local, preview,
+  CI/test and production credentials are separate and least-privilege.
+- Rotation uses the approved deployment mechanism without rebuilding anything; the replaced
+  credential is revoked and the replacement verified. If the mechanism would disclose the
+  value, the operator performs the secret-entry step locally.
+- Backups containing secrets are encrypted, access-controlled, stored separately and covered
+  by a tested restore. Accidental disclosure follows [../secrets.md](../secrets.md).
 
 ## TLS and the proxy
 
@@ -100,23 +111,24 @@ certificate nobody can renew.
 ## What is not to be edited
 
 The map names them: the container runtime's database, certificate stores, private
-keys, the data directories of stateful services. Reading is fine. Writing is how a
-host is lost.
+keys and the data directories of stateful services. Metadata inspection is fine; secret
+contents follow [../secrets.md](../secrets.md), including explicit authorization and
+non-disclosure. Writing is how a host is lost.
 
 ## Things that grow, and what to do about them
 
 Every one of these fills up eventually, and each fails in a different way.
 
-| What grows | How it fails | What keeps it bounded |
-| --- | --- | --- |
-| Application logs on a bind mount | disk fills; the runtime stops writing and the failure is silent for a while | a rotation rule installed on the host, with a retention count and compression |
-| Runtime logs written to stdout | the runtime's log store grows unbounded | a log driver with rotation, or a size cap per container |
-| Uploaded files and generated documents | disk, and backups get slower and larger | a retention rule, or an owner who archives them |
-| Database tables | query time, backup size, restore time | a retention or archive policy, decided before it hurts |
-| Backups themselves | the disk they were protecting | rotation with a retention rule, and storage that is not the production disk |
-| Old images and build cache | disk, and a slow runtime | periodic removal of what is not in use — with the rollback image kept |
-| Certificate stores, logs of certbot runs | small, but they hide the real failure | renewal tested, not assumed |
-| Temp directories used by the application | inode exhaustion, which looks like "no space" while there is space | cleanup on a schedule, not on a hunch |
+| What grows                               | How it fails                                                                | What keeps it bounded                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Application logs on a bind mount         | disk fills; the runtime stops writing and the failure is silent for a while | a rotation rule installed on the host, with a retention count and compression |
+| Runtime logs written to stdout           | the runtime's log store grows unbounded                                     | a log driver with rotation, or a size cap per container                       |
+| Uploaded files and generated documents   | disk, and backups get slower and larger                                     | a retention rule, or an owner who archives them                               |
+| Database tables                          | query time, backup size, restore time                                       | a retention or archive policy, decided before it hurts                        |
+| Backups themselves                       | the disk they were protecting                                               | rotation with a retention rule, and storage that is not the production disk   |
+| Old images and build cache               | disk, and a slow runtime                                                    | periodic removal of what is not in use — with the rollback image kept         |
+| Certificate stores, logs of certbot runs | small, but they hide the real failure                                       | renewal tested, not assumed                                                   |
+| Temp directories used by the application | inode exhaustion, which looks like "no space" while there is space          | cleanup on a schedule, not on a hunch                                         |
 
 Checking is cheap and should be routine: free space, the largest directories, inode
 usage, and the age of the oldest log file. Do it on a cadence, not when someone
@@ -188,4 +200,3 @@ visible. Keep it in one place, with a date:
 
 Record the date and the findings, not just "all fine" — a check with no date is
 indistinguishable from a check that never happened.
-

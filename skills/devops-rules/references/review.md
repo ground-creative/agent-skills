@@ -9,19 +9,22 @@ people. Follow the steps in order; stop at the first one that fails.
 
 Confirm the change is reviewable at all:
 
-1. The card exists, is assigned, and its body says what is being changed.
-2. The developer's answer is **on the card**, not only on the pull request. If it is
-   on the PR only, say so and stop — you cannot review a report you cannot find, and
-   the operator cannot see the PR.
+1. On a board-backed project, the card exists, is assigned, and its body says what is
+   being changed. On an explicitly boardless project, the operator's direction and the
+   repository's declared task supply that scope instead.
+2. On a board-backed project, the developer's answer is **on the card**, not only on the
+   pull request. If it is on the PR only, say so and stop. A boardless project records
+   the verified result in its commit and operator report.
 3. The pull request targets `dev`. Never `main`.
 4. The repository's checks ran on this commit and passed.
-5. **The repository is still on the standard.** Open issues that are not cards, open
-   pull requests nothing tracks, agent files missing or rewritten. A review is the
-   cheapest place to catch drift, because you are already in the repository: check it
-   every time, not only when asked. Procedure: [board.md](board.md), *Checking
-   activity*.
+5. **The repository is still on the standard.** Open standalone issues acting as second
+   trackers, open pull requests nothing tracks on a board-backed project, agent files
+   missing or rewritten. A review is the cheapest place to catch drift, because you are
+   already in the repository: check it every time, not only when asked. Procedure:
+   [board.md](board.md), _Checking activity_.
 
-Any of those missing is a card back, with the specific gap.
+Any missing review prerequisite goes back with the specific gap: as an approved
+developer-facing reply on a board-backed card, or in the operator report for boardless work.
 
 ## Read the diff, not the description
 
@@ -93,15 +96,17 @@ to deploy. If the operator directs a different direction, that is their call; ma
 sure the thing landing on `main` still meets the conditions above, because `main` is
 what gets deployed and people will use it.
 
-If a condition does not hold, the card goes back with the specific fault and where
-it is. One card, one reason set. The same class of fault twice means the standard
-needs a rule, not a third reminder.
+If a condition does not hold, return the specific fault and where it is through the
+project's review channel. One review, one reason set. The same class of fault twice means
+the standard needs a rule, not a third reminder.
 
 ## After the merge
 
 - Deploy from `main` and smoke test (see the deploy order in the skill body).
-- Move the card to `Done` only when the thing that serves it is verified.
-- Close the issue if the project closes on completion.
+- Move a board-backed card to `Production` when the deployed change is verified live,
+  or to `Done` when it is finished without going live.
+- Issue closure is separate: recommend it to the developer when the repository closes on
+  completion; devops does not close a developer-owned issue.
 - Report to the operator: commit, what you verified, what remains.
 
 ## What is never a reason to merge

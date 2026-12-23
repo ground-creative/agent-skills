@@ -15,15 +15,16 @@ address you can hand to a person. The mechanism differs per environment; these d
 3. **Give it an address a person can open.** Not a port on your machine, not a
    directory on a path. A URL you can send to the operator, that works on their
    device over a real certificate.
-4. **Give it a configuration, not the production one.** Separate credentials, a
-   separate data directory, and write permissions confirmed for the user the server
-   actually runs as.
+4. **Give it a configuration, not the production one.** Separate least-privilege
+   preview credentials, a separate data directory and write permissions confirmed for the
+   user the server actually runs as. Never copy production secrets or data into a preview;
+   CI and test credentials are separate too. Follow [secrets.md](secrets.md).
 5. **Access-control it.** Unreleased work is not public. Authentication at the web
    server is the protection; an obscure address is not, and a `noindex` header is a
    hint to crawlers rather than a control.
 6. **Teardown is part of the job.** When the work ships or is dropped, remove the
-   address, the entry and the directory. A preview left running is a second
-   production nobody watches.
+   address, entry, directory and preview-only credentials. Revoke those credentials without
+   displaying them. A preview left running is a second production nobody watches.
 
 ## What a preview proves
 

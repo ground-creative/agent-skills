@@ -15,46 +15,53 @@ item backed by that repository. You then work the cards assigned to you at
    2. The closest fit below. Confirm with the Operator in one question:
       "mostly pages and forms, like the X project — is that right?"
 
-| The thing is mostly | Pattern |
-| --- | --- |
-| pages, forms, content a browser reads | PHP server site |
-| interactive UI, SPA, browser scripts | JavaScript (client) |
-| services, APIs, scheduled jobs, CLI | Node |
-| scraping, scheduled jobs, data work | Python |
+| The thing is mostly                   | Pattern             |
+| ------------------------------------- | ------------------- |
+| pages, forms, content a browser reads | PHP server site     |
+| interactive UI, SPA, browser scripts  | JavaScript (client) |
+| services, APIs, scheduled jobs, CLI   | Node                |
+| scraping, scheduled jobs, data work   | Python              |
 
 3. Ask whether the Operator has a site in mind it should resemble.
 4. No fit in `references/languages/`: say so. Do not pick an adjacent stack.
 
 ## After the Reviewer creates the repository
 
-The Reviewer writes standards docs and README specs. You correct the code to match them.
+Reviewer/Devops creates and owns `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, the standards and
+the README specification. You implement to match them. You maintain implementation
+documentation required by your changes, but do not author or replace those specifications.
 
-## Build (Reviewer creates repo; you implement to match their specs)
+## Build (Reviewer creates repo and specifications; you implement to match)
 
 ```
 <project>/
-├── README.md
+├── AGENTS.md           Reviewer: board or boardless declaration, branches and constraints
+├── ROLES.md            Reviewer: copied role standard
+├── CLAUDE.md           Reviewer: @AGENTS.md only
+├── README.md           Reviewer specification; links AGENTS.md, never duplicates its board block
+├── docs/GUIDELINES.md  Reviewer: copied pattern standard plus repository differences
 ├── .gitignore
-├── .env.example       only with runtime configuration
+├── .env.example        only with runtime configuration
 ├── src/ or site/
-├── docs/              one file per responsibility, if needed
-└── scripts/           the checks
+└── scripts/            the checks
 ```
 
-1. Write `.gitignore` first: environment files, runtime data, uploads,
+1. Confirm `AGENTS.md` declares the board URL and `Project` value, or the explicit
+   boardless choice, before implementation begins. Do not recreate that block in the README.
+2. Write `.gitignore` first: environment files, runtime data, uploads,
    dependency directories, build output not committed on purpose.
-2. Write `README.md`: what it is in two sentences; runtime and version;
-   install and run commands; configuration keys; the checks; which directory
-   owns what; the project's own rules; the *Where the work is planned*
-   section from board.md. Write it so someone who has never seen the project
-   can clone and run it from this file alone.
-3. Write `.env.example` only with runtime configuration: every key, what it
-   does, what happens when blank, empty values.
-4. Declare dependencies in the manifest and commit the lockfile. Add a
+3. Update implementation-facing README details only within the Reviewer's specification:
+   runtime and version, install and run commands, configuration keys, checks and directory
+   ownership introduced by your change. Link `AGENTS.md`; do not duplicate its board block.
+4. Write `.env.example` only with runtime configuration: every key, what it
+   does, what happens when blank, empty values. Follow [secrets.md](secrets.md).
+5. Declare dependencies in the manifest and commit the lockfile. Add a
    dependency only when the standard library or an existing dependency cannot
    do it.
-5. Write `scripts/`: a syntax check at minimum, plus a check for each of the
-   project's own invariants. Name the commands in the README.
+6. Write `scripts/`: a syntax check at minimum, a redacted configuration check, a secret
+   scan for tracked content and build context, and a check for each project invariant.
+   Use synthetic credentials in tests, never copied production values. Name the commands
+   in the README.
 
 ## Never
 
@@ -67,4 +74,5 @@ The Reviewer writes standards docs and README specs. You correct the code to mat
 - Create `.env.example` for a project with nothing to configure.
 - Put a real secret in `.env.example`.
 - Commit before `.gitignore` exists.
+- Print a real configuration or secret value while checking, testing or reporting.
 - Vendor a dependency and declare it.

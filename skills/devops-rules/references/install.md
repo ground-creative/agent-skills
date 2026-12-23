@@ -23,17 +23,22 @@ already there.
    is recorded.
 2. **Install the way the machine installs things** — its package manager, its image
    build, its stack definition. Not by downloading a binary into a served directory.
-3. **Configuration in a file on the host**, outside anything served, owned by the
-   account that needs it, readable by nobody else.
-4. **Secrets through the machine's secret mechanism**, never on the command line,
-   never in the stack definition, never in shell history.
+3. **Non-secret configuration in a host file**, outside anything served or committed,
+   with explicit owner, group and mode. Secret-bearing PHP or other config follows the
+   same rules as `.env`; no format is safe by extension.
+4. **Secrets through the machine's approved secret mechanism**, never on the command
+   line, in model context, in a committed stack definition or in shell history. Check
+   presence and runtime access with redacted output. If the mechanism cannot accept a
+   value without disclosure, the operator performs that step locally.
 5. **Bind to what it needs and nothing more.** A database bound to loopback, not to
    the world. A service on the private network, not a published port.
 6. **Validate before applying.** Whatever the service's own check is, run it.
 7. **Apply, then verify from where the user is** — not from a shell on the same
    machine. A service that answers locally and not through the proxy is not installed.
 8. **Record it**: what, which version, where its configuration lives, how to restart
-   it, how to remove it. In the machine's documentation, same session.
+   it, how to remove it, and the credential name/rotation procedure where applicable.
+   Never record a secret value. Update the machine's documentation in the same session.
+   Follow [secrets.md](secrets.md).
 
 ## After
 
@@ -46,16 +51,16 @@ already there.
 
 ## Things that bite
 
-| Trap | What happens |
-| --- | --- |
-| Installed to `latest` | Next rebuild brings a different version and nothing records the change |
-| Service bound to `0.0.0.0` by default | It is on the internet before anyone decided that |
-| Configuration edited inside a running container | Gone at the next restart, with the explanation |
-| Installed as root, runs as root | A vulnerability in it is a vulnerability in the machine |
-| Data stored in the container's own filesystem | Gone on recreate, and not in any backup |
-| No removal path recorded | The next person cannot undo it, so it stays forever |
-| Verified locally only | The proxy, the headers or the proxy's network disagree with your shell |
-| Installed twice, differently | Neither owns the job, both run, whichever answers first |
+| Trap                                            | What happens                                                           |
+| ----------------------------------------------- | ---------------------------------------------------------------------- |
+| Installed to `latest`                           | Next rebuild brings a different version and nothing records the change |
+| Service bound to `0.0.0.0` by default           | It is on the internet before anyone decided that                       |
+| Configuration edited inside a running container | Gone at the next restart, with the explanation                         |
+| Installed as root, runs as root                 | A vulnerability in it is a vulnerability in the machine                |
+| Data stored in the container's own filesystem   | Gone on recreate, and not in any backup                                |
+| No removal path recorded                        | The next person cannot undo it, so it stays forever                    |
+| Verified locally only                           | The proxy, the headers or the proxy's network disagree with your shell |
+| Installed twice, differently                    | Neither owns the job, both run, whichever answers first                |
 
 ## When it does not work
 

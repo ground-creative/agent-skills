@@ -36,11 +36,15 @@ keep.
 
 ## Secrets and headers
 
-6. **No secrets, tokens or per-server values in code.** Secrets and environment
-   settings in `.env` documented by `.env.example`; business facts in configuration
-   files. Never committed, never inside the served root. Cookies `HttpOnly`, `Secure`,
-   `SameSite`; session id regenerated after login; a CSRF token on every
-   state-changing form — an origin check is not CSRF protection.
+6. **No secrets, tokens or per-server values in code.** Secrets and environment settings
+   use the project's secret environment/store, documented by `.env.example` with empty
+   values; business facts live in non-secret configuration files. Real values are never
+   committed, placed inside the served root or supplied to model context. A PHP config
+   containing a literal secret follows the same restrictions as `.env`; PHP execution is
+   not a protection. Browser-delivered configuration and source maps are public. Follow
+   [../secrets.md](../secrets.md) for redacted diagnostics, authorization and disclosure.
+   Cookies `HttpOnly`, `Secure`, `SameSite`; session id regenerated after login; a CSRF
+   token on every state-changing form — an origin check is not CSRF protection.
 7. **Security header baseline.** CSP built around the assets actually used, including
    `frame-ancestors`; `X-Content-Type-Options`; HSTS on HTTPS; `Referrer-Policy`;
    `Permissions-Policy`; no directory listing; uploads never executable. A widget or

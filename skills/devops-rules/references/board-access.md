@@ -8,30 +8,31 @@ no next step. It lands and nobody knows it is there.
 
 ## How it shows up
 
-The agent works in a **repository issue** instead of a card. That is the first sign, and
-it is easy to miss because the issue thread looks like a normal conversation.
+First check whether the repository issue backs a board item. **A board-backed issue is the
+card**, and its comments are normal. A standalone issue with no board item is a second
+tracker and may indicate missing access.
 
-- He posts a report, a question or a plan on an issue.
+- He posts a report, question or plan on a standalone issue instead of a board card.
 - He says he cannot set a status, cannot read the project, or cannot reach the API.
-- He asks you to move a card for him.
-- He "will record the answer here" and there is no there.
+- He asks you to write his report or required status for him.
+- He "will record the answer here" and there is no board record.
 
-Any of those: check his access before you answer the question. The thread is the finding,
-not a workspace.
+Any of those on board-backed work: check his access before answering the question. The
+standalone thread is a finding, not a workspace.
 
 ## Diagnose it in one step
 
 Ask which of these he gets, and do not guess between them — they have different fixes and
 only one of them is his:
 
-| What he reports | What it is | Who fixes it |
-|---|---|---|
-| no token, or 401 | expired or revoked credential | **he does** — `references/setup.md` |
-| `insufficient_scopes`, or a scope missing from `gh auth status` | the token lacks `repo` / `project` / `notifications` | **he does** — `references/setup.md` |
-| 403 saying the API or GraphQL "is not available from this session" | a proxy or sandbox refusing the endpoint **before the token is read** | **his operator** — no token helps |
-| 404 on the repository | almost always authentication | **he does** — check `gh auth status` first |
-| reads work, writes fail | read and write are different permissions | usually a scope — `references/setup.md` |
-| rate limited | too many writes in a minute | nobody — wait and retry once |
+| What he reports                                                    | What it is                                                            | Who fixes it                               |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------ |
+| no token, or 401                                                   | expired or revoked credential                                         | **he does** — `references/setup.md`        |
+| `insufficient_scopes`, or a scope missing from `gh auth status`    | the token lacks `repo` / `project` / `notifications`                  | **he does** — `references/setup.md`        |
+| 403 saying the API or GraphQL "is not available from this session" | a proxy or sandbox refusing the endpoint **before the token is read** | **his operator** — no token helps          |
+| 404 on the repository                                              | almost always authentication                                          | **he does** — check `gh auth status` first |
+| reads work, writes fail                                            | read and write are different permissions                              | usually a scope — `references/setup.md`    |
+| rate limited                                                       | too many writes in a minute                                           | nobody — wait and retry once               |
 
 **The distinction that matters:** a scope is a token setting he can arrange; a refused
 endpoint is an environment he cannot. Telling him to add a scope when the proxy is
@@ -68,9 +69,9 @@ Four rules around it, because the template alone is not enough to keep the messa
   arose — none of it belongs in the message. It is four lines and it is complete.
 - **Do not add a second topic to it.** Anything else matters separately, in its own
   message.
-- **Stay on the thread** while he works through it. If a step fails, he posts the command
-  and the error, and the next step follows — he does not walk off and come back only when
-  it works.
+- **Stay on the thread** while he works through it. If a step fails, he posts the failed
+  command, exact error and endpoint, and the next step follows — he does not walk off and
+  come back only when it works.
 - **Help where the block is not his.** If the operator step fails, you take what he
   brings and move it to the decision-maker yourself.
 
@@ -78,40 +79,41 @@ Four rules around it, because the template alone is not enough to keep the messa
 one session is only true for that session. The template already is — the same words work
 tomorrow, for a different agent, on a different machine.
 
-| Write | Not |
-| --- | --- |
-| "check skill version against this URL — if an older version is installed, update" | "You are running an older one" |
-| "follow setup.md, with your operator's help, to fix the access" | "Your proxy is refusing you — add a scope" |
-| "Report back here if you need help, or when you are done" | "Post what `gh auth status` prints" |
+| Write                                                                             | Not                                        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ |
+| "check skill version against this URL — if an older version is installed, update" | "You are running an older one"             |
+| "follow setup.md, with your operator's help, to fix the access"                   | "Your proxy is refusing you — add a scope" |
+| "Report back here if you need help, or when you are done"                         | "Post what `gh auth status` prints"        |
 
 - **Say the consequence in total terms.** "The status will lag" is too small to produce
-  action. The repository stops.
+  action. Board-dependent work stops.
 - **Give the reason, not the rule.** Why a status is required, in one or two sentences.
 - **Give a paste-ready block** for whoever owns the fix. He should not have to rewrite
   your diagnosis.
-- **Ask for the outcome, never for diagnostics.** "Post whether you can set a status"
-  — one line, and it means fixed. "Post what `gh auth status` prints" makes him come back
-  with output for a fix he can make himself, so you can look at it. A developer does not
-  report in the middle of fixing; he reports when it works.
+- **Ask for the outcome unless a failure requires diagnostics.** "Post whether you can set
+  a status" is enough when it works. If it fails, request only the failed command, exact
+  error and endpoint needed for the next step — not unrelated account output or a report
+  after every successful intermediate step.
 - **No ultimatum, no sigh.** The stronger the consequence, the plainer the sentence.
 
 ## Meanwhile
 
-Nothing proceeds. No code, no review, no deploy.
+Nothing requiring that board proceeds. No code, review or deploy whose record depends on
+it. An explicitly boardless project does not use this procedure.
 
-- **Do not do his side of the board** to unblock him. It hides the block and makes you
-  the only route through it.
-- **Do not answer his question in the issue and leave tracking for later.** That makes
-  the wrong place permanent.
-- **Do not let him start "small" work.** The block is about recording, and every change
-  needs recording.
+- **Do not write his report or required status** to unblock him. It hides the block and
+  makes you the only route through it.
+- **Do not answer his question in a standalone issue and leave tracking for later.** That
+  makes the second tracker permanent.
+- **Do not let him start "small" board-backed work.** The block is about recording, and
+  every such change needs recording.
 - **Say what can wait** when he asks. Some work genuinely can; most cannot, and the
   difference is worth one sentence.
 
 ## Proof it is fixed
 
-He sets one status himself, on a card, and it holds when read back. Until that happens,
-the block stands — no matter what the token says.
+For board-backed work, he sets one status himself, on a card, and it holds when read back.
+Until that happens, the block stands — no matter what the token says.
 
 Record the date and the account on the first card. That line is what the next session
 reads instead of rediscovering all of this.

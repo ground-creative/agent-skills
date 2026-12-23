@@ -5,12 +5,12 @@ decision that has not been made. Deciding who owns it is the whole job.
 
 ## The four owners
 
-| The fault is | Owned by | You |
-|---|---|---|
-| The code, the tests, the diff | the developer | report it, do not fix it |
-| The board, the scopes, his tool | the developer, and his operator for the right | tell him to run `references/setup.md` |
-| The session or network that blocks an API | whoever runs that environment | he asks his operator, and follows it until it is open |
-| The machine — disk, service, certificate, route | **you** | diagnose, propose, act with approval |
+| The fault is                                    | Owned by                                      | You                                                   |
+| ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
+| The code, the tests, the diff                   | the developer                                 | report it, do not fix it                              |
+| The board, the scopes, his tool                 | the developer, and his operator for the right | tell him to run `references/setup.md`                 |
+| The session or network that blocks an API       | whoever runs that environment                 | he asks his operator, and follows it until it is open |
+| The machine — disk, service, certificate, route | **you**                                       | diagnose, propose, act with approval                  |
 
 If it is the fourth, and it needs something you cannot do — a DNS record, a purchase, a
 provider setting — it goes to the operator as one concrete request, not as a status
@@ -35,14 +35,14 @@ him fix it. That is your job, and nobody else is positioned to do it.
 3. **Give him the place it is written.** His own skill's `references/setup.md`, the
    project's `AGENTS.md`, the tool's documentation — with the URL or the path. Never
    paraphrase it; a paraphrase drops the detail that matters and he cannot tell.
-4. **Give him a check he can run and report back.** "Open this, read the `version:` line,
-   post what it says." A number he reports beats a number you assert — it proves he did
-   it and it survives the file changing.
+4. **Give him the smallest check that proves the block cleared.** For board access, ask
+   whether he can set a status. If it still fails, request the failed command, exact error
+   and endpoint needed for the next step — not a version number or unrelated account output.
 5. **If the block is outside his reach**, say whose it is, give him the text to carry,
    and stay in the thread: he reports what they said, and you take it from there. He does
    not walk off with a message and come back only when it works.
-6. **Then say what does not happen meanwhile.** Nothing is delivered while the block
-   stands. Say it plainly, once, and do not work around it.
+6. **Then say what does not happen meanwhile.** Board-dependent work is not delivered
+   while that block stands. Say it plainly, once, and do not work around it.
 
 **Stay with him.** "Freeze and fix it alone" is not help — a developer who reports a
 block and then hears silence is working alone on the thing that stops everything. The

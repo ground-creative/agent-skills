@@ -28,12 +28,19 @@ change.
 
 ## Secrets
 
-- Never in the image, never in the repository, never in a committed compose file.
-- Injected at run time — a mounted file, a runtime secret, an environment variable
-  from a source that is not versioned.
-- Never printed by the entrypoint, never copied into a log, never available in the
-  process listing of another container.
-- One secret per concern, so one can be rotated without the others.
+- Never in the image, build context, repository, committed compose file, logs, entrypoint
+  output or another container's process listing. Exclude real secret files explicitly.
+- Injected at run time — a mounted file, runtime secret or environment variable from a
+  non-versioned source. A committed reference to a runtime secret is configuration; its value
+  is not.
+- Do not inspect runtime environment variables or secret mounts for diagnosis. Check the
+  required key's presence and the runtime's access through a redacted project check.
+- Creating, changing or rotating a secret uses the approved runtime/secret-management
+  mechanism with explicit operator authorization and no value in arguments or output.
+- Local, preview, CI/test and production use separate credentials. Never copy production
+  credentials into those environments.
+- One secret per concern, so one can be rotated and revoked without the others. Follow
+  [../secrets.md](../secrets.md) for storage, backups, AI disclosure and incident response.
 
 ## Volumes and state
 
