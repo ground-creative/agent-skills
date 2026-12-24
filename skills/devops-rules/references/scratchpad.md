@@ -23,6 +23,53 @@ Do not use this card for a session report, a command log, a production changelog
 full duplicate of the environment record. A credential entry records only its name,
 purpose, owner, storage location, expiry and rotation procedure—never a secret value.
 
+## Writing or updating it — the procedure
+
+Do this every time. Editing the existing draft body is not an update: the draft is the
+output, not the source. The board and the cards are the source.
+
+**1. Read the project, not the draft.** Return every item in the declared `Project`
+with its status, type and title — open issues, pull requests and persistent drafts
+(the query in [board.md](board.md), _Read the project, every time_). Include the host
+drafts that touch this project; they are separate records, not scratchpad items.
+
+**2. Build the card list from that answer.** The checklist has **one subsection per open
+work card in the project**, each named by its number. The board's list decides this —
+not what the previous scratchpad mentioned, and not what this session happened to work
+on. A card that is open on the board and absent from the checklist is a defect, and so
+is a card in the checklist that the board no longer has.
+
+**3. Read each of those cards** — body and latest replies — and derive its checklist:
+
+- checked items are that card's **outcomes already recorded on it**;
+- unchecked items are **what is still owed, and by whom**;
+- the closing item is the condition that moves the card to its final status.
+
+A card with nothing left owed contributes one line saying so, not a subsection of old
+achievements.
+
+**4. Derive the rest from the working set, not the session.** Current names every card
+in step 2 with its live status, plus the branch/commit position. Next is the single
+next action. Temporary holds blockers, previews, one-time backups and active checkouts.
+Notes holds durable lessons only.
+
+**5. Diff against the old body before writing.** Every card that was in the old body is
+either still in the new one, or you can name the reason it left (its card closed, or the
+working set ended). **If you cannot name the reason, do not remove it.** This is the
+check that catches dropping a live card.
+
+**6. Write once, read back.** Write the whole body in one call, then read it back and
+compare with steps 2 and 3: every open card present, no finished-work log, no duplicate
+of another record.
+
+**7. Write only when something changed** — a card added or closed, an outcome recorded,
+an obligation changed, temporary state cleared. Do not rewrite the body because you are
+working in it.
+
+What never belongs here, whatever the session produced: a changelog of what you did, a
+list of merged or deployed commits, a step log of your own task steps, or work that has
+its own card or host draft elsewhere.
+
 ## The body
 
 Copy this shape, keep the headings as written. `Permanent` is present only when there
