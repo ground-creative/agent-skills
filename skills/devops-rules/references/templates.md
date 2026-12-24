@@ -13,20 +13,23 @@ mandatory fixed environments. Rules: [environment-record.md](environment-record.
 devops environment — standing environment policy, not tasks or activity.
 
 ## Project references
+
 Repository: <repository URL>
 Board: <board URL>
 Project: <declared Project value>
 Current scratchpad: <board URL> → `[devops scratchpad] <project>`
 
 ## Environment index
-| Environment ID | Kind | Purpose | Machine host_id | Hostname / container | URL or none |
-| --- | --- | --- | --- | --- | --- |
+
+| Environment ID          | Kind                                                           | Purpose   | Machine host_id      | Hostname / container        | URL or none   |
+| ----------------------- | -------------------------------------------------------------- | --------- | -------------------- | --------------------------- | ------------- |
 | <unique-environment-id> | <development / review / staging / preview / test / production> | <purpose> | <host_id or unknown> | <observed identity or none> | <URL or none> |
 
 Staging: <entry IDs, or none>
 Production: <entry IDs, or none>
 
 ## Environment: <unique-environment-id>
+
 Kind: <development / review / staging / preview / test / production>
 Purpose: <what this instance is for, and what it must not be used for>
 Machine: <host_id>; shared-host record: <exact board + title, or none>
@@ -48,14 +51,17 @@ Forbidden: <operations, data, credentials and paths never to use here>
 Identity file: <location and expected host_id, or missing>
 
 ## Unmapped discoveries
-| Observed fact | Where encountered | What is unknown | Owner to ask |
-| --- | --- | --- | --- |
+
+| Observed fact                                        | Where encountered   | What is unknown                    | Owner to ask          |
+| ---------------------------------------------------- | ------------------- | ---------------------------------- | --------------------- |
 | <hostname, container, URL, path, service or account> | <non-secret source> | <machine and/or environment entry> | <operator/host owner> |
 
 ## Access requirements
+
 <required accounts, roles, permissions, host verification and tools per named entry>
 
 ## Reviewed
+
 <date and evidence>
 ```
 
