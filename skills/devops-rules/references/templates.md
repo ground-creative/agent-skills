@@ -3,6 +3,65 @@
 The messages **devops** posts, and the cards it creates. Each shape came from a real
 message on a real card and is kept in the words that worked.
 
+## Environment record
+
+Copy the project header once. Copy the index row and **Environment entry** once per actual
+instance; repeat, edit or remove them together. This is a fill-in template, not a list of
+mandatory fixed environments. Rules: [environment-record.md](environment-record.md).
+
+```markdown
+devops environment — standing environment policy, not tasks or activity.
+
+## Project references
+Repository: <repository URL>
+Board: <board URL>
+Project: <declared Project value>
+Current scratchpad: <board URL> → `[devops scratchpad] <project>`
+
+## Environment index
+| Environment ID | Kind | Purpose | Machine host_id | Hostname / container | URL or none |
+| --- | --- | --- | --- | --- | --- |
+| <unique-environment-id> | <development / review / staging / preview / test / production> | <purpose> | <host_id or unknown> | <observed identity or none> | <URL or none> |
+
+Staging: <entry IDs, or none>
+Production: <entry IDs, or none>
+
+## Environment: <unique-environment-id>
+Kind: <development / review / staging / preview / test / production>
+Purpose: <what this instance is for, and what it must not be used for>
+Machine: <host_id>; shared-host record: <exact board + title, or none>
+Observed identity: <hostname, container name/ID where relevant>
+Address: <DNS name/IP, or local>
+URL: <URL or none>
+Access: <local / ssh / pipeline / authenticated host agent>; alias: <alias or none>
+Account: <account or none>
+Checkout and working directory: <approved paths, or none>
+Document root: <path or not applicable>
+Runtime and services: <what executes or serves this instance>
+Configuration and secrets: <locations and rotation procedure, never values>
+Data, logs and backups: <locations, isolation and retention, or none>
+Deploy, validate and reload: <approved commands/procedure, or none>
+Verify: <redacted checks for this instance>
+Rollback and recovery: <procedure, owner and emergency route, or none>
+Allowed: <permitted operations>
+Forbidden: <operations, data, credentials and paths never to use here>
+Identity file: <location and expected host_id, or missing>
+
+## Unmapped discoveries
+| Observed fact | Where encountered | What is unknown | Owner to ask |
+| --- | --- | --- | --- |
+| <hostname, container, URL, path, service or account> | <non-secret source> | <machine and/or environment entry> | <operator/host owner> |
+
+## Access requirements
+<required accounts, roles, permissions, host verification and tools per named entry>
+
+## Reviewed
+<date and evidence>
+```
+
+Omit the example index row when no instance exists yet. Remove empty discovery rows; keep
+the section for the next unknown mapping. Never put real credentials or personal data here.
+
 The developer writes most cards; its own body shape is in `dev-rules/references/board.md`
 (_The card body_). Devops writes cards too — for a finding it raised, for a standard that
 does not exist, for work the operator asked for — and when it does, the shape is the same

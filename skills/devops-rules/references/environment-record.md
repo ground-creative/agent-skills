@@ -46,63 +46,32 @@ the physical/virtual host or container runner beneath it. One machine may host s
 instances; several machines may serve instances with the same role. Machine hostname,
 stable `host_id`, connection alias, environment name and project URL are different facts.
 
-Repeat this block with a distinct stable name for every instance:
-
-```markdown
-devops environment — standing environment policy, not tasks or activity.
-
-## Project references
-Repository: <repository URL>
-Board: <board URL>
-Project: <declared Project value>
-Current scratchpad: [devops scratchpad] <project>
-
-## Environment index
-| Environment ID | Kind | Purpose | Machine host_id | Hostname / container | URL or none |
-| --- | --- | --- | --- | --- | --- |
-| <project>-<purpose>-<machine>-<instance> | development / review / staging / preview / test / production | <what this instance is for> | <verified stable ID or unknown> | <observed names or none> | <URL or none> |
-
-Staging: <one or more entry IDs, or none>
-Production: <one or more entry IDs, or none>
-
-## Environment: <environment ID>
-Kind: <development / review / staging / preview / test / production>
-Purpose: <what this instance is for, and what it must not be used for>
-Machine: <stable host_id>; shared-host record: <exact board + title, or none>
-Observed identity: <hostname, container name/ID where relevant; never a substitute for host_id>
-Address: <DNS name/IP, or local>
-URL: <URL or none>
-Access: <local / ssh / pipeline / authenticated host agent>; alias: <connection alias or none>
-Account: <runtime/deployment/diagnostics account, or none>
-Checkout and working directory: <approved paths, or none>
-Document root: <path or not applicable>
-Runtime and services: <what executes or serves this instance>
-Configuration and secrets: <locations and rotation procedure, never values>
-Data, logs and backups: <locations, isolation and retention, or none>
-Deploy, validate and reload: <approved commands/procedure, or none>
-Verify: <redacted checks for this instance>
-Rollback and recovery: <procedure, owner and emergency route, or none>
-Allowed: <permitted operations>
-Forbidden: <operations, data, credentials and paths never to use here>
-Identity file: <location and expected host_id, or missing>
-
-## Unmapped discoveries
-| Observed fact | Where encountered | What is unknown | Owner to ask |
-| --- | --- | --- | --- |
-| <hostname, container, URL, path, service or account> | <non-secret source> | <machine and/or environment entry> | <operator/host owner> |
-
-## Access requirements
-Required accounts, roles, permissions, host verification and tools for each named entry.
-
-## Reviewed
-<date and evidence>
-```
+Repeat the **Environment entry** block from [templates.md](templates.md) for every instance.
+The project header is copied once; entry blocks and index rows are added or removed together.
+Use `none` for an absent environment type, never an empty placeholder entry.
 
 Environment IDs name instances, not physical machines. Use stable, meaningful IDs with an
 instance discriminator; every ID is unique in the index and never reused for a different
 instance. Update an entry when its facts change. If a host has several roles, its shared-host
 record says so; the project record names each role as a separate entry. Do not infer staging
 from a preview or development from the machine where the editor happens to open.
+
+### Add, change or remove an entry
+
+- **Add:** copy the entry block; give it a unique ID, kind, purpose, machine mapping and
+  permitted use. Add exactly one matching index row. For a preview, also record its isolation
+  and teardown. Ask for any unknown machine identity or purpose before using the entry.
+- **Change:** edit that named entry and its index row in place; do not create another entry
+  for the same instance merely because a path, URL or runtime changed.
+- **Remove:** remove the entry and its index row together; remove its selection and access
+  references and clear resolved discovery rows. Removing the record does not stop a service,
+  delete a checkout, revoke access or tear down a preview—those are separately approved work.
+- **Unsure:** leave ordinary work stopped, record only non-secret evidence under **Unmapped
+  discoveries**, and ask which machine and named environment it is. Never invent an entry
+  from the current hostname, directory or connection alias.
+
+Every substantive addition, change or removal is a standing-record change: show the proposed
+record, obtain operator approval and read the saved record back.
 
 ### Resolve what you encounter before acting
 
