@@ -10,8 +10,10 @@ work card, created when needed. Environment specifications are not copied into i
 ## What it carries
 
 - **Current:** what is being worked, the owning work card and its state.
-- **Permanent:** repository URL, board URL, work-card links and exact environment-record
-  references; durable answers or decisions that must outlive the current work.
+- **Permanent:** durable answers or decisions that must outlive the current work. Not the
+  repository URL, board URL or environment specifications: those live in the environment
+  record, which the scratchpad links to by name only — `[devops environment] <project>` and
+  `[devops environment] host:<host-id>` are read alongside it at project start.
 - **Temporary — scratchpad:** active checkouts, previews, one-time backups, credentials or
   keys created, current blockers and open questions. Remove or tick items when cleared.
 - **Next:** the one next action and its linked card.
@@ -58,8 +60,8 @@ next action change. Check items off only when the work is actually done; record 
 outcome on the work card.
 
 When every item is complete and its outcome is saved, set `Done`. Before closing the working
-set, carry any still-current **Permanent** links, durable answers and **Notes** into the next
-working set or its named permanent record; do not lose them with the completed scratchpad.
+set, carry any still-current durable answers and **Notes** into the next working set
+or its named permanent record; do not lose them with the completed scratchpad.
 A later distinct batch of work gets a **new** `[devops scratchpad] <project>` with a date
 or work title to distinguish it; never rewrite a completed set into unrelated work.
 
