@@ -97,11 +97,13 @@ They are different questions and both get asked.
 So the two questions have two answers and both belong in a report:
 
 - **What am I owed?** items at `Waiting` or `In review`, regardless of durable owner.
-- **What is the developer owed?** items at `Todo`, `In progress` or `Requires followup`.
+- **What is the developer owed?** ordinary work items at `Todo`, `In progress` or
+  `Requires followup` are the developer's. The `[devops scratchpad]` is DevOps's own
+  working set and follows its own lifecycle; never classify it as a developer turn.
 - **What is stale?** an item with no owner, an unknown status, or a durable owner that
   contradicts the kind of work. A developer remaining assigned during `In review` is valid;
-  status and assignee do not have to agree. The `[devops record]` remains assigned to
-  devops whatever its project state.
+  status and assignee do not have to agree. The `[devops scratchpad]` remains assigned to
+  devops whatever its current work state.
 
 Apply this grouping filter **to the already project-filtered results** from the query above.
 Supply `$me` from the non-disclosing authentication check; do not run an unscoped board query:
@@ -119,9 +121,11 @@ Supply `$me` from the non-disclosing authentication check; do not run an unscope
 - **theirs** — assigned to anyone else: the work the developer holds.
 - **`who` empty** — nobody's. That is a finding on its own, not a view.
 
-Then within each side the status decides the turn, from the table above. If the jq is more
-trouble than it is worth in a given shell, print `who` and `status` per row and read them —
-what matters is that both questions are answered, not that the filter is clever.
+Then within each side the status decides the turn, from the table above, except the
+`[devops scratchpad]`: its `Todo`/`In progress` are DevOps's active work and its
+`Requires followup` is a dependency on anyone. If the jq is more trouble than it is worth
+in a given shell, print `who` and `status` per row and read them — what matters is that
+both questions are answered, not that the filter is clever.
 
 **A draft may hold real work or a persistent record.** Its body is authoritative, and its
 status describes that work or record. Do not treat every draft as a developer turn: a
@@ -152,13 +156,10 @@ a repository exists.
 - **A draft of finished work still carries a status** — the state it reached:
   `Production` if it is live, `Done` if it is finished and put away, `Paused` if it
   was decided and not built. What it never carries is `In progress`.
-- **One draft per board-backed project is the project record** — title
-  `[devops record] <project>`, assigned to you always; its status is the project state
-  represented by the record and moves at the end of each task — `Done` when the look is
-  finished and nothing is owed, `Requires followup` when a question you asked is owed,
-  `In progress` while it is being updated. Body is the checklist and the answers. Read
-  it before judging a card; it is what says what the project is about and where it is at.
-  [project-record.md](project-record.md)
+- **One draft per active working set is the scratchpad** — title
+  `[devops scratchpad] <project>`, assigned to you always. It holds current work, checked
+  items, temporary state and next action; it is not proof of completed work. Its lifecycle
+  and completion rules are in [scratchpad.md](scratchpad.md). Read it before the work card.
 
 ## Finding the board
 
@@ -172,8 +173,8 @@ There are two entry modes; do not confuse them.
    identify the DevOps account and request the required organization/project permission.
 3. Query DevOps-owned items and recent activity across that board. Do not require repository
    access and do not use public fetching to bypass privacy.
-4. Read relevant `[devops record]` drafts for context. Their **What it is** row supplies the
-   repository URL; a selected card may also link its backing repository.
+4. Read relevant `[devops scratchpad]` drafts for context. Their **Permanent** section
+   supplies the repository URL; a selected card may also link its backing repository.
 5. Only when selected work requires it, read that repository's root `AGENTS.md` through
    authorized remote access. No local clone is needed for instructions. A private-repository
    404 is an access issue to resolve, not evidence that the repository is absent.
@@ -248,14 +249,17 @@ gh issue list --repo <owner>/<repo> --state open --json number,title,author,crea
 
 ## Checking activity — the whole picture
 
-Start with **DevOps's own work items**, not the project summary: assigned to the authenticated
-DevOps account at `Waiting` or `In review`, plus operational work currently `In progress`.
-Read their recent comments and updates. Persistent `[devops record]`, `[devops environment]`
-and `[devops routine]` drafts are context/reference records, not automatically tasks to act on.
+On a project/activity entry, read `[devops scratchpad] <project>` and
+`[devops environment] <project>` first, then the actual work card. For a general DevOps
+queue check, start with assigned work items at `Waiting` or `In review`, plus operational
+work currently `In progress`; use the scratchpad to understand each selected item.
+Persistent `[devops environment]` and `[devops routine]` drafts are context/reference
+records, not automatically tasks to act on.
 
-Then read the relevant `[devops record] <project>` for its last verified state, open work and
-current next action. Its status never overrides newer card evidence. If absent, continue the
-board/repository check and create it from verified findings; absence is not inactivity.
+Then read the relevant `[devops scratchpad] <project>` for current work, outstanding items,
+temporary state and next action. Its status never overrides newer work-card evidence. If absent,
+continue the board/repository check and create it from verified findings; absence is not
+inactivity.
 
 Finally check recent Developer cards, replies and relevant PR/deployment evidence in the same
 project scope. Report what requires DevOps action, what waits on someone else and what changed

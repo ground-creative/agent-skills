@@ -7,8 +7,8 @@ The full record schema and its board lifecycle are in
 ## Read the runbook, then identify the runner
 
 1. Resolve the project declaration from repository `AGENTS.md` when working repository-first,
-   or discover that repository URL from the board's `[devops record] <project>` when working
-   board-first. Read instructions remotely; no clone is required. On a board-backed project,
+   or discover that repository URL from the board's `[devops scratchpad] <project>` when
+   working board-first. Read instructions remotely; no clone is required. On a board-backed project,
    find `[devops environment] <project>` and any linked shared-host record. On a boardless
    project, resolve its declared approved environment/work/observation locations; ask once
    and write any missing references before operating.

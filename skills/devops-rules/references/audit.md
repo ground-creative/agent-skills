@@ -140,7 +140,7 @@ recommendation.
   the operator acts on two, the card follows their decision, not your list.
 
 The full audit report is a dated devops work record, linked from the relevant project card.
-Record its date, outcome and link in the current `[devops record]` draft; do not duplicate
+Record its date, outcome and link in the current `[devops scratchpad]` draft; do not duplicate
 the full report in the project summary or an environment record.
 
 ## Auditing things the standard does not name

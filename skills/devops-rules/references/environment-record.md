@@ -110,7 +110,7 @@ changes. A dedicated host is reached through its sole project environment record
 
 ## Find it, create it, edit it
 
-1. In board-first work, find `[devops record] <project>` on the selected board and use its
+1. In board-first work, find `[devops scratchpad] <project>` on the selected board and use its
    repository URL to read repository `AGENTS.md` remotely when repository instructions are
    needed. In repository-first work, read its `AGENTS.md` for the board and project.
 2. Find `[devops environment] <project>` before the first environment operation and whenever
@@ -125,7 +125,8 @@ changes. A dedicated host is reached through its sole project environment record
    URL, account, path, runtime, pipeline, permission, verification, backup or recovery rule.
    Replace stale facts and advance `Reviewed`; do not append daily activity.
 6. Ordinary task progress, deployments, incidents and verification results belong on work
-   cards. The `[devops record]` draft holds only current project summary and next action.
+   cards. The `[devops scratchpad]` draft holds current work, outstanding items and next action;
+   it does not duplicate environment facts.
 
 ## Identify where commands actually run
 

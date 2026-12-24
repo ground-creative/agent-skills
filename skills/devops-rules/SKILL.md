@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.44.2
+  version: 3.45.1
 ---
 
 # Devops rules
@@ -84,17 +84,19 @@ any difference before changing it further.
 **For "check the board", "check activity" or "what needs my attention", start with the
 board.** Obtain its URL/ID from the request or existing DevOps context; if unknown, ask the
 operator once. Follow [setup](references/setup.md) to authenticate and prove board access.
-Query DevOps-owned work and recent activity, then read the relevant `[devops record]`. A
-repository is not required for this answer.
+For the selected project, read `[devops scratchpad] <project>` and `[devops environment]
+<project>` first, then the actual work card and its latest reply. A repository is not
+required for a board-only activity answer.
 
-When selected work requires a repository, use its URL from the project record or selected
+When selected work requires a repository, use its URL from the scratchpad or selected
 card. Read repository `AGENTS.md` through authorized remote access; no local clone is needed
 just to read instructions. A private repository's 404 is an access finding, not proof of
 absence.
 
 **For a repository change, review, audit or other named-repo work, start with that
-repository's `AGENTS.md`.** It declares the board or boardless choice and `Project`; then run
-project-scoped triage before work. Do not turn a board-only request into a repository scan.
+repository's `AGENTS.md`.** It declares the board or boardless choice and `Project`; then
+read `[devops scratchpad] <project>` and `[devops environment] <project>`, followed by the
+work card. Do not turn a board-only request into a repository scan.
 
 Operational boards are private by default; no public-fetch fallback. Environment records
 require role-appropriate readership per [environment-record](references/environment-record.md).
@@ -104,10 +106,11 @@ require role-appropriate readership per [environment-record](references/environm
 How every repo job starts. Missing files are **yours to add**
 ([repository](references/standards/repo.md)), not the operator's.
 
-1. **On a board-backed project, open the project record** — the board draft titled
-   `[devops record] <project>`: what is known, asked, open
-   ([project-record](references/project-record.md)). None yet: create it. A boardless
-   project has no record; read its explicit declaration instead.
+1. **On a board-backed project, open the scratchpad** — the draft titled
+   `[devops scratchpad] <project>`: current work, outstanding items, temporary state and next
+   action ([scratchpad](references/scratchpad.md)). Read `[devops environment] <project>`
+   beside it. None yet: create through its procedure. A boardless project uses its declared
+   work record instead.
 2. **Look at the files** — `AGENTS.md`, `ROLES.md`, `CLAUDE.md`, `docs/GUIDELINES.md`.
 3. **Which pattern?** A site takes [site](references/standards/site.md). No standard
    here matches the project (an app, a service, another language): say which is
@@ -187,7 +190,7 @@ project.
 
 Every card has one durable owner; its `Status` says whose turn it is. These are different
 facts. A developer-created work card stays assigned to its developer through `Waiting`,
-`In review`, `Production` and `Done`. Your operational cards and `[devops record]` drafts
+`In review`, `Production` and `Done`. Your operational cards and `[devops scratchpad]` drafts
 stay assigned to your authenticated devops account. Never reassign a card merely because
 its status changes.
 
@@ -196,7 +199,7 @@ its status changes.
 | A note, decision or question from this conversation | The person or agent holding it   |
 | Developer work — code, content, a fix               | The developer                    |
 | Your work — a deploy, host change, review or audit  | You                              |
-| The `[devops record]` draft                         | You, regardless of project state |
+| The `[devops scratchpad]` draft                     | You, regardless of current work  |
 
 The rules that keep it useful:
 
@@ -237,17 +240,14 @@ ask the operator only where the write crosses the approval boundary above:
 | Work on the machine, belonging to no project | **A draft in `Miscellaneous`** — one per subject, dated body                               |
 | Nothing — you only looked                    | Nothing: put no card, no comment, no filler line anywhere                                  |
 
-**Every board-backed project task ends with the project record updated** — what was
-asked, the answer, what was checked, next — the draft `[devops record] <project>`, its
-status moved with the task ([project-record](references/project-record.md)).
-`Miscellaneous` has none. Boardless projects have no board record: use commits and
-operator reports.
+**Update the scratchpad when current work or temporary state changes** — it holds current
+work, checked items and next action ([scratchpad](references/scratchpad.md)); it is not proof
+of completed work. Each outcome belongs on its work card. Set `Done` when complete; a later
+distinct batch gets a new scratchpad. Boardless projects use their declared work record.
 
-You said at the start whether a card was being worked. **Then pick the status by what
-the work reached, not by what you are doing now** — the order and meanings are in
-[board.md](references/board.md), _Picking the status_. A record of finished work is
-**never** `In progress`; `Requires followup` is **never** set with no developer reply
-waiting; a draft blocked on an operator decision is `Paused`.
+Choose status by the work reached, not current activity. Ordinary work cards use
+[board.md](references/board.md), _Picking the status_. The scratchpad lifecycle is separate
+and defined in [scratchpad.md](references/scratchpad.md); follow that status table.
 
 ### A draft for work with no project
 
@@ -309,7 +309,7 @@ covered.
 | Secret storage, redacted diagnostics, deployment, rotation or disclosure | [secrets](references/secrets.md)                                                                                                                                              |
 | Credentials, SSH keys, connection setup, 401/403                         | [setup](references/setup.md)                                                                                                                                                  |
 | A new project arrives                                                    | [intake](references/intake.md)                                                                                                                                                |
-| What state is this project in, or resume it                              | [project-record](references/project-record.md)                                                                                                                                |
+| What state is this project in, or resume its working set                     | [scratchpad](references/scratchpad.md)                                                                                                                                          |
 | Personal data, consent, retention, jurisdictions                         | [privacy](references/privacy.md) — ask first, then check                                                                                                                      |
 | Write a draft recording host work                                        | [templates](references/templates.md)                                                                                                                                          |
 | Record standing environment/host facts or decisions                      | [environment-record](references/environment-record.md)                                                                                                                        |
@@ -464,8 +464,8 @@ the board only after the operator has seen its complete draft and said yes.
 - Create a card or a draft with nobody assigned, reassign a developer-owned card, or change
   another owner's assignee without an explicit operator decision.
 - Set `In progress` on anything that is not actively being worked at this moment.
-- Set `Requires followup` when no developer reply is owed — it names a real debt, and a
-  status set "because it looks active" is a lie on the board.
+- Set `Requires followup` on an ordinary work card only when a developer reply is owed.
+  On the DevOps scratchpad it means anything needed from an operator, developer or provider.
 - Finish board-backed work that had no card without asking the operator whether it needs one.
 - Create or use an unlinked standalone repository issue as a second tracker. An issue backing
   a board item is the card; a standalone issue is a finding to reconcile, not a workspace.

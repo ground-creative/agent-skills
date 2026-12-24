@@ -331,7 +331,7 @@ there is no repository.
 - `In review` and `Paused` both mean: do not act on it. `In review` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
   yours to change.
-- A draft titled `[devops record] <project>` is devops's persistent project record:
+- A draft titled `[devops scratchpad] <project>` is devops's working set:
   never edit it, move it, or assign it. It is not yours.
 - Never change an assignee, on any card or draft, ever. You assign yourself
   when you create one; after that the field is not yours to touch.
