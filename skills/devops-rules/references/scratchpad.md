@@ -23,6 +23,54 @@ Do not use this card for a session report, a command log, a production changelog
 full duplicate of the environment record. A credential entry records only its name,
 purpose, owner, storage location, expiry and rotation procedure—never a secret value.
 
+## The body
+
+Copy this shape, keep the headings as written. `Permanent` is present only when there
+is a durable answer to hold; a scratchpad with none omits that heading. One subsection
+per open work card, named by its number. Checked items are that card's recorded
+outcomes; unchecked items are what is still owed. Nothing else goes in: no changelog,
+no list of finished merges, no steps you took, no work that has its own card elsewhere.
+
+```markdown
+devops scratchpad — authorized devops/operators only. Current working checklist, not
+proof of work; each checked item links to its actual work-card outcome. Its status
+describes checklist completion, not a developer handover.
+
+## Current
+
+- Work cards: [#<n> — <card title>](<card URL>) at `<status>`; [#<m> — <card title>](<card URL>) at `<status>`.
+- <current branch/commit position, or other temporary state of this working set>
+
+## Permanent
+
+- <a durable answer or decision that must outlive this working set, or omit the section>
+
+## Temporary — scratchpad
+
+- <active checkout, preview, one-time backup, current blocker or open question>
+
+## Checklist
+
+### Card #<n>
+
+- [x] <an outcome already recorded on that card>
+- [ ] <what is still owed, and by whom>
+- [ ] Card #<n> -> Production when <the condition> lands.
+
+## Next
+
+- <the one next action, with its card number>
+
+## Notes
+
+- <a durable lesson worth rediscovering>
+- Standing facts live in `[devops environment] <project>` and `[devops environment] host:<host-id>`; never copied here.
+- No credentials, private keys, customer submissions or personal data here.
+```
+
+Before writing, read the board and every open card in the project — a scratchpad
+written from the draft body alone drops the cards it never read.
+
 ## Finding it, creating it
 
 1. Board-first: select the project, then find `[devops scratchpad] <project>` and
