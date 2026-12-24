@@ -8,8 +8,9 @@ address you can hand to a person. Before creating, accessing or removing a previ
 in the project's environment record; setup/teardown progress belongs on its work card, or the
 approved work-record location for an explicitly boardless project.
 
-If no staging environment exists, record that fact. A local or explicitly authorized isolated
-shared-host preview is acceptable; production is not the default substitute.
+If no staging environment exists, record `Staging: none`. Give any local or explicitly
+authorized isolated shared-host preview its own named environment entry and machine mapping;
+production is not the default substitute.
 
 The mechanism differs per environment; these do not:
 

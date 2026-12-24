@@ -171,7 +171,9 @@ and host-verification policy before connecting.
    verifies, then remove the obsolete entry with approval. Reconnect and repeat identity checks.
 6. **Connect using the documented address/account and agent.** Confirm remote account and the
    identity file (`/etc/agent-ops/identity`; local equivalent `~/.config/agent-ops/identity`)
-   with only its expected `host_id`. A mismatch stops ordinary work.
+   with only its expected `host_id`. On mismatch, stop and ask which machine and named
+   environment was reached. Do not try alternate accounts/addresses, change trust or perform
+   further discovery until the mapping is resolved and approved.
 7. **Test only the permitted operation** and return redacted results. A successful connection
    does not prove permission to deploy, edit configuration or access another project's data.
 
@@ -179,19 +181,24 @@ and host-verification policy before connecting.
 
 This is a bounded intake exception, not permission to operate the host:
 
-1. Obtain the operator's approval for first contact, the intended address/account, independent
-   host-fingerprint verification and non-secret discovery only.
+1. Obtain approval for first contact, intended address/account and independent host-fingerprint
+   verification. Before connecting, the operator identifies the intended machine and purpose
+   and approves its planned `host_id` and named project environment entry. If uncertain, stop.
 2. Establish verified host trust and authorized access as above. Run only `hostname`, `id -un`,
    OS/container identification and an identity-file presence check; no services, configuration,
-   processes, data or environment dumps.
-3. Ask the operator to confirm the machine and stable `host_id`. With approval, the host
-   administrator creates `/etc/agent-ops/identity` (or the single-user local equivalent),
-   owned by that administrator and not writable by deployment accounts. It contains only
-   `host_id`, no secrets or environment details.
+   processes, data or environment dumps. Any unexpected identity stops discovery: ask before
+   trying another target or account.
+3. Confirm the reached machine is the approved target and its stable `host_id`, plus which
+   named project environment instance(s) it hosts. With approval, the host administrator creates
+   `/etc/agent-ops/identity` (or the single-user local equivalent), owned by that administrator
+   and not writable by deployment accounts. It contains only `host_id`, no secrets or
+   environment details.
 4. Read it back, disconnect and reconnect through the verified trust path. Confirm account and
    `host_id` again.
-5. Draft the complete environment record from sanitized evidence and operator answers, obtain
-   approval and read it back. Only then perform ordinary environment operations.
+5. Draft the complete environment record with one named entry per discovered instance from
+   sanitized evidence and operator answers. Resolve any unknown machine/instance mappings
+   before including them; obtain approval and read the record back. Only then perform
+   ordinary environment operations.
 
 The identity file is provisioned during this bootstrap; it is not a prerequisite for the
 initial non-secret discovery connection. If any bootstrap verification fails, stop without

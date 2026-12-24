@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.45.2
+  version: 3.46.0
 ---
 
 # Devops rules
@@ -138,11 +138,11 @@ in the repository.
    board-backed project this is `[devops environment] <project>` plus any linked shared-host
    record; create it through [environment-record](references/environment-record.md) when
    absent. Boardless projects use their declared approved runbook. No local host runbook.
-3. **Before an environment operation, identify the actual command runner and target.**
-   Verify stable `host_id`, current account, connection and host key before acting. Distinguish
-   agent session, local/container runner and remote target; an open directory proves none of
-   them. Code-only review requires no host connection. Procedure:
-   [environment](references/environment.md).
+3. **Before an environment operation, identify runner and named target entry.** Resolve each
+   encountered machine, container, URL, path or service to exactly one environment entry.
+   Verify `host_id`, account, connection and host key. Unknown/ambiguous mappings stop work:
+   ask which machine/environment it is; hostname/directory proves neither. Code-only review
+   needs no host connection. Procedure: [environment](references/environment.md).
 4. **Maintain the environment record.** Standing host/environment changes update it in the same
    session with approval and read-back. Work progress belongs on the work card; dated routine
    observations belong in their own board record.
@@ -194,12 +194,12 @@ facts. A developer-created work card stays assigned to its developer through `Wa
 stay assigned to your authenticated devops account. Never reassign a card merely because
 its status changes.
 
-| The item is                                         | Its owner                        |
-| --------------------------------------------------- | -------------------------------- |
-| A note, decision or question from this conversation | The person or agent holding it   |
-| Developer work — code, content, a fix               | The developer                    |
-| Your work — a deploy, host change, review or audit  | You                              |
-| The `[devops scratchpad]` draft                     | You, regardless of current work  |
+| The item is                                         | Its owner                       |
+| --------------------------------------------------- | ------------------------------- |
+| A note, decision or question from this conversation | The person or agent holding it  |
+| Developer work — code, content, a fix               | The developer                   |
+| Your work — a deploy, host change, review or audit  | You                             |
+| The `[devops scratchpad]` draft                     | You, regardless of current work |
 
 The rules that keep it useful:
 
@@ -309,7 +309,7 @@ covered.
 | Secret storage, redacted diagnostics, deployment, rotation or disclosure | [secrets](references/secrets.md)                                                                                                                                              |
 | Credentials, SSH keys, connection setup, 401/403                         | [setup](references/setup.md)                                                                                                                                                  |
 | A new project arrives                                                    | [intake](references/intake.md)                                                                                                                                                |
-| What state is this project in, or resume its working set                     | [scratchpad](references/scratchpad.md)                                                                                                                                          |
+| What state is this project in, or resume its working set                 | [scratchpad](references/scratchpad.md)                                                                                                                                        |
 | Personal data, consent, retention, jurisdictions                         | [privacy](references/privacy.md) — ask first, then check                                                                                                                      |
 | Write a draft recording host work                                        | [templates](references/templates.md)                                                                                                                                          |
 | Record standing environment/host facts or decisions                      | [environment-record](references/environment-record.md)                                                                                                                        |

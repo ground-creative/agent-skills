@@ -33,12 +33,12 @@ purpose, owner, storage location, expiry and rotation procedure—never a secret
 
 ## Status lifecycle
 
-| Status | Meaning |
-| --- | --- |
-| `Todo` | The checklist exists but its work has not started. |
+| Status        | Meaning                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `Todo`        | The checklist exists but its work has not started.                                                        |
 | `In progress` | The checklist has unfinished items. This remains true while waiting on a developer, operator or provider. |
-| `Paused` | The operator deliberately parked the whole checklist; do not work it. |
-| `Done` | Every checklist item is complete and outcomes are recorded on the relevant work cards. |
+| `Paused`      | The operator deliberately parked the whole checklist; do not work it.                                     |
+| `Done`        | Every checklist item is complete and outcomes are recorded on the relevant work cards.                    |
 
 `Requires followup` is never a scratchpad status: it belongs on the ordinary work card whose
 developer must act. `Waiting` belongs on a work card when the Reviewer owes an answer.

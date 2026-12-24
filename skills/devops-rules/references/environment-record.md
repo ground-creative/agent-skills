@@ -36,70 +36,90 @@ data in a record. Follow [secrets.md](secrets.md).
 
 ## What it contains
 
-A project environment record answers all of these for each environment that exists. `none` is
-an explicit answer; an empty field is not. Record `staging: none` rather than inventing a
-preview or using production as staging.
+A project record contains **one named entry for each known environment instance**. A project
+can have several development, review, staging, preview, testing or production instances.
+`none` is an explicit answer for an absent environment type; an empty section is not. Never
+turn one observed machine into the project's generic local or staging environment.
+
+An **environment instance** is one project deployment or working context. A **machine** is
+the physical/virtual host or container runner beneath it. One machine may host several
+instances; several machines may serve instances with the same role. Machine hostname,
+stable `host_id`, connection alias, environment name and project URL are different facts.
+
+Repeat this block with a distinct stable name for every instance:
 
 ```markdown
 devops environment — standing environment policy, not tasks or activity.
 
-## Local development
+## Project references
+Repository: <repository URL>
+Board: <board URL>
+Project: <declared Project value>
+Current scratchpad: [devops scratchpad] <project>
 
-Host: <stable host_id or none>
-Purpose: development and checks only.
-Checkout: on demand; <approved location or none>
-Runtime and tools: <versions and project checks>
-Allowed: <local tests and isolated previews>
-Forbidden: production data or credentials.
+## Environment index
+| Environment ID | Kind | Purpose | Machine host_id | Hostname / container | URL or none |
+| --- | --- | --- | --- | --- | --- |
+| <project>-<purpose>-<machine>-<instance> | development / review / staging / preview / test / production | <what this instance is for> | <verified stable ID or unknown> | <observed names or none> | <URL or none> |
 
-## Staging
+Staging: <one or more entry IDs, or none>
+Production: <one or more entry IDs, or none>
 
-Present: <yes/no>
-Host: <stable host_id>
-Address: <DNS name or IP>
-URL: <staging or preview URL>
-Access: <local / ssh / pipeline / authenticated host agent>
-Account: <deployment or diagnostics account>
-Deployment: <named pipeline or versioned procedure>
-Working directory: <path>
-Runtime and services: <what serves it>
-Configuration: <location and mechanism>
-Data: <separate database/directory or none>
-Verification: <redacted health and smoke checks>
-Constraints: separate configuration, data and credentials; no production secrets.
-
-## Production
-
-Host: <stable host_id>
-Address: <DNS name or IP>
-URL: <production URL>
-Access: <local / ssh / pipeline / authenticated host agent>
-Account: <deployment or diagnostics account>
-Normal deployment: <reviewed pipeline or versioned script>
-Direct changes: <forbidden / break-glass only>
-Working directory: <path>
-Runtime and services: <what serves it>
+## Environment: <environment ID>
+Kind: <development / review / staging / preview / test / production>
+Purpose: <what this instance is for, and what it must not be used for>
+Machine: <stable host_id>; shared-host record: <exact board + title, or none>
+Observed identity: <hostname, container name/ID where relevant; never a substitute for host_id>
+Address: <DNS name/IP, or local>
+URL: <URL or none>
+Access: <local / ssh / pipeline / authenticated host agent>; alias: <connection alias or none>
+Account: <runtime/deployment/diagnostics account, or none>
+Checkout and working directory: <approved paths, or none>
+Document root: <path or not applicable>
+Runtime and services: <what executes or serves this instance>
 Configuration and secrets: <locations and rotation procedure, never values>
-Data, logs and backups: <locations and retention>
-Deploy, validate and reload: <approved commands/procedure>
-Verify: <external smoke checks>
-Rollback: <procedure and restored state>
-Recovery and escalation: <owner and emergency procedure>
-Forbidden: <operations and paths never to touch>
+Data, logs and backups: <locations, isolation and retention, or none>
+Deploy, validate and reload: <approved commands/procedure, or none>
+Verify: <redacted checks for this instance>
+Rollback and recovery: <procedure, owner and emergency route, or none>
+Allowed: <permitted operations>
+Forbidden: <operations, data, credentials and paths never to use here>
+Identity file: <location and expected host_id, or missing>
 
-## Shared host
-
-Reference: [devops environment] host:<host-id>, or none
+## Unmapped discoveries
+| Observed fact | Where encountered | What is unknown | Owner to ask |
+| --- | --- | --- | --- |
+| <hostname, container, URL, path, service or account> | <non-secret source> | <machine and/or environment entry> | <operator/host owner> |
 
 ## Access requirements
-
-Required accounts, roles, permissions, host verification and tools.
-Identity file: <location and expected host_id>
+Required accounts, roles, permissions, host verification and tools for each named entry.
 
 ## Reviewed
-
 <date and evidence>
 ```
+
+Environment IDs name instances, not physical machines. Use stable, meaningful IDs with an
+instance discriminator; every ID is unique in the index and never reused for a different
+instance. Update an entry when its facts change. If a host has several roles, its shared-host
+record says so; the project record names each role as a separate entry. Do not infer staging
+from a preview or development from the machine where the editor happens to open.
+
+### Resolve what you encounter before acting
+
+Whenever you encounter a hostname, `host_id`, container, URL, path, service or account, match
+it to the **environment index** and its exact entry, even when the request named it:
+
+1. Match verified stable machine identity first, then the instance's URL, container/service,
+   paths and purpose. An SSH alias or current directory alone is not a match.
+2. If exactly one entry matches, report that entry and machine before operating.
+3. If none matches, several match, evidence conflicts, or the entry has unknown identity or
+   purpose, **stop ordinary work and ask the operator/host owner which machine and environment
+   it is**. Record the non-secret evidence under **Unmapped discoveries** and ask for the
+   missing mapping; do not guess, connect to another environment or create a replacement
+   entry as though it were confirmed.
+4. After the answer, show the proposed entry/mapping for approval, update and read back the
+   record. The bounded first-contact exception below permits identity enrollment only, not
+   ordinary operations against an unknown instance.
 
 The shared-host record owns host identity, OS/purpose, shared proxy/runtime/database/mail,
 shared paths/accounts, ports, permissions, expected schedule definitions/cadence, logs/backups,
@@ -165,8 +185,10 @@ cannot be established, stop and ask once. Never proceed from memory, repository 
 Report the result before work:
 
 ```text
-Runner: local container on laptop-1. Target: staging-vps-1 / project staging.
-Connection: ssh deploy@staging-vps-1. Identity verified: yes.
+Runner: container `runner-1` on machine `laptop-1`.
+Target entry: `project-staging-bastion-1`; purpose: pre-release verification.
+Target machine: `staging-vps-1`. Connection: ssh deploy@staging-vps-1.
+Identity verified: yes.
 ```
 
 ## Establish identity during intake
@@ -206,11 +228,10 @@ exception above may precede the environment record and identity file.
 ## Local previews and production
 
 Local development can run tests and an isolated preview when the project environment record
-permits it. If there is no dedicated staging host, use a local preview or an explicitly
-authorized isolated preview
-on a shared host. Separate configuration, runtime identity, data and credentials are required;
-sharing production configuration, data or credentials is never isolation. Do not use production
-as staging by default.
+permits it. If no dedicated staging instance exists, record `Staging: none`. Use a separately
+named local or explicitly authorized isolated shared-host preview. Separate configuration,
+runtime identity, data and credentials are required; sharing production configuration, data
+or credentials is never isolation. Do not use production as staging by default.
 
 Production changes use the reviewed pipeline or versioned deployment procedure. SSH may invoke
 that procedure or provide authorized read-only diagnostics. Direct production changes require

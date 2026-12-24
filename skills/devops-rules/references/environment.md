@@ -33,7 +33,9 @@ during intake, records it in the environment record and verifies it at each conn
 
 ## What it must contain
 
-Anything missing is the first thing you write, before the task you were given.
+Anything missing is the first thing you raise, before the task you were given. Draft the
+correction, stop and ask for missing facts; obtain approval, update the record and read it
+back. Never infer machine identity, environment purpose or access from an encountered name.
 
 | Section                                                                | Because                                                       |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -50,13 +52,29 @@ Anything missing is the first thing you write, before the task you were given.
 
 ## Local environments count
 
-A developer's machine, build box or test device is an environment too. The project record
-names whether a local checkout, preview or tools are available. Local checks never prove
-production behavior and never inherit production data or credentials.
+A developer's machine, build box or test device can host an environment too. Name each
+project instance separately with its kind, purpose, machine identity and permitted use.
+One machine may host development and preview instances; several machines may host staging
+or production instances. The command runner itself is not automatically an environment
+instance. Local checks never prove production behavior or inherit production data/credentials.
 
-If staging is absent, record `none`; use a local preview or an explicitly authorized isolated
-shared-host preview. Separate configuration, runtime identity, data and credentials are
-required. Production is not the default staging substitute.
+If staging is absent, record `Staging: none`; use a named local preview or explicitly
+authorized isolated shared-host preview. Separate configuration, runtime identity, data and
+credentials are required. Production is not the default staging substitute.
+
+## Resolve every encountered machine or instance
+
+Before operating, match each encountered hostname, `host_id`, container, URL, path, service
+or account to exactly one named environment entry. Stable machine identity settles the
+machine; the entry's URL, runtime and paths settle the project instance. Hostname, SSH alias,
+repository name and current directory are only supporting evidence.
+
+If none or several entries match, if identity conflicts, or if the instance's purpose is
+unknown, stop and ask the operator/host owner: **which machine is this, and which named
+project environment is it for?** Record the non-secret evidence and missing mapping in
+**Unmapped discoveries**. Never guess or silently create an environment from the machine
+you happen to be using. After the answer, obtain approval for the entry update and read it
+back. Only the bounded new-host intake exception permits identity discovery before mapping.
 
 ## Recognising what you are on
 
@@ -69,8 +87,10 @@ Stable host identity, authenticated access and the selected environment record m
 before work proceeds. Report the runner, target and connection, for example:
 
 ```text
-Runner: local container on laptop-1. Target: staging-vps-1 / project staging.
-Connection: ssh deploy@staging-vps-1. Identity verified: yes.
+Runner: container `runner-1` on machine `laptop-1`.
+Target entry: `project-staging-bastion-1`; purpose: pre-release verification.
+Target machine: `staging-vps-1`. Connection: ssh deploy@staging-vps-1.
+Identity verified: yes.
 ```
 
 ## When it does not exist
