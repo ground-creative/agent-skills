@@ -35,17 +35,19 @@ purpose, owner, storage location, expiry and rotation procedure—never a secret
 
 | Status | Meaning |
 | --- | --- |
-| `Todo` | The working set exists but has not started. |
-| `In progress` | Devops is actively working it. |
-| `Requires followup` | Something is needed from anyone—operator, developer or provider. |
-| `Paused` | The operator deliberately stopped this working set. |
-| `Done` | All items are complete and outcomes are recorded on the relevant work cards. |
+| `Todo` | The checklist exists but its work has not started. |
+| `In progress` | The checklist has unfinished items. This remains true while waiting on a developer, operator or provider. |
+| `Paused` | The operator deliberately parked the whole checklist; do not work it. |
+| `Done` | Every checklist item is complete and outcomes are recorded on the relevant work cards. |
 
-`Waiting` is not used on the scratchpad; it describes the developer's turn. `In review`
-and `Production` also do not belong here. Do not repeat `Paused` in a heading or narrative.
+`Requires followup` is never a scratchpad status: it belongs on the ordinary work card whose
+developer must act. `Waiting` belongs on a work card when the Reviewer owes an answer.
+`In review` and `Production` also do not describe this checklist. Do not repeat `Paused`
+in a heading or narrative.
 
-Typical flow: `Todo` → `In progress` → `Requires followup` when needed → `In progress` →
-`Done`. The operator can set `Paused` at any point. Resume only on explicit operator
+Typical flow: `Todo` → `In progress` → `Done`. The scratchpad does not change status when
+a linked work card changes hands; keep its outstanding item unchecked and record the work
+card link. The operator can set `Paused` at any point. Resume only on explicit operator
 direction, then set `In progress`; `Paused` is otherwise not touched. Read the status field,
 not memory.
 

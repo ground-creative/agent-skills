@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.45.1
+  version: 3.45.2
 ---
 
 # Devops rules
@@ -463,9 +463,9 @@ the board only after the operator has seen its complete draft and said yes.
   acceptance decision, closure or deletion without showing the draft to the operator first.
 - Create a card or a draft with nobody assigned, reassign a developer-owned card, or change
   another owner's assignee without an explicit operator decision.
-- Set `In progress` on anything that is not actively being worked at this moment.
+- Set `In progress` on an ordinary work card that is not actively being worked at this moment.
 - Set `Requires followup` on an ordinary work card only when a developer reply is owed.
-  On the DevOps scratchpad it means anything needed from an operator, developer or provider.
+  Never use it on the DevOps scratchpad: unfinished items keep it `In progress`.
 - Finish board-backed work that had no card without asking the operator whether it needs one.
 - Create or use an unlinked standalone repository issue as a second tracker. An issue backing
   a board item is the card; a standalone issue is a finding to reconcile, not a workspace.

@@ -122,15 +122,16 @@ Supply `$me` from the non-disclosing authentication check; do not run an unscope
 - **`who` empty** — nobody's. That is a finding on its own, not a view.
 
 Then within each side the status decides the turn, from the table above, except the
-`[devops scratchpad]`: its `Todo`/`In progress` are DevOps's active work and its
-`Requires followup` is a dependency on anyone. If the jq is more trouble than it is worth
-in a given shell, print `who` and `status` per row and read them — what matters is that
-both questions are answered, not that the filter is clever.
+`[devops scratchpad]`: it is DevOps's checklist, not a turn-based handover. `Todo` means
+not started, `In progress` means unfinished, `Paused` means parked by the operator and
+`Done` means every item is complete. Never use `Requires followup` on it: dependencies are
+unchecked items whose linked work cards carry their own handover statuses. If the jq is
+more trouble than it is worth in a given shell, print `who` and `status` per row and read
+them — what matters is that both questions are answered, not that the filter is clever.
 
 **A draft may hold real work or a persistent record.** Its body is authoritative, and its
 status describes that work or record. Do not treat every draft as a developer turn: a
-project record assigned to devops stays with devops even when it reflects a developer's
-open card.
+scratchpad assigned to devops stays with devops even when it reflects a developer's open card.
 
 The report shape is in _Report to the operator_ below — the two views decide what goes in
 its rows.
