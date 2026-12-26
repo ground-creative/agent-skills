@@ -150,6 +150,44 @@ it from `AGENTS.md`. One home, not both.
 **Who maintains it.** Devops. The developer proposes changes to it as a card and a
 pull request; devops reviews and merges.
 
+## Commit and push guidelines — what must be true before code lands
+
+Every repository declares what must be true before a commit or push lands on a branch.
+These are the repo's own commit/push guidelines, separate from merge guidelines. They
+live in `docs/COMMIT-GUIDELINES.md` or as a section in `docs/DEVELOPMENT.md`.
+
+**The template.** Copy this into the repository and adapt it:
+
+```markdown
+## Commit and push guidelines
+
+A commit or push may land on a branch only when all of these hold:
+
+1. **Lint.** The code lints clean in the serving runtime. Run the linter, read
+   the output.
+2. **Checks.** The repository's own checks pass locally. Not "they passed on my
+   machine" — run them here.
+3. **Scope.** The change contains only what the task asked for. No drive-by edits.
+4. **Documentation.** Any new config key, route, helper or workflow is documented
+   in the same commit.
+5. **No secrets.** No credentials, keys or personal data in the diff.
+6. **Generated files.** If the repo has generated files, they are regenerated,
+   not hand-edited.
+7. **Branch.** The commit lands on the working branch, never on `main` directly.
+
+If any of these does not hold, the commit does not land. Fix it first.
+```
+
+Adapt the list to what this repository actually needs. Add repo-specific checks
+where they matter: a locale file must have matching keys in every language, a
+config change must be reflected in `.env.example`, a generated bundle must be rebuilt.
+
+**Where it lives.** `docs/COMMIT-GUIDELINES.md` is the default home. If the repo
+has `docs/DEVELOPMENT.md`, it can be a section there instead. One home, not both.
+
+**Who maintains it.** Devops. The developer proposes changes to it as a card and a
+pull request; devops reviews and merges.
+
 ## ROLES.md — who does what, and the consequence
 
 The file that decides the role, by the skills the agent has. **A template to add if not
