@@ -120,6 +120,23 @@ the deploy did not finish, or someone edited production.
 - `git reflog` is how a lost local commit is found. It does not help with a deployed
   tree that was reset — the remote is the record there.
 
+## When to enforce the guidelines
+
+- **Before merging a pull request:** read the repo's merge guidelines and enforce
+  them. They live in `AGENTS.md` or `docs/MERGE-GUIDELINES.md`. If none exist,
+  create them — that is your job as devops.
+- **Before deploying a commit:** verify the commit passed the repo's checks and
+  matches the merge guidelines. A commit on `main` is a release; it must have been
+  reviewed and verified.
+- **When the developer commits or pushes:** they follow the repo's commit/push
+  guidelines, which live in `docs/COMMIT-GUIDELINES.md` or `docs/DEVELOPMENT.md`.
+  You do not enforce those at commit time — that is the developer's job. You enforce
+  the merge guidelines at review time.
+
+The guidelines are the repo's own rules. Your job is to read them and enforce them
+at the right moment: merge guidelines before merging, commit guidelines before the
+developer commits.
+
 ## Working alongside a developer
 
 - The deployed tree is yours to move between commits; the repository is theirs to
