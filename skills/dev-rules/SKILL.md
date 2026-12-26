@@ -124,6 +124,25 @@ what you changed (the ones the repo's README names in `scripts/`, plus any test
 suite the project has). A failing or unrun check means the change is not done.
 When you add an invariant, add a check for it in the same change.
 
+## Commit and push guidelines
+
+A commit or push may land on a branch only when all of these hold:
+
+1. **Lint.** The code lints clean in the serving runtime. Run the linter, read
+   the output.
+2. **Checks.** The repository's own checks pass locally. See README.md or
+   docs/DEVELOPMENT.md for the list.
+3. **Scope.** The change contains only what the task asked for. No drive-by edits.
+4. **Documentation.** Any new config key, route, helper or workflow is documented
+   in the same commit.
+5. **No secrets.** No credentials, keys or personal data in the diff. `.env` is
+   never committed.
+6. **Generated files.** If the repo has generated files, they are regenerated,
+   not hand-edited.
+7. **Branch.** The commit lands on the working branch, never on `main` directly.
+
+If any of these does not hold, the commit does not land. Fix it first.
+
 ## Secrets and AI disclosure
 
 Follow [references/secrets.md](references/secrets.md) in every language, including for PHP or
