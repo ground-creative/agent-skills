@@ -4,6 +4,7 @@
 
 The board has one `Status` field. You change that field and nothing else.
 
+<<<<<<< Updated upstream
 | Status              | Whose turn                                       |
 | ------------------- | ------------------------------------------------ |
 | `Todo`              | yours — the work has not been started            |
@@ -14,6 +15,18 @@ The board has one `Status` field. You change that field and nothing else.
 | `Paused`            | nobody's. It is not being worked on; leave it    |
 | `Done`              | finished but not live; issue closure is separate |
 | `Production`        | finished and verified live                       |
+=======
+| Status              | Whose turn                                     |
+| ------------------- | ---------------------------------------------- |
+| `Todo`              | yours — the work has not been started          |
+| `Requires followup` | yours — the Reviewer has replied               |
+| `In progress`       | yours — you are working on it                  |
+| `Waiting`           | the Reviewer's — an answer or handover is owed |
+| `In review`         | Reviewer/Devops only; never set it             |
+| `Paused`            | nobody's. It is not being worked on; leave it  |
+| `Done`              | Reviewer/Devops only; never set it             |
+| `Production`        | Reviewer/Devops only; never set it             |
+>>>>>>> Stashed changes
 
 The GitHub issue's own state — open or closed — is not yours to change. It is not
 tied to the `Status` field, and setting a status never closes or reopens an issue.

@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   how, or a board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.8.0
+  version: 3.9.0
 ---
 
 # Developer role and workflow
@@ -24,6 +24,18 @@ metadata:
 | **Reviewer**  | The person reviewing on the board | Creates repositories for new projects. Writes standards docs and README specs. Replies on cards with technical guidelines ("how"). Reviews and merges PRs into `dev`. Merges `dev` into `main` for release. |
 
 ## Work flow
+
+A card is real work, not a reminder. Before opening a card, ask: does this describe work someone will do, with an outcome you can verify? If the only outcome is "someone confirmed" or "someone read it", that is not a card — it is a rule that belongs in `AGENTS.md`, enforced at review.
+
+A card is:
+- A feature to build, a bug to fix, a deploy to run.
+- A host change, a config migration, an audit finding.
+- A standing duty with real decisions to record.
+
+A card is not:
+- "Confirm you read the rule" — rules live in the repo; review enforces them.
+- "Remember to check X" — put the check in the repo or in the review process.
+- Anything whose only outcome is a reply.
 
 1. **Standards check** — Once per session: does the repository have `AGENTS.md` with a
    board or boardless declaration, `ROLES.md`, `CLAUDE.md`, a README saying where changes
