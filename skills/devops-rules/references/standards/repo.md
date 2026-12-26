@@ -152,9 +152,9 @@ pull request; devops reviews and merges.
 
 ## ROLES.md — who does what, and the consequence
 
-The file that decides the role, by the skills the agent has. **Identical in every
-repository** — copy it, do not rewrite it. This is the whole mechanism; nothing else has
-to detect a role:
+The file that decides the role, by the skills the agent has. **A template to add if not
+present** — copy it as a starting point, then customize it for this repository. Roles
+can differ per repo; a one-person project and a team project have different needs.
 
 ```markdown
 # Roles
