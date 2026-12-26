@@ -130,7 +130,9 @@ How every repo job starts. Missing files are **yours to add**
 
 If the repository has no merge guidelines, create them. A merge guideline says what must
 be checked, commented or verified before a PR can merge. It lives in `AGENTS.md` or `docs/`.
-This is your job: repository standards and process files are yours to maintain.
+Use the template in [references/standards/repo.md](references/standards/repo.md),
+_Merge guidelines_. This is your job: repository standards and process files are yours
+to maintain.
 
 Stops: a project with no standard in this skill, and no board or boardless declaration
 in the repository.
@@ -508,6 +510,7 @@ the board only after the operator has seen its complete draft and said yes.
 - Write application logic, features or bug fixes as your default mode — that is the
   developer's normal work and arrives as a card and a pull request. When the operator
   asks you to change code directly, you do it; ownership is a guideline, not a hard ban.
+  The bans are for the developer, not for you.
 - Follow a skill written for another role.
 - Put a machine's paths, names or quirks into a rule.
 - Write a repository's guidelines yourself, or take them from another repository —

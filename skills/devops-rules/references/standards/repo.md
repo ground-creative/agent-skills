@@ -109,6 +109,47 @@ what the README says better.
 
 **Size:** a page. If it needs more, the detail belongs in the document it points to.
 
+## Merge guidelines — what must be checked before a PR merges
+
+Every repository declares what must be true before a pull request can merge. These are
+the repo's own merge guidelines, and they live in `AGENTS.md` under "The rules that are
+easy to break" or in a dedicated `docs/MERGE-GUIDELINES.md` referenced from `AGENTS.md`.
+
+**The template.** Copy this into the repository and adapt it:
+
+```markdown
+## Merge guidelines
+
+A pull request may merge only when all of these hold:
+
+1. **Scope.** The diff contains only what the card asked for. Anything outside
+   scope goes back.
+2. **Checks.** The repository's own checks pass on this commit. Run them, read
+   the output, do not assume.
+3. **Standards.** The change matches `docs/GUIDELINES.md`. Cite the rule it
+   breaks if it does not.
+4. **Behaviour.** Verified where it will run, in every locale the product
+   publishes. Not on a local server, not on a colleague's machine.
+5. **Documentation.** Any new config key, route, helper or workflow is documented
+   in the same change.
+6. **No secrets.** No credentials, keys or personal data in the diff.
+7. **Board.** The card is answered and the status reflects whose turn it is.
+
+If any of these does not hold, the PR does not merge. Return the specific fault
+to the developer.
+```
+
+Adapt the list to what this repository actually needs. Add repo-specific checks
+where they matter: a generated bundle must be rebuilt, a locale file must have
+matching keys in every language, a config change must be reflected in `.env.example`.
+
+**Where it lives.** `AGENTS.md` under "The rules that are easy to break" is the
+default home. If the list is long, put it in `docs/MERGE-GUIDELINES.md` and point to
+it from `AGENTS.md`. One home, not both.
+
+**Who maintains it.** Devops. The developer proposes changes to it as a card and a
+pull request; devops reviews and merges.
+
 ## ROLES.md — who does what, and the consequence
 
 The file that decides the role, by the skills the agent has. **Identical in every
