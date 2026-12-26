@@ -204,8 +204,8 @@ and a card sweep — done in one session, never half of it.
 
 1. Find the board, or create it. One board can hold many projects; the `Project`
    value is what keeps them apart. No board yet: creating one is a change outside the
-   repository. Say what will be created, wait for the operator's yes, then build it
-   as under _A new board_ below, and check it before the first card.
+   repository. Follow _A new board_ below and wait for the operator's yes before
+   anything is created.
 2. Edit `AGENTS.md`: the board URL and the `Project` value, replacing "no board here".
 3. Existing open work becomes cards — one per piece, assigned, at its real status. Say
    which ones you created and where each came from.
@@ -232,27 +232,80 @@ Both directions are a decision the operator makes. Ask, show the edit, then do i
 
 ### A new board
 
-The developer works from the same board, so build it for both roles. A field or an
-option with another name hides the card from a role, so use these names.
+The developer works from the same board, so build it for both roles. The script
+[scripts/create_board.py](../scripts/create_board.py) does the building; you ask,
+run it, and check. It creates one private board and changes nothing that already
+exists.
 
-| Field | Type | Options |
-| ----- | ---- | ------- |
-| `Status` | single select | `Todo`, `In progress`, `Requires followup`, `Waiting`, `In review`, `Production`, `Done`, `Paused` |
-| `Priority` | single select | `High`, `Medium`, `Low` |
-| `Project` | single select | one option per repository or client, plus `New Project` and `Miscellaneous` |
+**Who does what.**
 
-`New Project` holds work that has no repository yet. `Miscellaneous` holds notes and
-questions that belong to no project.
+| Who | Does |
+| --- | --- |
+| Operator | Says yes to creating the board. Names the organisation and the projects. |
+| You | Ask, show the plan, run the script, give the team access, check, record where the board is. |
 
-1. Create the board in GitHub Projects, in the organisation the work belongs to.
-2. Add the three fields and their options.
-3. Add a view per role, named `Developer` and `Devops`.
-4. Put one card on the board. Check that both roles can read it, move its `Status`
-   and write on it. A board one role cannot write to stops that role's work: fix
-   the access ([setup.md](setup.md)) before the first real card.
-5. Record where the board is: the board URL and the `Project` value in the
-   repository's `AGENTS.md`. A role finds the board only there.
-6. Read the board back and compare the fields and options with the table above.
+**The organisation.** The board belongs to a GitHub organisation, and that
+organisation must already exist. Never pick one from the repository's name or
+from a board you worked on before: ask the operator which organisation owns the
+work. If there is none, creating it is the operator's step; come back when it
+exists.
+
+**Ask once, in one list.** You need four things, and none of them can be read
+from the repository:
+
+- the organisation that will own the board;
+- a title for the board;
+- the projects: one `Project` option per repository or client of this team;
+- the developer account. The `Developer` view shows every card that is not
+  assigned to this account, and it is normally the account that created the
+  board.
+
+**Show the plan and wait for a yes.** Run the script with `--dry-run`. It prints
+what would be created and creates nothing. Show that to the operator and stop
+until you get a yes.
+
+**Create the board.** Run the script without `--dry-run`. It needs the GitHub CLI,
+logged in to an account that may create boards in the organisation:
+
+```bash
+python3 scripts/create_board.py --org <org> --title "<title>" \
+  --project "<project>" [--project "<project>" ...] --developer <developer account>
+```
+
+It gives the board these fields. An option with another name hides the card from
+a role.
+
+| Field | Options |
+| ----- | ------- |
+| `Status` | `Todo`, `In progress`, `Requires followup`, `Waiting`, `In review`, `Production`, `Done`, `Paused` |
+| `Priority` | `High`, `Medium`, `Low` |
+| `Project` | the projects the operator named, plus `New Project` and `Miscellaneous` |
+
+It adds four views: `Developer`, `Devops`, `Production` and `Done`. It then adds
+one card, sets the card's status, reads it back and removes the card. It prints
+the board's URL at the end.
+
+**If the script stops partway,** the board may exist by now. Look at it in
+GitHub. Do not run the script again on the guess that nothing was created: that
+makes a second board.
+
+**Give the team access.** The script cannot do this: GitHub has no API for adding
+people to a board. A new board in an organisation is private, so nobody else can
+see it until you link it to a team:
+
+```bash
+gh project link <number> --owner <org> --team <team-slug>
+```
+
+If the organisation has no team yet, the operator creates one and says who
+belongs to it. Ask for the team once, then link the board to it.
+
+**Record where the board is.** Write the board URL and the `Project` value in the
+repository's `AGENTS.md`. A role finds the board only there.
+
+**Check it before the first real card.** Put one card on the board and confirm
+that the developer account can read it, move its `Status` and write on it. If it
+cannot, fix the access ([setup.md](setup.md)) before any work is placed there.
 
 Never change the options of a board that already holds cards without the
 operator's yes: a renamed option removes that status from every card that had it.

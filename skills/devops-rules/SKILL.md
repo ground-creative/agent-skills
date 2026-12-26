@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.48.0
+  version: 3.49.0
 ---
 
 # Devops rules
@@ -308,6 +308,7 @@ covered.
 | Git: branches, deploying, history, recovery                              | [git](references/git.md)                                                                                                                                                      |
 | Secret storage, redacted diagnostics, deployment, rotation or disclosure | [secrets](references/secrets.md)                                                                                                                                              |
 | Credentials, SSH keys, connection setup, 401/403                         | [setup](references/setup.md)                                                                                                                                                  |
+| Create a board for both roles | [create_board.py](scripts/create_board.py), then [board](references/board.md) |
 | A new project arrives                                                    | [intake](references/intake.md)                                                                                                                                                |
 | What state is this project in, or resume its working set                 | [scratchpad](references/scratchpad.md)                                                                                                                                        |
 | Personal data, consent, retention, jurisdictions                         | [privacy](references/privacy.md) — ask first, then check                                                                                                                      |
