@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   how, or a board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.9.0
+  version: 3.10.0
 ---
 
 # Developer role and workflow
