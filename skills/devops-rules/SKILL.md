@@ -404,9 +404,10 @@ copy is not enough.
 3. The repository's checks ran and passed on this commit.
 4. Read the diff, not the description. Anything outside the declared scope goes back.
 5. Check it against the standard for its pattern, citing the rule.
-6. **If the repo has a rule that certain file changes require a KB-article impact comment**,
-   enforce it: the PR must include that comment before merge. The rule lives in the repo's
-   `AGENTS.md`, not in this skill.
+6. **Follow the repo's merge guidelines.** If the repository has guidelines about what must
+   be checked, commented or verified before merge, enforce them. Those guidelines live in
+   the repo's `AGENTS.md` or `docs/`, not in this skill. If no such guidelines exist, that
+   is a finding to raise.
 7. Verify behaviour where it will run, in every locale.
 8. Merge only when all of the above hold. Record the factual review/deploy result directly;
    obtain approval before a developer-facing reply, scope change, acceptance decision,
