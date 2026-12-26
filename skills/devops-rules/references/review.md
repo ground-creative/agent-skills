@@ -71,8 +71,11 @@ Check it end to end on the running server, never by reading the handler.
   content type, oversize body, missing configuration.
 - A rate limit exists and answers 429; the client address is the connection's, or a
   configured trusted proxy's — not a client-supplied header.
-- **CAPTCHA, if the site has one:** a real solve passes, and a missing or wrong
-  solution is refused. A captcha that can be skipped is not one.
+- **CAPTCHA on a public contact form:** verify with the provider's test or local
+  credentials that a valid solve passes; missing, wrong and unverifiable solutions
+  are refused. A captcha that can be skipped is not one. Another public form follows
+  its documented abuse controls; an authenticated form needs CSRF and authorization,
+  with captcha where its documented risk requires it.
 - The notification email leaves from the site's verified domain, with the visitor
   only as `Reply-To`; a transport failure shows an error and no false success.
 

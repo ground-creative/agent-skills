@@ -56,13 +56,17 @@ keep.
 8. **The contact form is one defined flow, implemented the same way on every site.**
    Native HTML POST that works without JavaScript; server-side validation of every
    field; CSRF, honeypot and a per-client rate limit (429) with the client address
-   from the connection or configured trusted proxies only; CAPTCHA only when
-   configured, failing closed when mandatory; post/redirect/get on success;
-   field-level errors that keep what was typed and are announced to a screen reader;
-   a maximum submission size. Staff notification only, from a verified domain, with
-   the visitor as a validated `Reply-To` and no raw input in mail headers; no
-   automatic visitor email. On transport failure: no false success, an
-   understandable error, a retry, and a redacted log entry.
+   from the connection or configured trusted proxies only; CAPTCHA always required
+   on a public contact form, verified server-side with no skip path; missing, wrong
+   or unverifiable answers fail closed. Post/redirect/get on success; field-level
+   errors that keep what was typed and are announced to a screen reader; a maximum
+   submission size. Staff notification only, from a verified domain, with the visitor
+   as a validated `Reply-To` and no raw input in mail headers; no automatic visitor
+   email. On transport failure: no false success, an understandable error, a retry,
+   and a redacted log entry. Other public abuse-prone forms follow these anti-abuse
+   controls. Authenticated forms require CSRF and authorization; CAPTCHA is additional
+   where their documented abuse risk requires it. CAPTCHA never replaces validation,
+   CSRF, authorization or rate limiting.
 
 ## Navigation and behaviour
 

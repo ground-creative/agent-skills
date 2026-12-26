@@ -52,9 +52,16 @@ documentation required by your changes, but do not author or replace those speci
    dependency directories, build output not committed on purpose.
 3. Update implementation-facing README details only within the Reviewer's specification:
    runtime and version, install and run commands, configuration keys, checks and directory
-   ownership introduced by your change. Link `AGENTS.md`; do not duplicate its board block.
+   ownership introduced by your change. Follow its specified section order and depth.
+   Where it requires self-contained setup, explain each clone, install, configuration,
+   start and verification step rather than reducing setup to unexplained commands.
+   Link `AGENTS.md`; do not duplicate its board block.
 4. Write `.env.example` only with runtime configuration: every key, what it
    does, what happens when blank, empty values. Follow [secrets.md](secrets.md).
+   Document the workflow it supports in the README: how to create the local file from
+   the example, its name and location, which values the reader supplies locally, when
+   to restart or reload, and how to validate without displaying values. Keep each key's
+   description and blank behaviour in the example, not a second README table.
 5. Declare dependencies in the manifest and commit the lockfile. Add a
    dependency only when the standard library or an existing dependency cannot
    do it.

@@ -190,18 +190,63 @@ nothing tells you when they did. One entry point, imported.
 
 ## README.md — what a person needs to start
 
-- What the project is, in two sentences.
-- How to run it, with versions and dependencies.
-- The checks, named as commands.
-- The directory map: what owns what.
-- The git flow: which branch work lands on, what `main` means here.
-- What to read next, linking `AGENTS.md` and the standard.
+Write it for someone who has never seen the repository. From this file alone they must
+be able to understand, clone, install, configure, run and verify the project. Use the
+following order. Combine headings in a small project; omit only the optional subjects
+that genuinely do not apply, never a step in the normal setup path.
 
-**Not** the board. Work is planned by agents, so it is declared for agents, in
-`AGENTS.md`.
+1. **What this is** — the purpose in two sentences, why it is useful and who it is for.
+   Add important limitations only when they affect that reader's decision to use it.
+2. **Requirements** — supported platforms, runtime and tool versions, and external
+   services the reader must install or be able to reach. Point to dependency manifests;
+   do not reproduce their complete contents.
+3. **Installation** — numbered steps from cloning through dependency installation. Give
+   exact, copy-pasteable commands and the directory from which to run them. Explain every
+   non-obvious step and include a command or observable result that proves installation
+   succeeded. Present one normal path first; put platform variants or advanced installs
+   after it or in linked documentation.
+4. **Configuration**, when runtime configuration exists — show how to create the local
+   environment file from `.env.example`, including its filename and location. Explain
+   which values the reader must obtain or choose locally, how the application loads the
+   file, and whether a restart is needed. Point to `.env.example` for every key's purpose
+   and blank behaviour instead of maintaining a second key table. Never provide a real
+   secret or ask the reader to paste one into chat or an issue.
+5. **Run and quick start** — the exact start command and the URL, output or other result
+   the reader should see. For a library, API or CLI, add the smallest useful working
+   example. Explain how to stop or restart the local application where that is not
+   obvious.
+6. **Checks and tests** — the exact commands for the complete check suite and, where
+   useful, individual tests, syntax checks, linting and builds. State required services,
+   fixtures or configuration. A badge is not a substitute for a local command. Detailed
+   test matrices, coverage policy and debugging procedures belong in linked documentation.
+7. **Development** — the normal local workflow, development mode and how to verify a
+   change. State which branch receives work and what `main` means here. Link detailed
+   contribution instructions; do not copy their policy into the README.
+8. **Directory map** — what owns application code, tests, scripts, configuration and
+   documentation. Identify generated or vendored directories that must not be edited.
+9. **Common operations**, when needed — migrations, asset builds, imports, generated
+   files, caches or scheduled tasks. Include the routine command; link a runbook for a
+   long or risky procedure.
+10. **Documentation and support** — what to read next, linking `AGENTS.md` and the
+    standard. Link user, architecture, deployment, troubleshooting and contribution
+    documentation where those exist. Say where to get help, report bugs and privately
+    report a vulnerability.
+11. **License and project information** — the license, and maintainers or support status
+    where useful. Link the changelog rather than copying release history.
 
-Written so someone who has never seen the repository can clone and run it from this
-file alone.
+Keep one working setup and verification path in the README even when a documentation
+site exists. Move exhaustive usage or API references, advanced configuration, detailed
+contributor and testing guides, design decisions, deployment and release procedures, and
+long FAQs into their own documents. Link them; never maintain two copies.
+
+Every command must name something the repository actually provides. Verify documented
+setup and check commands when changing them, and update the README in the same change as
+a new requirement, configuration key, command or required step. Do not document planned
+behaviour as though it works.
+
+**Not** the board, role assignments or agent instructions. Work is planned by agents, so
+its location is declared in `AGENTS.md`. Temporary status, task lists and migration notes
+also do not belong here.
 
 ## Why each one exists, not as ceremony
 
