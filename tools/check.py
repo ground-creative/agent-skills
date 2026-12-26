@@ -203,6 +203,26 @@ def check(skill: pathlib.Path) -> tuple[list[str], list[str]]:
                     f"SKILL.md; an agent cannot use what it cannot see"
                 )
 
+    if skill.name == "dev-rules":
+        board_text = (skill / "references/board.md").read_text(encoding="utf-8")
+        required_rules = {
+            "finished, with the report and PR posted → `Waiting`": board_text,
+            "Set or move `Requires followup`, `In review`, `Paused`, `Done` or `Production`": board_text,
+            "inspect the completed handover": text,
+        }
+        for rule, source in required_rules.items():
+            if rule not in source:
+                errors.append(f"dev-rules: missing Developer handover rule: {rule}")
+        forbidden = (
+            "finished → `Done`",
+            "Set `Done` when the work is finished",
+            "or `Done`\n   when the work is finished",
+            "and `Done` when the work is finished",
+        )
+        for rule in forbidden:
+            if rule in text or rule in board_text:
+                errors.append(f"dev-rules: Developer must not set Done: {rule}")
+
     return errors, warnings
 
 

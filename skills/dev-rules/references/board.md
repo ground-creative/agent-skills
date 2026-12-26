@@ -9,11 +9,11 @@ The board has one `Status` field. You change that field and nothing else.
 | `Todo`              | yours — the work has not been started            |
 | `Requires followup` | yours — the Reviewer has replied                 |
 | `In progress`       | yours — you are working on it                    |
-| `Waiting`           | the Reviewer's — an answer is owed               |
+| `Waiting`           | the Reviewer's — an answer or handover is owed   |
 | `In review`         | Reviewer/Devops only; never set it               |
 | `Paused`            | nobody's. It is not being worked on; leave it    |
-| `Done`              | finished but not live; issue closure is separate |
-| `Production`        | finished and verified live                       |
+| `Done`              | Reviewer/Devops only; never set it               |
+| `Production`        | Reviewer/Devops only; never set it               |
 
 The GitHub issue's own state — open or closed — is not yours to change. It is not
 tied to the `Status` field, and setting a status never closes or reopens an issue.
@@ -153,9 +153,10 @@ Do follow-up before create.
 6. Set the `Status` that says whose turn it is:
    - still working → `In progress`
    - a question the Reviewer must answer → `Waiting`
-   - finished → `Done`
+   - finished, with the report and PR posted → `Waiting`
 
-   You never change the issue's own state. The Reviewer does.
+   Reviewer/Devops inspects the handover and sets `Done` or `Production`. You never
+   set `In review` or `Done`, and you never change the issue's own state.
 
 7. Go to step 1.
 
@@ -297,10 +298,10 @@ Reviewer. Do not loop in other people.
 
 | Board status        | Whose turn or state                                |
 | ------------------- | -------------------------------------------------- |
-| `Waiting`           | the Reviewer                                       |
+| `Waiting`           | the Reviewer, including a completed handover       |
 | `Requires followup` | you                                                |
 | `Paused`            | nobody                                             |
-| `Done`              | finished but not live                              |
+| `Done`              | finished but not live; set by Reviewer/Devops      |
 | `Production`        | finished and verified live; set by Reviewer/Devops |
 
 1. Create a draft item on the board: a title, the Project value from the table, the full card body, assignee you. Status `Waiting`.
@@ -310,8 +311,8 @@ Reviewer. Do not loop in other people.
 5. Sign your reply: your login and the date on a line before it, e.g. `ground-creative — 2026-12-14`. The Reviewer may add their own signature; you do not need one to know a turn exists — the status and assignee say that.
 6. After replying, set the status to `Waiting`. Always, open questions or not.
 7. For `New Project`: the Reviewer creates the repository and converts the draft into an item backed by that repository, carrying the plan and the answers. From then on you work your cards at `Todo` and `Requires followup`.
-8. Set `Done` when the work is finished but not live. Only Reviewer/Devops sets
-   `Production` after verifying it live; issue closure remains separate.
+8. Reviewer/Devops sets `Done` when the work is finished but not live, or `Production`
+   after verifying it live; issue closure remains separate.
 
 ### What says what, not how
 
@@ -322,10 +323,11 @@ there is no repository.
 
 ## Statuses
 
-- You set `Waiting` when you create a card or hand back a question, `In progress` while
-  you work, and `Done` when the work is finished but not live.
-- `Requires followup`, `In review`, `Paused` and `Production` belong to Reviewer/Devops.
-  Never set any of them. You do not review cards.
+- You set `Waiting` when you create a card, hand back a question, or finish the work
+  and post its report and PR for Reviewer/Devops. Set `In progress` only while you work.
+- `Requires followup`, `In review`, `Paused`, `Done` and `Production` belong to
+  Reviewer/Devops or the operator as their rules specify. Never set any of them.
+  You do not review or accept cards.
 - You never close or reopen an issue. Its state is the Reviewer's to change.
 - `In review` and `Paused` both mean: do not act on it. `In review` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
@@ -373,7 +375,7 @@ there is no repository.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer with a filler line: `Questions: none.`, `Nothing from my side`,
   `Nothing to report` — say nothing when there is nothing to say.
-- Set or move `Requires followup`, `In review`, `Paused` or `Production`.
+- Set or move `Requires followup`, `In review`, `Paused`, `Done` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
   the Reviewer's to change.
 - Create a repository to host a board item, or create/use an unlinked standalone issue
