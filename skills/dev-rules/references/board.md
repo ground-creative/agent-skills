@@ -10,7 +10,7 @@ The board has one `Status` field. You change that field and nothing else.
 | `Requires followup` | yours — the Reviewer has replied                 |
 | `In progress`       | yours — you are working on it                    |
 | `Waiting`           | the Reviewer's — an answer is owed               |
-| `In review`         | the Reviewer's — the finished work is being read |
+| `In review`         | Reviewer/Devops only; never set it               |
 | `Paused`            | nobody's. It is not being worked on; leave it    |
 | `Done`              | finished but not live; issue closure is separate |
 | `Production`        | finished and verified live                       |
@@ -323,10 +323,9 @@ there is no repository.
 ## Statuses
 
 - You set `Waiting` when you create a card or hand back a question, `In progress` while
-  you work, `In review` when finished work is ready for Reviewer, and `Done` when work
-  is finished but not live.
-- `Requires followup` is the Reviewer's reply. `Paused` and `Production` belong to
-  Reviewer/Devops. Never set either of them.
+  you work, and `Done` when the work is finished but not live.
+- `Requires followup`, `In review`, `Paused` and `Production` belong to Reviewer/Devops.
+  Never set any of them. You do not review cards.
 - You never close or reopen an issue. Its state is the Reviewer's to change.
 - `In review` and `Paused` both mean: do not act on it. `In review` is being
   read now; `Paused` was set aside. Neither owes you a reason, and neither is
@@ -374,7 +373,7 @@ there is no repository.
 - Guess what an ambiguous reply meant — one question in the card.
 - End an answer with a filler line: `Questions: none.`, `Nothing from my side`,
   `Nothing to report` — say nothing when there is nothing to say.
-- Set or move `Requires followup`, `Paused` or `Production`.
+- Set or move `Requires followup`, `In review`, `Paused` or `Production`.
 - Close or reopen an issue, on any repository, for any reason. Its state is
   the Reviewer's to change.
 - Create a repository to host a board item, or create/use an unlinked standalone issue

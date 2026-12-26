@@ -8,7 +8,7 @@ description: "Coding standards and the git workflow — load when you are about 
   how, or a board card first for shared business data, a new language, AI-built or
   undocumented work."
 metadata:
-  version: 3.8.0
+  version: 3.9.0
 ---
 
 # Developer role and workflow
@@ -45,9 +45,9 @@ metadata:
 
 3. **On a card** — You propose the technical approach briefly ("what could be done, my idea"). Reviewer replies with the "how" (guidelines, technical direction). You wait for that reply, then implement.
 4. **Finish** — Answer on the card: what you did, how verified, any questions still open.
-   No questions, no filler line. Set `Waiting` when Reviewer owes an answer, `In review`
-   when the finished work is ready to be read, or `Done` when it is finished but not live.
-   Only Reviewer/Devops sets `Production` after verifying it live.
+   No questions, no filler line. Set `Waiting` when Reviewer owes an answer or `Done`
+   when the work is finished but not live. **Never set `In review`: you do not review
+   cards.** Only Reviewer/Devops sets `Production` after verifying it live.
 
 ## Start here
 
