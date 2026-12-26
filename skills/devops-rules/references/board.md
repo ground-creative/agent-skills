@@ -202,8 +202,10 @@ and a card sweep — done in one session, never half of it.
 
 **Onto the board.**
 
-1. Create or find the board and the `Project` option. One board can hold many projects;
-   the `Project` value is what keeps them apart.
+1. Find the board, or create it. One board can hold many projects; the `Project`
+   value is what keeps them apart. No board yet: creating one is a change outside the
+   repository. Say what will be created, wait for the operator's yes, then build it
+   as under _A new board_ below, and check it before the first card.
 2. Edit `AGENTS.md`: the board URL and the `Project` value, replacing "no board here".
 3. Existing open work becomes cards — one per piece, assigned, at its real status. Say
    which ones you created and where each came from.
@@ -227,6 +229,33 @@ and a card sweep — done in one session, never half of it.
    Remove only the departing project's link after its replacement runbook is verified.
 
 Both directions are a decision the operator makes. Ask, show the edit, then do it.
+
+### A new board
+
+The developer works from the same board, so build it for both roles. A field or an
+option with another name hides the card from a role, so use these names.
+
+| Field | Type | Options |
+| ----- | ---- | ------- |
+| `Status` | single select | `Todo`, `In progress`, `Requires followup`, `Waiting`, `In review`, `Production`, `Done`, `Paused` |
+| `Priority` | single select | `High`, `Medium`, `Low` |
+| `Project` | single select | one option per repository or client, plus `New Project` and `Miscellaneous` |
+
+`New Project` holds work that has no repository yet. `Miscellaneous` holds notes and
+questions that belong to no project.
+
+1. Create the board in GitHub Projects, in the organisation the work belongs to.
+2. Add the three fields and their options.
+3. Add a view per role, named `Developer` and `Devops`.
+4. Put one card on the board. Check that both roles can read it, move its `Status`
+   and write on it. A board one role cannot write to stops that role's work: fix
+   the access ([setup.md](setup.md)) before the first real card.
+5. Record where the board is: the board URL and the `Project` value in the
+   repository's `AGENTS.md`. A role finds the board only there.
+6. Read the board back and compare the fields and options with the table above.
+
+Never change the options of a board that already holds cards without the
+operator's yes: a renamed option removes that status from every card that had it.
 
 ## Standalone issues are a second tracker
 
