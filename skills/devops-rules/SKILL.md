@@ -412,10 +412,10 @@ copy is not enough.
 3. The repository's checks ran and passed on this commit.
 4. Read the diff, not the description. Anything outside the declared scope goes back.
 5. Check it against the standard for its pattern, citing the rule.
-6. **Follow the repo's merge guidelines.** If the repository has guidelines about what must
-   be checked, commented or verified before merge, enforce them. Those guidelines live in
-   the repo's `AGENTS.md` or `docs/`, not in this skill. If no such guidelines exist,
-   create them — that is your job as devops.
+6. **Read the merge guidelines before merging.** If the repository has merge guidelines,
+   read them before you merge. They live in `AGENTS.md` or `docs/MERGE-GUIDELINES.md`.
+   Enforce what they say. If no such guidelines exist, create them — that is your job
+   as devops.
 7. Verify behaviour where it will run, in every locale.
 8. Merge only when all of the above hold. Record the factual review/deploy result directly;
    obtain approval before a developer-facing reply, scope change, acceptance decision,
