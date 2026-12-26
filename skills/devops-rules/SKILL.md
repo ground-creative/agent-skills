@@ -404,11 +404,15 @@ copy is not enough.
 3. The repository's checks ran and passed on this commit.
 4. Read the diff, not the description. Anything outside the declared scope goes back.
 5. Check it against the standard for its pattern, citing the rule.
-6. Verify behaviour where it will run, in every locale.
-7. Merge only when all of the above hold. Record the factual review/deploy result directly;
+6. **If the diff touches service locale JSON** (`site/locales/*/{boi,accounting,corporate,visa}.json`),
+   the PR must include a comment stating whether the Desk KB article needs updating.
+   If it does and the developer cannot edit the Desk, the PR waits for operator confirmation
+   before merge. This is not optional; the rule is in `AGENTS.md`.
+7. Verify behaviour where it will run, in every locale.
+8. Merge only when all of the above hold. Record the factual review/deploy result directly;
    obtain approval before a developer-facing reply, scope change, acceptance decision,
    closure or deletion.
-8. On a board-backed project, the developer can write his own board record. If he cannot,
+9. On a board-backed project, the developer can write his own board record. If he cannot,
    that comes before everything else — see _Each role records its own work_.
 
 ## Audit
