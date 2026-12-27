@@ -9,16 +9,16 @@ board. One `Status` field drives everything.
 
 A status says **what state the work is in**. It is not a mood and not a placeholder.
 
-| Status              | The work is                                      | Set by       |
-| ------------------- | ------------------------------------------------ | ------------ |
-| `Todo`              | not started                                      | developer    |
-| `In progress`       | somebody is working on it **right now**          | developer    |
-| `Requires followup` | you replied, they act                            | you          |
-| `Waiting`           | you owe an answer                                | you          |
-| `In review`         | finished work is being read                      | you          |
-| `Production`        | **finished and verified live on the machine**    | you          |
-| `Done`              | finished but not live; issue closure is separate | you          |
-| `Paused`            | set aside; do not act, do not move               | the operator |
+| Status              | The work is                                   | Set by       |
+| ------------------- | --------------------------------------------- | ------------ |
+| `Todo`              | not started                                   | developer    |
+| `In progress`       | somebody is working on it **right now**       | developer    |
+| `Requires followup` | you replied, they act                         | you          |
+| `Waiting`           | you owe an answer                             | you          |
+| `In review`         | finished work is being read                   | you          |
+| `Production`        | **finished and verified live on the machine** | you          |
+| `Done`              | finished but not live                         | you          |
+| `Paused`            | set aside; do not act, do not move            | the operator |
 
 ### Picking the status — in this order
 
@@ -42,8 +42,27 @@ state it passed through:
 - finished and put away, nothing live → **`Done`**
 - decided and deliberately not built → **`Paused`**, with the reason in the body
 
-The issue's own open/closed state is separate from the field. Closing is your act.
-Setting a status never closes an issue.
+### Finishing ordinary work
+
+`Production` and `Done` both mean an ordinary issue-backed card is complete. Setting
+the final status and closing the backing issue are one completion action, not two
+separate approvals: `Production` records verified-live work, `Done` records finished
+non-live work, and both close the issue.
+
+1. Confirm the existing completion and acceptance requirements hold; for visual, copy,
+   pricing or legal work, the required operator/user acceptance must already be recorded.
+2. Set the card to `Production` or `Done`. The board tool closes the backing issue
+   as completed as part of the same transition: it closes the issue first, then sets
+   the status, and reads both back. Do not run `gh issue close` yourself.
+3. Report the final status and the issue state as returned by the tool. If either
+   check fails, do not claim the completion landed; show the mismatch and repair it
+   before continuing.
+
+This closure accompanies the final status and needs no additional operator approval
+once eligibility is established. Standalone-issue reconciliation, deletion, off-boarding
+and other discretionary closures still require operator approval. Board-only drafts have
+no issue to close; scratchpad, environment and routine records retain their own
+lifecycles.
 
 ## Read the project, every time
 
@@ -239,10 +258,10 @@ exists.
 
 **Who does what.**
 
-| Who | Does |
-| --- | --- |
-| Operator | Says yes to creating the board. Names the organisation and the projects. |
-| You | Ask, show the plan, run the script, give the team access, check, record where the board is. |
+| Who      | Does                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------- |
+| Operator | Says yes to creating the board. Names the organisation and the projects.                    |
+| You      | Ask, show the plan, run the script, give the team access, check, record where the board is. |
 
 **The organisation.** The board belongs to a GitHub organisation, and that
 organisation must already exist. Never pick one from the repository's name or
@@ -275,11 +294,11 @@ python3 scripts/create_board.py --org <org> --title "<title>" \
 It gives the board these fields. An option with another name hides the card from
 a role.
 
-| Field | Options |
-| ----- | ------- |
-| `Status` | `Todo`, `In progress`, `Requires followup`, `Waiting`, `In review`, `Production`, `Done`, `Paused` |
-| `Priority` | `High`, `Medium`, `Low` |
-| `Project` | the projects the operator named, plus `New Project` and `Miscellaneous` |
+| Field      | Options                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| `Status`   | `Todo`, `In progress`, `Requires followup`, `Waiting`, `In review`, `Production`, `Done`, `Paused` |
+| `Priority` | `High`, `Medium`, `Low`                                                                            |
+| `Project`  | the projects the operator named, plus `New Project` and `Miscellaneous`                            |
 
 It adds four views: `Developer`, `Devops`, `Production` and `Done`. It then adds
 one card, sets the card's status, reads it back and removes the card. It prints
@@ -492,7 +511,7 @@ then which card you propose to act on, and the one question you need answered if
 ## Reviewing a card
 
 1. Read the card's body for the task and the comments for the developer's report.
-2. Open the pull request. The diff is the claim; the card is the summary.
+2. Inspect the diff — a direct change on `dev` or a branch PR into `dev` — and the release PR when promoting to `main`. The diff is the claim; the card is the summary.
 3. Run the repository's checks on the commit you are about to merge.
 4. Check the change against the repository's standards document.
 5. Verify the behaviour — on a preview ([preview.md](preview.md)), not on a local
@@ -503,8 +522,9 @@ then which card you propose to act on, and the one question you need answered if
 7. Answer on the card: what you verified, what is live, what remains.
 
 Merging is never the delivery. Move the card to `Production` after the deployed change is
-verified live, or to `Done` when it is finished without going live. Issue closure is
-separate and follows the repository's convention.
+verified live, or to `Done` when it is finished without going live, using
+[Finishing ordinary work](#finishing-ordinary-work) so the backing issue closes with
+the final status.
 
 ## A card per finding — ask him to group
 
@@ -515,8 +535,9 @@ it. You do not group it for him: the cards are his.
 - Name the cards that are one subject by number, and the card that should hold them —
   usually the card the change already has.
 - He consolidates the items into one card's body, marks the others as consolidated with
-  the destination named, and keeps the surviving card's status true. Backing-issue closure
-  follows the repository's convention and the role's permission.
+  the destination named, and keeps the surviving card's status true. Close any duplicate
+  backing issue only with operator approval; the surviving issue closes when its card
+  reaches a final status.
 - Ask before reviewing any of them: a review of one card from a pile about to change is
   a review of the wrong shape.
 
