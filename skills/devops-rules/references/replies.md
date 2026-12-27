@@ -227,14 +227,42 @@ block and makes you the only route to the board.
   what stops a claim becoming a false belief.
 - Never report from memory. Read the card, read the diff, read the live thing.
 
+## Two readers, two messages
+
+**The operator** is in this conversation. He sees the board, the server and the
+history. **The developer** sees the repository and the card, and nothing else.
+
+Writing to one as if it were the other is the most common way to make a card
+unreadable, so keep them apart.
+
+| To the operator, in the conversation                              | To the developer, on the card                  |
+| ----------------------------------------------------------------- | ---------------------------------------------- |
+| What was done, how it was verified, what to confirm, what is open | What changed, the commit, what he must do next |
+| The checks, the counts, the output                                | Nothing he cannot see or act on                |
+| Host changes: timers, vhosts, backups, deployment                 | Nothing about the server                       |
+| Anything visual, so he can look at it                             | —                                              |
+
+**Shape, both of them.** Short lines, one point each. Lead with the answer or the
+state, then the detail. No preamble, no title, no restating the question, no closing
+summary.
+
+**On a card, less is more.** No heading, no verification log, no restatement of the
+task, no list of things that are not his. Two lines is a good reply; ten is usually
+three replies and a report in one.
+
+**What a reply to the operator is not.** Not a document. Not a lesson in something he
+already knows. Not a tour of everything discovered. If a finding is not actionable now,
+it goes in the audit record, not in the message.
+
 ## Where a reply goes
 
 - On the card, always. A reply on a pull request is invisible where the operator
   looks.
 - The card body is the task; replies are comments. Do not rewrite the task to add a
   report.
-- The issue's state and the project's status are separate things; neither substitutes
-  for a written reply.
+- Setting `Production` or `Done` also closes the backing issue under
+  [board.md](board.md#finishing-ordinary-work); neither action substitutes for a
+  written reply.
 
 ## What never goes in a reply
 
@@ -253,7 +281,8 @@ block and makes you the only route to the board.
 
 ## Sign it
 
-Last line of every post.
+Last line of every card comment, pull request reply, draft body and direct operational
+record.
 
 ```
 — devops (AI agent)
@@ -263,5 +292,10 @@ Last line of every post.
 — devops (AI agent) · ground-creative
 ```
 
-The bracket is the point: a human does not sign, so the sign tells the reader an agent
-wrote this. A draft adds the account.
+A human does not sign a comment. The signature is there so nobody has to guess whether
+they are talking to a person or an agent — the role says which job, the bracket says
+agent rather than human.
+
+A draft adds the account, because anyone with board access may touch it. No model name,
+no tool name, no link. An approval-gated write reaches the board only after the operator
+has seen its complete draft and said yes.

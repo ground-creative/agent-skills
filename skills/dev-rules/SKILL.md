@@ -1,14 +1,15 @@
 ---
 name: dev-rules
 description: "Coding standards and the git workflow — load when you are about to
-  change, fix, add to, commit or push code, or open a pull request into dev (never
-  main, never unlinked repository issues as a second tracker). Sets the per-language
-  standards for PHP, Python and JavaScript, how to edit existing code safely, and how
-  a change is delivered: a direct commit on dev when the README and docs already say
-  how, or a board card first for shared business data, a new language, AI-built or
-  undocumented work."
+  change, fix, add to, commit or push code, or open a pull request into dev or from
+  dev into main (never direct main writes, never unlinked repository issues as a
+  second tracker). Sets the per-language standards for PHP, Python and JavaScript,
+  how to edit existing code safely, and how a change is delivered: a direct commit
+  on dev when the README and docs already say how, a branch and PR into dev for a
+  large, risky or review-first change, or a board card first for shared business
+  data, a new language, AI-built or undocumented work."
 metadata:
-  version: 3.10.0
+  version: 3.12.0
 ---
 
 # Developer role and workflow
@@ -20,19 +21,21 @@ metadata:
 | Role          | Who                               | Does                                                                                                                                                                                                        |
 | ------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Operator**  | Whoever asks for the work         | Asks for work (new project, update, fix). Answers non-technical questions only: what is needed, what is broken, why. Does not make technical decisions.                                                     |
-| **Developer** | You, the AI agent                 | Reads the repository, deduces technical approach, proposes it on the board card, waits for Reviewer's "how", then implements. Works on `dev`, opens PRs into `dev`. Never touches `main`.                   |
-| **Reviewer**  | The person reviewing on the board | Creates repositories for new projects. Writes standards docs and README specs. Replies on cards with technical guidelines ("how"). Reviews and merges PRs into `dev`. Merges `dev` into `main` for release. |
+| **Developer** | You, the AI agent                 | Reads the repository, deduces technical approach, proposes it on the board card, waits for Reviewer's "how", then implements. Works on `dev`; commits ordinary changes directly and uses a branch plus PR into `dev` when review before integration is needed. Never touches `main`. |
+| **Reviewer**  | The person reviewing on the board | Creates repositories for new projects. Writes standards docs and README specs. Replies on cards with technical guidelines ("how"). Reviews and merges branch PRs into `dev`. Promotes `dev` into `main` by PR for release. |
 
 ## Work flow
 
 A card is real work, not a reminder. Before opening a card, ask: does this describe work someone will do, with an outcome you can verify? If the only outcome is "someone confirmed" or "someone read it", that is not a card — it is a rule that belongs in `AGENTS.md`, enforced at review.
 
 A card is:
+
 - A feature to build, a bug to fix, a deploy to run.
 - A host change, a config migration, an audit finding.
 - A standing duty with real decisions to record.
 
 A card is not:
+
 - "Confirm you read the rule" — rules live in the repo; review enforces them.
 - "Remember to check X" — put the check in the repo or in the review process.
 - Anything whose only outcome is a reply.
@@ -51,12 +54,14 @@ A card is not:
    - **AI development** — anything that is AI-powered: a chatbot, an assistant, a knowledge base, a model call. **Not your domain — do not build it.** Open one card that states the problem and what it should achieve; the Reviewer replies with how.
    - **Undocumented** — the README and `docs/` do not say how to do it.
 
-   Everything else = direct commit to `dev` with a message saying why. Explicitly boardless
+   Everything else = direct commit to `dev` with a message saying why, after the
+   checks pass. Use a short-lived branch and pull request into `dev` instead when the
+   change is large, risky, or needs review before it joins `dev`. Explicitly boardless
    work follows the same documented-versus-undocumented boundary but uses the Reviewer's
    direction and operator report instead of a card.
 
 3. **On a card** — You propose the technical approach briefly ("what could be done, my idea"). Reviewer replies with the "how" (guidelines, technical direction). You wait for that reply, then implement.
-4. **Finish** — Answer on the card: what you did, how verified, any questions still open.
+4. **Finish** — Answer on the card: what you did, the commit or pull request, how verified, any questions still open.
    No questions, no filler line. Set `Waiting` when Reviewer owes an answer, `In review`
    when the finished work is ready to be read, or `Done` when it is finished but not live.
    Only Reviewer/Devops sets `Production` after verifying it live.
@@ -166,7 +171,7 @@ merely deleted from the visible file.
 - Work more than one card at a time, or move to the next card without the user choosing it.
 - Work on a project the user did not name — one repository per session.
 - Change an assignee. You assign yourself on cards and drafts you create; after that the field is not yours to touch.
-- Push to or merge `main`. Work on `dev`, by pull request.
+- Push to or merge `main`. Work on `dev`; use a branch and pull request into `dev` when the change is large, risky, or needs review before integration.
 - Prefer your own judgment over the repository's README and docs — they win, always.
 - Post to a card, a draft or a pull request unsigned.
 

@@ -134,4 +134,5 @@ what he must confirm on the live site, what is still open. This is where the che
 results, the locale counts and the host changes belong.
 
 Move a board-backed card to `Production` only when the deployed change is verified live;
-use `Done` when work is finished without going live.
+use `Done` when work is finished without going live. Close the backing issue with that
+final status via [board.md](board.md#finishing-ordinary-work).

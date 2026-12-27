@@ -13,9 +13,9 @@ Confirm the change is reviewable at all:
    being changed. On an explicitly boardless project, the operator's direction and the
    repository's declared task supply that scope instead.
 2. On a board-backed project, the developer's answer is **on the card**, not only on the
-   pull request. If it is on the PR only, say so and stop. A boardless project records
+   commit or pull request. If it is on the PR only, say so and stop. A boardless project records
    the verified result in its commit and operator report.
-3. The pull request targets `dev`. Never `main`.
+3. A branch PR targets `dev`, never `main`. A release PR promotes `dev` into `main`.
 4. The repository's checks ran on this commit and passed.
 5. **The repository is still on the standard.** Open standalone issues acting as second
    trackers, open pull requests nothing tracks on a board-backed project, agent files
@@ -98,10 +98,11 @@ Merge only when all of these hold:
 - behaviour is verified where it will run;
 - nothing in the diff is outside the card.
 
-The normal direction is `dev` into `main`. A merge is not delivery — it is permission
-to deploy. If the operator directs a different direction, that is their call; make
-sure the thing landing on `main` still meets the conditions above, because `main` is
-what gets deployed and people will use it.
+Merge a review-first branch PR into `dev` only when all of these hold and review before
+integration was requested. The release direction is `dev` into `main` by pull request; a
+merge is not delivery — it is permission to deploy. If the operator directs a different
+direction, that is their call; make sure the thing landing on `main` still meets the
+conditions above, because `main` is what gets deployed and people will use it.
 
 If a condition does not hold, return the specific fault and where it is through the
 project's review channel. One review, one reason set. The same class of fault twice means
@@ -111,10 +112,9 @@ the standard needs a rule, not a third reminder.
 
 - Deploy from `main` and smoke test (see the deploy order in the skill body).
 - Move a board-backed card to `Production` when the deployed change is verified live,
-  or to `Done` when it is finished without going live.
-- Issue closure is separate: recommend it to the developer when the repository closes on
-  completion; devops does not close a developer-owned issue.
-- Report to the operator: commit, what you verified, what remains.
+  or to `Done` when it is finished without going live; close the backing issue in the
+  same completion action via [board.md](board.md#finishing-ordinary-work).
+- Report to the operator: commit, what you verified, and what remains.
 
 ## What is never a reason to merge
 

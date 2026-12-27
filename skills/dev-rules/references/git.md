@@ -1,19 +1,22 @@
 # Git
 
-Three branches, three roles:
+Two working branches and the promotion path:
 
-| Branch                     | Who       | What                                                                       |
-| -------------------------- | --------- | -------------------------------------------------------------------------- |
-| feature branch, from `dev` | Developer | your change                                                                |
-| `dev`                      | Developer | your finished change joins it by pull request; Reviewer reviews and merges |
-| `main`                     | Reviewer  | merged from `dev` after review; deployed to production                     |
+| Branch                     | Who       | What                                                                                                       |
+| -------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `dev`                      | Developer | Where finished changes land: directly for ordinary documented work, or from a topic branch by PR when review before integration is needed. |
+| topic branch, from `dev`   | Developer | A large, risky or review-first change before it joins `dev`.                                               |
+| `main`                     | Reviewer  | Released code, promoted from `dev` by pull request after review.                                           |
 
-- You work on `dev` or a branch from it. You never commit to, push or merge
-  `main`, and you never merge a pull request.
-- You make the change, verify it, and open the pull request into `dev`. The
-  Reviewer merges it, and later merges `dev` into `main` for release.
-- Use this file for every git job in a repository, before any commit or
-  push. Do not use it for board work.
+- Work on `dev` or a branch from it. Never commit to, push or merge `main`, and never
+  merge a pull request.
+- Commit ordinary documented changes directly on `dev` after the checks pass. For a
+  large, risky or review-first change, create a topic branch, verify it, and open a pull
+  request into `dev`. The Reviewer merges that PR and later promotes `dev` into `main` by
+  PR for release.
+- Always promote `dev` into `main` by pull request. Do not commit directly to `main`.
+- Use this file for every git job in a repository, before any commit or push. Do not use
+  it for board work.
 
 ## Before any work
 
@@ -50,15 +53,15 @@ Three branches, three roles:
 
 ## Push and pull request
 
-1. Push: `git push origin dev`, or `git push -u origin <topic-branch>`.
-2. Open the pull request into `dev`.
+1. For ordinary documented work, push the commit directly to `dev`: `git push origin dev`.
+2. For a large, risky or review-first change, push the topic branch: `git push -u origin <topic-branch>`, then open the pull request into `dev`.
 3. Put four things in the description: what changed; why; how it was verified,
    with the commands and what they returned; what a Reviewer must know —
    config key, migration, deploy step, deliberate follow-up. Redact command output.
-4. Name the board card the pull request belongs to (its title and, when it has a
+4. Name the board card the change or pull request belongs to (its title and, when it has a
    board-backed issue, its number) in the description. Never reference a separate
    unlinked issue as another tracker — see the rule below.
-5. Keep one topic per pull request. Raise an unrelated bug as its own board card.
+5. Keep one topic per change or pull request. Raise an unrelated bug as its own board card.
 
 ## Conflict
 

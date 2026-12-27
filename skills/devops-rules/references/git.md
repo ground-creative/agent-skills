@@ -20,8 +20,8 @@ is live, or the scaffold when nothing is live), `dev` is branched from `main`, a
 
 Look at this before you create anything: **a repository with no `main` or no `dev` is
 a problem to fix** — create the missing branch at the right commit and set `main` as
-default. A repository with only `dev` has no release line: the developer's pull
-requests have nowhere to be merged to, and nothing says what is deployed.
+default. A repository with only `dev` has no release line: the developer's changes
+have nowhere to be promoted, and nothing says what is deployed.
 
 **The normal direction is `dev` into `main`.** That is the direction that keeps the
 track testable: work is proved on `dev`, then promoted. Follow it unless there is a

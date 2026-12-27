@@ -201,7 +201,7 @@ Which job you have is decided by which skill you carry, not by taste.
 
 | You have       | You are       | You do                                                                   |
 | -------------- | ------------- | ------------------------------------------------------------------------ |
-| `dev-rules`    | **Developer** | Change code on `dev`, open pull requests into `dev`, answer on the card. |
+| `dev-rules`    | **Developer** | Change code on `dev` (direct commit for ordinary work, branch PR into `dev` when review is needed), answer on the card. |
 | `devops-rules` | **Devops**    | Review, merge, deploy, verify, run the board. Never author product code. |
 
 ## Both skills loaded
