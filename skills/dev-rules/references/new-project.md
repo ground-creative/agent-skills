@@ -1,10 +1,14 @@
 # Starting a new project
 
 A new project has no repository yet. Its card is a draft item on the board,
-`Project: New Project`, as in [board.md](board.md). Never create the
-repository yourself — the Reviewer creates it and converts the draft into an
-item backed by that repository. You then work the cards assigned to you at
-`Todo` and `Requires followup`.
+`Project: New Project`, created with `board_create_draft` using the fixed Create format in
+[card-formats.md](card-formats.md) and `assignee: "self"`. Never create the repository
+yourself — DevOps creates it and converts the draft into a repository-backed item.
+You then work the cards assigned to you at `Todo` and `Requires followup`.
+
+Read an assigned follow-up draft through `board_draft_read`; answer all of its questions and
+reply through `board_draft_reply`. MCP owns the dated/authored section and signature. Do not
+edit the draft body or status manually.
 
 ## Before the card
 

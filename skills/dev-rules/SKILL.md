@@ -1,28 +1,15 @@
 ---
 name: dev-rules
-description: "Coding standards and the git workflow — load when you are about to
-  change, fix, add to, commit or push code, or open a pull request into dev or from
-  dev into main (never direct main writes, never unlinked repository issues as a
-  second tracker). Sets the per-language standards for PHP, Python and JavaScript,
-  how to edit existing code safely, and how a change is delivered: a direct commit
-  on dev when the README and docs already say how, a branch and PR into dev for a
-  large, risky or review-first change, or a board card first for shared business
-  data, a new language, AI-built or undocumented work."
+description: "Use when changing, fixing, adding, committing or delivering code as Developer. Defines card-gated work, repository-grounded implementation, required verification, fixed card reports, and delivery directly to dev or through a pull request. Board and pull-request operations use the agent-board MCP server; never write main or create a second issue tracker."
 metadata:
-  version: 3.12.0
+  version: 4.0.0
 ---
 
-# Developer role and workflow
+# Developer development contract
 
-**You are the Developer.** The table names the other two roles around you.
-
-## The three roles
-
-| Role          | Who                               | Does                                                                                                                                                                                                        |
-| ------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Operator**  | Whoever asks for the work         | Asks for work (new project, update, fix). Answers non-technical questions only: what is needed, what is broken, why. Does not make technical decisions.                                                     |
-| **Developer** | You, the AI agent                 | Reads the repository, deduces technical approach, proposes it on the board card, waits for Reviewer's "how", then implements. Works on `dev`; commits ordinary changes directly and uses a branch plus PR into `dev` when review before integration is needed. Never touches `main`. |
-| **Reviewer**  | The person reviewing on the board | Creates repositories for new projects. Writes standards docs and README specs. Replies on cards with technical guidelines ("how"). Reviews and merges branch PRs into `dev`. Promotes `dev` into `main` by PR for release. |
+You implement, test, document and deliver repository changes. DevOps supplies board
+direction, reviews your handoff and owns deployment/final statuses. The Operator supplies
+business intent and facts, not technical design.
 
 ## Work flow
 
@@ -60,33 +47,40 @@ A card is not:
    work follows the same documented-versus-undocumented boundary but uses the Reviewer's
    direction and operator report instead of a card.
 
-3. **On a card** — You propose the technical approach briefly ("what could be done, my idea"). Reviewer replies with the "how" (guidelines, technical direction). You wait for that reply, then implement.
-4. **Finish** — Answer on the card: what you did, the commit or pull request, how verified, any questions still open.
-   No questions, no filler line. Set `Waiting` when Reviewer owes an answer, `In review`
-   when the finished work is ready to be read, or `Done` when it is finished but not live.
-   Only Reviewer/Devops sets `Production` after verifying it live.
+3. **On a card** — Propose the technical approach briefly and wait for DevOps direction.
+4. **Work and finish** — Read the **whole card conversation**, including old comments and
+   the newest DevOps reply. Answer every question and address each requested change
+   explicitly. A question-only item needs an answer, not invented implementation.
+   Start issue-card work through `developer_start_card`; report meaningful progress through
+   `board_comment`. Use [references/card-formats.md](references/card-formats.md) for every
+   create, clarification, progress and handoff message. Finish through
+   `developer_handoff_card` (or a draft reply) at `Waiting`; include `pr_url` when used.
+   DevOps owns review/final statuses. `Done` is final for non-deployment work; `Production`
+   applies only after applicable deployment and live verification.
 
 ## Start here
 
-1. Read the project's `AGENTS.md`. It declares the board — the URL and the `Project` value —
-   or that the project is boardless, plus the branches, the checks and what not to touch.
-   That block is the only place a board is written; the README and `ROLES.md` do not carry one.
-2. `ROLES.md` next: it says which job your skill makes you. Do not read it as a preference.
-3. No `AGENTS.md`, or no board declaration: ask your user once for the board URL and
-   `Project` value, or an explicitly boardless choice. Do not guess and do not start work
-   until the answer is written into `AGENTS.md`. Reviewer/Devops owns the file's standard;
-   you may fill this block from your user's answer.
-4. For a board-backed project, run the triage query in [references/board.md](references/board.md)
-   at the start of every session, before any code work, and before every board check,
-   follow-up and progress report — then tell the user what is pending with its age. Do not
-   work from conversation memory or the notification inbox. Boardless projects skip board
-   queries and cards, using commits and operator reports instead.
-5. Get the date before you judge how old anything is. Card timestamps come from GitHub, so take `now` from the same clock:
-   ```bash
-   curl -sI https://api.github.com | grep -i '^date:'
-   date -u                                            # normally the same minute
-   ```
-   If they disagree by more than seconds, the local clock is wrong.
+1. Use the product workspace the Operator named. One repository per session; ask once when
+   the open folder or project is ambiguous. Do not scan for another project.
+2. The workspace root's `AGENTS.md` is a local map from `~/workspace/<GitHub org>/<repo>`
+   checkouts to board projects. Copy [assets/workspace-AGENTS.md](assets/workspace-AGENTS.md)
+   when that map is first needed, replacing its placeholder row. It is local-only, never a
+   Git repository or a replacement for repository instructions.
+3. Each repository's own `AGENTS.md` is authoritative for its board/boardless declaration,
+   repository identity, branches, checks and constraints. Read it and `ROLES.md` before work.
+   Missing declarations are blockers for DevOps to supply; never guess them.
+4. Keep the workspace map synchronized with local checkouts:
+   - clone → add the row with the actual repository, board and Project;
+   - local rename/move → update `Folder` in the same operation, preserving its repository
+     identity; a GitHub rename additionally updates `Repository`, after verifying it happened;
+   - deliberate checkout removal → remove its row after confirming the directory is gone;
+   - board/Project changes → keep the repository's own declaration authoritative and update
+     the map's lookup columns to match.
+     Never delete a checkout merely to remove a map row, rewrite history, or move a repository
+     just to make the map match. Stop on an unexpected mismatch or an uncommitted rename/move.
+5. Board-backed work follows [references/board.md](references/board.md) before code, board
+   checks, follow-ups and progress reports. Boardless work uses commits and Operator reports,
+   with no board calls. Runtime host identity and deployment environments belong to DevOps.
 
 ## Three conversations
 
@@ -95,7 +89,7 @@ A card is not:
 | "create a task", "start a project", "the client wants…", "I need this and or that" | Run triage first. Card for the same thing exists → name it, link it, wait for its reply. No card: ask non-tech questions (what needed, why). Place one `Change:`/`Fix:` card at `Waiting`, assigned to you. Wait.                             |
 | "check the board", "check activity", "what's happening on X?"                      | Run triage. Report table: card, status, whose turn, priority. Name the exact reply Reviewer owes on each card waiting on them. Multiple cards your turn: recommend one by `Priority`, set the priority you recommend, ask user which to take. |
 | "follow up: the contact form fix", or names any change/fix                         | Run triage first. Card has Reviewer's reply: work that card. No card: apply _Work flow_ step 2 — on the list, create card and wait; not on the list, commit it.                                                                               |
-| anything about no project: a note, a question, a request with no repository        | Place a draft item on the board with `Project: New Project` or `Project: Miscellaneous`, per [references/board.md](references/board.md). Draft body carries the conversation: each entry under a heading with writer's login and date.        |
+| anything about no project: a note, a question, a request with no repository        | Place a draft item on the board with `Project: New Project` or `Project: Miscellaneous`, per [references/board.md](references/board.md). MCP owns the dated/authored conversation sections.                                                   |
 
 ## What you ask the Operator (non-tech only)
 
@@ -173,23 +167,13 @@ merely deleted from the visible file.
 - Change an assignee. You assign yourself on cards and drafts you create; after that the field is not yours to touch.
 - Push to or merge `main`. Work on `dev`; use a branch and pull request into `dev` when the change is large, risky, or needs review before integration.
 - Prefer your own judgment over the repository's README and docs — they win, always.
-- Post to a card, a draft or a pull request unsigned.
+- Add a signature to board, draft or pull-request content; MCP supplies it.
 
-## Sign everything you post
+## Signatures and card formats
 
-Last line of every card comment, pull request reply and draft body.
-
-```
-— developer (AI agent)
-```
-
-```
-— developer (AI agent) · <your account>
-```
-
-A human does not sign a comment. The signature is there so nobody has to guess whether
-they are talking to a person or an agent — the role says which job, the bracket says
-agent. A draft adds your account, because anyone with board access may touch it.
+Use [references/card-formats.md](references/card-formats.md) for card creation, blocked
+clarification, meaningful progress and handoff. Do not invent another format. MCP owns
+signatures, draft dates and authorship; supply only content and never add a signature.
 
 ## Never, continued
 
@@ -204,19 +188,20 @@ agent. A draft adds your account, because anyone with board access may touch it.
 
 ## The references
 
-| The job is                                               | Open                                                                     | Why you open it                                                  |
-| -------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| the board — triage, follow-ups, creating cards, statuses | [references/board.md](references/board.md)                               | every board job starts here                                      |
-| any git work — branching, committing, a PR, a conflict   | [references/git.md](references/git.md)                                   | before any commit or push; also holds the no-second-tracker rule |
-| a new project — its card, then the pattern               | [references/new-project.md](references/new-project.md)                   | there is no repository yet                                       |
-| changing, fixing or extending existing code              | [references/maintenance.md](references/maintenance.md)                   | read-first rules for code that already works                     |
-| secrets, configuration values or AI disclosure           | [references/secrets.md](references/secrets.md)                           | before reading, changing, testing or reporting credentials       |
-| `gh` login, token scopes, SSH keys, repo watch           | [references/setup.md](references/setup.md)                               | when a board or git call fails on login                          |
-| writing PHP                                              | [references/languages/php.md](references/languages/php.md)               | practice, checks, anti-patterns                                  |
-| writing Python                                           | [references/languages/python.md](references/languages/python.md)         | practice, checks, anti-patterns                                  |
-| writing JavaScript (browser)                             | [references/languages/javascript.md](references/languages/javascript.md) | practice, checks, anti-patterns                                  |
-| writing Node                                             | [references/languages/node.md](references/languages/node.md)             | practice, checks, anti-patterns                                  |
-| writing HTML/CSS                                         | [references/languages/html.md](references/languages/html.md)             | semantic markup, accessibility, styling rules                    |
+| The job is                                                   | Open                                                                     | Why you open it                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| the board — MCP triage, follow-ups, creating cards, statuses | [references/board.md](references/board.md)                               | every board job starts here                                      |
+| card creation, clarification, progress or handoff            | [references/card-formats.md](references/card-formats.md)                 | fixed structures; never freestyle                                |
+| any git work — branching, committing, a PR, a conflict       | [references/git.md](references/git.md)                                   | before any commit or push; also holds the no-second-tracker rule |
+| a new project — its card, then the pattern                   | [references/new-project.md](references/new-project.md)                   | there is no repository yet                                       |
+| changing, fixing or extending existing code                  | [references/maintenance.md](references/maintenance.md)                   | read-first rules for code that already works                     |
+| secrets, configuration values or AI disclosure               | [references/secrets.md](references/secrets.md)                           | before reading, changing, testing or reporting credentials       |
+| MCP authentication or Git SSH failure                        | [references/setup.md](references/setup.md)                               | when MCP authentication or Git SSH fails                         |
+| writing PHP                                                  | [references/languages/php.md](references/languages/php.md)               | practice, checks, anti-patterns                                  |
+| writing Python                                               | [references/languages/python.md](references/languages/python.md)         | practice, checks, anti-patterns                                  |
+| writing JavaScript (browser)                                 | [references/languages/javascript.md](references/languages/javascript.md) | practice, checks, anti-patterns                                  |
+| writing Node                                                 | [references/languages/node.md](references/languages/node.md)             | practice, checks, anti-patterns                                  |
+| writing HTML/CSS                                             | [references/languages/html.md](references/languages/html.md)             | semantic markup, accessibility, styling rules                    |
 
 - Read [git.md](references/git.md) before any commit or push. Do not use it for board work.
 - If the table lists no reference for a stack, follow the project's README only.

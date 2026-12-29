@@ -2,11 +2,11 @@
 
 Two working branches and the promotion path:
 
-| Branch                     | Who       | What                                                                                                       |
-| -------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
-| `dev`                      | Developer | Where finished changes land: directly for ordinary documented work, or from a topic branch by PR when review before integration is needed. |
-| topic branch, from `dev`   | Developer | A large, risky or review-first change before it joins `dev`.                                               |
-| `main`                     | Reviewer  | Released code, promoted from `dev` by pull request after review.                                           |
+| Branch                   | Who       | What                                                                                                                                       |
+| ------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dev`                    | Developer | Where finished changes land: directly for ordinary documented work, or from a topic branch by PR when review before integration is needed. |
+| topic branch, from `dev` | Developer | A large, risky or review-first change before it joins `dev`.                                                                               |
+| `main`                   | Reviewer  | Released code, promoted from `dev` by pull request after review.                                                                           |
 
 - Work on `dev` or a branch from it. Never commit to, push or merge `main`, and never
   merge a pull request.
@@ -54,7 +54,7 @@ Two working branches and the promotion path:
 ## Push and pull request
 
 1. For ordinary documented work, push the commit directly to `dev`: `git push origin dev`.
-2. For a large, risky or review-first change, push the topic branch: `git push -u origin <topic-branch>`, then open the pull request into `dev`.
+2. For a large, risky or review-first change, push the topic branch: `git push -u origin <topic-branch>`, then open the pull request into `dev` with `developer_open_pull_request`. Supply the card reference, PR title/body and pushed topic branch; never create the PR through GitHub CLI or a raw API call.
 3. Put four things in the description: what changed; why; how it was verified,
    with the commands and what they returned; what a Reviewer must know —
    config key, migration, deploy step, deliberate follow-up. Redact command output.
@@ -62,6 +62,9 @@ Two working branches and the promotion path:
    board-backed issue, its number) in the description. Never reference a separate
    unlinked issue as another tracker — see the rule below.
 5. Keep one topic per change or pull request. Raise an unrelated bug as its own board card.
+   MCP supplies the PR signature and card reference; do not add your own signature.
+6. Pass the returned PR URL to `developer_handoff_card` with the fixed handoff format in
+   [card-formats.md](card-formats.md). A PR alone does not hand off the card.
 
 ## Conflict
 
