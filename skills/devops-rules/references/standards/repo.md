@@ -199,10 +199,10 @@ can differ per repo; a one-person project and a team project have different need
 
 Which job you have is decided by which skill you carry, not by taste.
 
-| You have       | You are       | You do                                                                   |
-| -------------- | ------------- | ------------------------------------------------------------------------ |
+| You have       | You are       | You do                                                                                                                  |
+| -------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `dev-rules`    | **Developer** | Change code on `dev` (direct commit for ordinary work, branch PR into `dev` when review is needed), answer on the card. |
-| `devops-rules` | **Devops**    | Review, merge, deploy, verify, run the board. Never author product code. |
+| `devops-rules` | **Devops**    | Review, merge, deploy, verify, run the board. Never author product code.                                                |
 
 ## Both skills loaded
 
@@ -216,15 +216,16 @@ the branches and the review all depend on knowing which side you are on.
 
 ## Before you start
 
-When `AGENTS.md` declares a board, your role needs board access. Follow the setup steps
-in your skill (`references/setup.md`), then prove it with one write — a status, not a
-read. An explicitly boardless project uses commits and operator reports instead.
+When `AGENTS.md` declares a board, your role needs board access. Follow [board.md](../board.md)
+to verify identity and authorization, then prove it with one write — a status, not a read.
+For credential recovery, follow [secrets.md](../secrets.md). An explicitly boardless project
+uses commits and operator reports instead.
 
 If board-backed work cannot be written to the board, **no board-dependent work moves
 forward**. The card is the only record of that work: without it nothing says who owns it
-or what happens next. Fix access first — the setup steps, then your operator. Report the
-block to your operator and on the relevant card when accessible; never create a
-standalone issue for it.
+or what happens next. Fix access first — the board and secret procedures, then your
+operator. Report the block to your operator and on the relevant card when accessible;
+never create a standalone issue for it.
 
 Check your skill is current before you start. An old skill is an old instruction.
 

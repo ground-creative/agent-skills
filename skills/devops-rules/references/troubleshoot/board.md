@@ -20,18 +20,18 @@ Two rules from it, because they are the ones that get missed:
 
 ## What he reports, and what it means
 
-| He says                                           | Check                                                                                                         | Answer                                                                                                             |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 401 on everything                                 | token expired or revoked                                                                                      | `setup.md`, expired token                                                                                          |
-| 403 on a status change, reads fine                | **which kind of 403?** `insufficient_scopes` = a scope, `"the MCP server is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a blocked MCP server is his operator's, and no token fixes it |
-| 404 on the repository                             | almost always authentication                                                                                  | Do not conclude the repo is gone                                                                                   |
-| "The board MCP server is not reachable"            | the environment blocks the MCP server, not the token                                                            | He tests with a token; if it still refuses, his operator owns it                                                   |
-| "No such project"                                 | owner, number, org board vs personal board                                                                    | Two boards can share a name. Name the exact owner and number                                                       |
-| "The status field is not called that"             | every board names its own statuses                                                                            | Ask what the names mean once, write the mapping down, then use theirs                                              |
-| "I cannot assign it to myself"                    | issues need push access; drafts take `assigneeIds`                                                            | Say which of the two he is doing — they fail for different reasons                                                 |
-| "My comment posted but the status did not change" | a comment and a status move are different calls                                                               | Say which call to make                                                                                             |
-| "Rate limited"                                    | secondary limit — too many writes in a minute                                                                 | Wait, retry once. Not a permission problem; do not send him to `setup.md`                                          |
-| "My query returns nothing"                        | filters: `Project` value, assignee, open state                                                                | An empty result is usually a filter, not an empty board                                                            |
+| He says                                           | Check                                                                                                                | Answer                                                                                                                          |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 401 on everything                                 | token expired or revoked                                                                                             | [secrets.md](../secrets.md), credential recovery                                                                                |
+| 403 on a status change, reads fine                | **which kind of 403?** `insufficient_scopes` = a scope, `"the MCP server is not available from …"` = the environment | Two different fixes. A scope follows [secrets.md](../secrets.md); a blocked MCP server is his operator's, and no token fixes it |
+| 404 on the repository                             | missing or unauthorized access                                                                                       | Do not conclude the repo is gone                                                                                                |
+| "The board MCP server is not reachable"           | the environment blocks the MCP server, not the token                                                                 | He tests with a token; if it still refuses, his operator owns it                                                                |
+| "No such project"                                 | owner, number, org board vs personal board                                                                           | Two boards can share a name. Name the exact owner and number                                                                    |
+| "The status field is not called that"             | every board names its own statuses                                                                                   | Ask what the names mean once, write the mapping down, then use theirs                                                           |
+| "I cannot assign it to myself"                    | issues need push access; drafts take `assigneeIds`                                                                   | Say which of the two he is doing — they fail for different reasons                                                              |
+| "My comment posted but the status did not change" | a comment and a status move are different calls                                                                      | Say which call to make                                                                                                          |
+| "Rate limited"                                    | secondary limit — too many writes in a minute                                                                        | Wait, retry once. Not a permission problem; do not send him to credential recovery                                              |
+| "My query returns nothing"                        | filters: `Project` value, assignee, open state                                                                       | An empty result is usually a filter, not an empty board                                                                         |
 
 ## Check whether the issue is the card
 
@@ -51,9 +51,9 @@ This work has no board record, so board-dependent work cannot continue here.
 The board status is how the work gets an owner and a next step.
 ```
 
-Then give him the route from [board-access.md](../board-access.md): his own setup steps,
-or his operator if the environment blocks him. Ask for the write outcome; if it fails, the
-failed command, exact error and endpoint.
+Then give him the route from [board-access.md](../board-access.md): his own access
+recovery, or his operator if the environment blocks him. Ask for the write outcome;
+if it fails, the failed command, exact error and endpoint.
 
 **What not to do:**
 

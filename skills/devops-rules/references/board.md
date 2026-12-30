@@ -91,11 +91,11 @@ needed for the task when restricted infrastructure records are outside the curre
 Assignee says **who durably owns the work or record**. Status says **whose turn it is**.
 They are different questions and both get asked.
 
-| View                                  | Query it with                               | Means                                                                                                                                                         |
-| ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ours** — work I hold                | assignee = my account (`board_whoami`)      | I own the operational work or record                                                                                                                          |
-| **Theirs** — work the developer holds | assignee = the developer's account          | he owns the implementation work                                                                                                                               |
-| **Whose turn** — across both          | `Status`                                    | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
+| View                                  | Query it with                          | Means                                                                                                                                                         |
+| ------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ours** — work I hold                | assignee = my account (`board_whoami`) | I own the operational work or record                                                                                                                          |
+| **Theirs** — work the developer holds | assignee = the developer's account     | he owns the implementation work                                                                                                                               |
+| **Whose turn** — across both          | `Status`                               | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
 
 So the two questions have two answers and both belong in a report:
 
@@ -164,8 +164,10 @@ There are two entry modes; do not confuse them.
 
 1. Obtain the board URL/ID from the operator's request or existing DevOps context. If absent,
    ask once. Operational boards are private by default.
-2. Follow [setup.md](setup.md): identify missing tooling separately, authenticate locally,
-   identify the DevOps account and request the required organization/project permission.
+2. Identify the account with `board_whoami`, then use `board_triage` or `board_list` to check
+   access. For a missing credential, `401`, `403` or private-resource `404`, follow
+   [secrets.md](secrets.md) and report the redacted failure. Do not inspect credential files.
+   Request the required organization/project permission without asking for a token.
 3. Query DevOps-owned items and recent activity across that board. Do not require repository
    access and do not use public fetching to bypass privacy.
 4. Read relevant `[devops scratchpad]` drafts for context. Their **Permanent** section
@@ -206,7 +208,7 @@ and a card sweep — done in one session, never half of it.
 4. Say in the commit and to the operator that tracking moved, so nobody keeps a list
    somewhere else.
 5. Confirm the developer's session can reach the board before work resumes
-   ([setup.md](setup.md)).
+   ([board-access.md](board-access.md)).
 
 **Off the board.**
 
@@ -295,7 +297,7 @@ repository's `AGENTS.md`. A role finds the board only there.
 
 **Check it before the first real card.** Put one card on the board and confirm
 that the developer account can read it, move its `Status` and write on it. If it
-cannot, fix the access ([setup.md](setup.md)) before any work is placed there.
+cannot, fix the access ([board-access.md](board-access.md)) before any work is placed there.
 
 Never change the options of a board that already holds cards without the
 operator's yes: a renamed option removes that status from every card that had it.

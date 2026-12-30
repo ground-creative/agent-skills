@@ -2,7 +2,7 @@
 
 Use before any environment operation, and whenever the machine or connection surprises you.
 The full record schema and its board lifecycle are in
-[environment-record.md](environment-record.md). SSH setup is in [setup.md](setup.md).
+[environment-record.md](environment-record.md). Host SSH and first-contact procedures are below.
 
 ## Read the runbook, then identify the runner
 
@@ -22,14 +22,71 @@ The full record schema and its board lifecycle are in
 5. If the record, identity, host key, account or permission is missing or contradictory, stop
    ordinary work and ask once. Never guess from a hostname, repository name, directory or
    memory. **New-host exception:** before a record/identity exists, only the bounded authorized
-   first-contact procedure in [setup.md](setup.md) may perform host enrollment, non-secret
-   identity discovery and identity-file creation. Reconnect, verify identity and create the
-   environment record before ordinary operations.
+   first-contact procedure below may perform host enrollment, non-secret identity discovery
+   and identity-file creation. Reconnect, verify identity and create the environment record
+   before ordinary operations.
 
 The identity file is only a machine marker: `~/.config/agent-ops/identity` for a single-user
 local machine, `/etc/agent-ops/identity` for a remote/shared host. It contains a stable
 `host_id`, no credentials and no environment details. Devops provisions it with approval
 during intake, records it in the environment record and verifies it at each connection.
+
+## Remote-host SSH and identity
+
+Git hosting authentication is not runtime access. For an existing environment, read its
+[environment record](environment-record.md) for host ID, address, account, allowed operations
+and host-verification policy before connecting.
+
+1. **Use existing authorized access first.** Check local agent/credential availability through
+   a non-disclosing check. Do not generate another key merely because one is not visible.
+2. **If a dedicated key is needed, obtain operator approval.** Create it locally with
+   `ssh-keygen -t ed25519`, protect it with the system credential manager/SSH agent and give
+   the operator only the `.pub` public key. Never display or transmit the private key.
+3. **Authorize only the documented remote account.** The remote administrator installs the
+   public key for that account with least privilege: read-only diagnostics or the named
+   deployment procedure, not unrestricted root by default. Record owner, purpose and rotation
+   procedure in the environment record, never key material.
+4. **Verify the host before authentication.** Use its configured known-hosts entry or SSH CA.
+   If unknown or changed, stop and have the operator verify its fingerprint independently.
+   Never use `StrictHostKeyChecking=no` or blindly accept a new key.
+5. **Enroll or rotate trust explicitly.** After independent verification, the operator or
+   approved local trust procedure writes that verified host key/CA into the user's known-hosts
+   or SSH configuration. For rotation, preserve the old entry until the replacement connection
+   verifies, then remove the obsolete entry with approval. Reconnect and repeat identity checks.
+6. **Connect using the documented address/account and agent.** Confirm remote account and the
+   identity file (`/etc/agent-ops/identity`; local equivalent `~/.config/agent-ops/identity`)
+   with only its expected `host_id`. On mismatch, stop and ask which machine and named
+   environment was reached. Do not try alternate accounts/addresses, change trust or perform
+   further discovery until the mapping is resolved and approved.
+7. **Test only the permitted operation** and return redacted results. A successful connection
+   does not prove permission to deploy, edit configuration or access another project's data.
+
+### First contact, before an environment record exists
+
+This is a bounded intake exception, not permission to operate the host:
+
+1. Obtain approval for first contact, intended address/account and independent host-fingerprint
+   verification. Before connecting, the operator identifies the intended machine and purpose
+   and approves its planned `host_id` and named project environment entry. If uncertain, stop.
+2. Establish verified host trust and authorized access as above. Run only `hostname`, `id -un`,
+   OS/container identification and an identity-file presence check; no services, configuration,
+   processes, data or environment dumps. Any unexpected identity stops discovery: ask before
+   trying another target or account.
+3. Confirm the reached machine is the approved target and its stable `host_id`, plus which
+   named project environment instance(s) it hosts. With approval, the host administrator creates
+   `/etc/agent-ops/identity` (or the single-user local equivalent), owned by that administrator
+   and not writable by deployment accounts. It contains only `host_id`, no secrets or
+   environment details.
+4. Read it back, disconnect and reconnect through the verified trust path. Confirm account and
+   `host_id` again.
+5. Draft the complete environment record with one named entry per discovered instance from
+   sanitized evidence and operator answers. Resolve any unknown machine/instance mappings
+   before including them; obtain approval and read the record back. Only then perform
+   ordinary environment operations.
+
+The identity file is provisioned during this bootstrap; it is not a prerequisite for the
+initial non-secret discovery connection. If any bootstrap verification fails, stop without
+operating or creating a partial runbook.
 
 ## What it must contain
 

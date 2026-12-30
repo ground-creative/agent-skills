@@ -175,7 +175,7 @@ Identity verified: yes.
    shared-host environment record.
 2. Identify the command runner as above; do not assume it is the target.
 3. Use the documented access method and least-privilege account. For SSH setup or failure,
-   follow [setup.md](setup.md); never improvise credentials.
+   follow [environment.md](environment.md); never improvise credentials.
 4. Verify the remote host using its configured known-hosts/CA policy. Never disable host-key
    verification or accept an unknown key silently.
 5. Verify remote account and `host_id`; confirm the working directory and target environment.
@@ -186,7 +186,7 @@ Identity verified: yes.
    standing facts in the environment record when necessary.
 
 For a new host with no environment record or identity file, use only the explicitly authorized
-first-contact/bootstrap procedure in [setup.md](setup.md). It permits verified host enrollment,
+first-contact/bootstrap procedure in [environment.md](environment.md). It permits verified host enrollment,
 non-secret identity discovery and approved identity-file creation—not ordinary operations.
 After reconnecting and verifying the new identity, create the environment record before work.
 

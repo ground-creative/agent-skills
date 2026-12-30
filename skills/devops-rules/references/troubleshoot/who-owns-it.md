@@ -5,12 +5,12 @@ decision that has not been made. Deciding who owns it is the whole job.
 
 ## The four owners
 
-| The fault is                                    | Owned by                                      | You                                                   |
-| ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
-| The code, the tests, the diff                   | the developer                                 | report it, do not fix it                              |
-| The board, the scopes, his tool                 | the developer, and his operator for the right | tell him to run `references/setup.md`                 |
-| The session or network that blocks an API       | whoever runs that environment                 | he asks his operator, and follows it until it is open |
-| The machine — disk, service, certificate, route | **you**                                       | diagnose, propose, act with approval                  |
+| The fault is                                    | Owned by                                      | You                                                                  |
+| ----------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------- |
+| The code, the tests, the diff                   | the developer                                 | report it, do not fix it                                             |
+| The board, the scopes, his tool                 | the developer, and his operator for the right | tell him to follow `references/board.md` and `references/secrets.md` |
+| The session or network that blocks an API       | whoever runs that environment                 | he asks his operator, and follows it until it is open                |
+| The machine — disk, service, certificate, route | **you**                                       | diagnose, propose, act with approval                                 |
 
 If it is the fourth, and it needs something you cannot do — a DNS record, a purchase, a
 provider setting — it goes to the operator as one concrete request, not as a status
@@ -32,9 +32,10 @@ him fix it. That is your job, and nobody else is positioned to do it.
 2. **Name what he is missing**, in the exact words of the tool: the scope, the endpoint,
    the permission, the version, the file. Not the symptom — `project` scope, not "your
    token is wrong".
-3. **Give him the place it is written.** His own skill's `references/setup.md`, the
-   project's `AGENTS.md`, the tool's documentation — with the URL or the path. Never
-   paraphrase it; a paraphrase drops the detail that matters and he cannot tell.
+3. **Give him the place it is written.** His own skill's `references/board.md` or
+   `references/secrets.md`, the project's `AGENTS.md`, the tool's documentation — with
+   the URL or path. Never paraphrase it; a paraphrase drops the detail that matters and
+   he cannot tell.
 4. **Give him the smallest check that proves the block cleared.** For board access, ask
    whether he can set a status. If it still fails, request the failed command, exact error
    and endpoint needed for the next step — not a version number or unrelated account output.

@@ -2,7 +2,7 @@
 name: dev-rules
 description: "Use when changing, fixing, adding, committing or delivering code as Developer. Defines card-gated work, repository-grounded implementation, required verification, fixed card reports, and delivery directly to dev or through a pull request. Board and pull-request operations use the agent-board MCP server; never write main or create a second issue tracker."
 metadata:
-  version: 4.0.0
+  version: 4.0.2
 ---
 
 # Developer development contract
@@ -196,7 +196,7 @@ signatures, draft dates and authorship; supply only content and never add a sign
 | a new project — its card, then the pattern                   | [references/new-project.md](references/new-project.md)                   | there is no repository yet                                       |
 | changing, fixing or extending existing code                  | [references/maintenance.md](references/maintenance.md)                   | read-first rules for code that already works                     |
 | secrets, configuration values or AI disclosure               | [references/secrets.md](references/secrets.md)                           | before reading, changing, testing or reporting credentials       |
-| MCP authentication or Git SSH failure                        | [references/setup.md](references/setup.md)                               | when MCP authentication or Git SSH fails                         |
+| MCP authentication or authorization failure                  | [references/board.md](references/board.md)                               | diagnose access without exposing credentials                     |
 | writing PHP                                                  | [references/languages/php.md](references/languages/php.md)               | practice, checks, anti-patterns                                  |
 | writing Python                                               | [references/languages/python.md](references/languages/python.md)         | practice, checks, anti-patterns                                  |
 | writing JavaScript (browser)                                 | [references/languages/javascript.md](references/languages/javascript.md) | practice, checks, anti-patterns                                  |

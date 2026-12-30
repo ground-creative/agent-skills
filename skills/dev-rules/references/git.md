@@ -53,6 +53,11 @@ Two working branches and the promotion path:
 
 ## Push and pull request
 
+For `Permission denied (publickey)`, verify the configured remote and `ssh -T git@github.com`.
+Never print the private key or change remotes to bypass permission. If no key is configured,
+ask the Operator to approve creating one and register only its public key. For a compromised
+credential, follow [secrets.md](secrets.md).
+
 1. For ordinary documented work, push the commit directly to `dev`: `git push origin dev`.
 2. For a large, risky or review-first change, push the topic branch: `git push -u origin <topic-branch>`, then open the pull request into `dev` with `developer_open_pull_request`. Supply the card reference, PR title/body and pushed topic branch; never create the PR through GitHub CLI or a raw API call.
 3. Put four things in the description: what changed; why; how it was verified,

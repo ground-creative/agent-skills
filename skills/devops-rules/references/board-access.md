@@ -25,14 +25,14 @@ standalone thread is a finding, not a workspace.
 Ask which of these he gets, and do not guess between them — they have different fixes and
 only one of them is his:
 
-| What he reports                                                    | What it is                                                            | Who fixes it                               |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------ |
-| no token, or 401                                                   | expired or revoked credential                                         | **he does** — `references/setup.md`        |
-| `insufficient_scopes`, or a scope missing from the credential | the token lacks `repo` / `project` / `notifications` / `read:org` | **he does** — `references/setup.md` |
-| 403 saying the API or GraphQL "is not available from this session" | a proxy or sandbox refusing the endpoint **before the token is read** | **his operator** — no token helps          |
-| 404 on the repository                                              | almost always authentication                                          | **he does** — check the credential through his own skill's setup |
-| reads work, writes fail                                            | read and write are different permissions                              | usually a scope — `references/setup.md`    |
-| rate limited                                                       | too many writes in a minute                                           | nobody — wait and retry once               |
+| What he reports                                                    | What it is                                                            | Who fixes it                                                      |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| no token, or 401                                                   | expired or revoked credential                                         | **he does** — `references/board.md`, then `references/secrets.md` |
+| `insufficient_scopes`, or a scope missing from the credential      | the token lacks required scopes                                       | **he does** — `references/secrets.md`                             |
+| 403 saying the API or GraphQL "is not available from this session" | a proxy or sandbox refusing the endpoint **before the token is read** | **his operator** — no token helps                                 |
+| 404 on the repository                                              | missing or unauthorized access                                        | **he does** — check the credential without claiming it is absent  |
+| reads work, writes fail                                            | read and write are different permissions                              | usually a scope — `references/secrets.md`                         |
+| rate limited                                                       | too many writes in a minute                                           | nobody — wait and retry once                                      |
 
 **The distinction that matters:** a scope is a token setting he can arrange; a refused
 endpoint is an environment he cannot. Telling him to add a scope when the proxy is
@@ -47,8 +47,9 @@ In this order. A step is skipped only if it does not apply.
    to the file, tell him to read the `version:` line and save it over his copy if it
    differs. Never state the number — it is wrong within a minute and means nothing
    without the file.
-1. **He runs the setup steps in his own skill** — `references/setup.md`, which has the
-   token block word for word. Point at it; never paraphrase it.
+1. **He follows his skill's access procedures** — `references/board.md` for identity
+   and authorization, and `references/secrets.md` for credential recovery. Point at
+   them; never paraphrase them or request a token.
 2. **He proves it with a write, not a read.** Reading the board succeeds with permissions
    that cannot set a status. One write, then read it back.
 3. **If a valid token still fails**, the environment is the problem. He carries it to his
@@ -79,11 +80,11 @@ Four rules around it, because the template alone is not enough to keep the messa
 one session is only true for that session. The template already is — the same words work
 tomorrow, for a different agent, on a different machine.
 
-| Write                                                                             | Not                                        |
-| --------------------------------------------------------------------------------- | ------------------------------------------ |
-| "check skill version against this URL — if an older version is installed, update" | "You are running an older one"             |
-| "follow setup.md, with your operator's help, to fix the access"                   | "Your proxy is refusing you — add a scope" |
-| "Report back here if you need help, or when you are done"                         | "Post the redacted credential or auth output"         |
+| Write                                                                             | Not                                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------- |
+| "check skill version against this URL — if an older version is installed, update" | "You are running an older one"                |
+| "follow board.md and secrets.md, with your operator's help, to fix the access"    | "Your proxy is refusing you — add a scope"    |
+| "Report back here if you need help, or when you are done"                         | "Post the redacted credential or auth output" |
 
 - **Say the consequence in total terms.** "The status will lag" is too small to produce
   action. Board-dependent work stops.

@@ -15,6 +15,9 @@ If these values are missing or ambiguous, stop and ask DevOps to supply the decl
 `board_projects` may discover valid Project options only when a board is known; do not use it
 to guess another project. An explicit boardless declaration means no board calls.
 `board_whoami` verifies the authenticated Developer identity without exposing its token.
+For a missing credential, `401`, `403` or private-resource `404`, report the redacted
+failure and follow [secrets.md](secrets.md). The Operator owns local credential recovery;
+never ask for or display a token. Authentication and account authorization are separate.
 
 ## Turns and status ownership
 

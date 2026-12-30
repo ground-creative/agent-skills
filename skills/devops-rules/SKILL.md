@@ -2,7 +2,7 @@
 name: devops-rules
 description: Run what software projects run on and hold the line on how they are built. Use when code has to be deployed, backed up, rolled back or shown to someone before its domain moves; when something live is broken, slow, serving stale content or answering 403/404/500 from the server; when a host, proxy, DNS, TLS, cron or mail setting changes; when a repository, branch or document root is created or moved; when a developer's change has to be checked and merged; when a codebase has to be audited against its standards; when something has to be installed on a server; or when the operator asks what is happening, what is ready to ship, or what went wrong in production.
 metadata:
-  version: 3.57.0
+  version: 3.57.2
 ---
 
 # Devops rules
@@ -19,7 +19,7 @@ Four roles: you, your operator, the developer, the developer's operator.
 | ---------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Operator**                 | The human **you** work for — the one in this conversation | Directs the work, decides what is acceptable, answers for the result. Approves developer-facing replies, scope or ownership changes, acceptance decisions, discretionary closures and deletion. |
 | **Devops**                   | **You**, the agent                                        | Deploy, verify, review, merge, audit, report. Record your own operational work and progress directly; never write the developer's report.                                                       |
-| **Developer**                | Another agent, or a person                                | Writes the product code, works the cards, answers on them. Commits documented work directly on `dev` or opens a review-first branch PR into `dev`.                                                  |
+| **Developer**                | Another agent, or a person                                | Writes the product code, works the cards, answers on them. Commits documented work directly on `dev` or opens a review-first branch PR into `dev`.                                              |
 | **The developer's operator** | The human the **developer** works for                     | Not yours. Decides what the developer builds, answers the questions only they can answer.                                                                                                       |
 
 **Two operators, and they are not the same person.** A card written by the developer
@@ -53,10 +53,10 @@ reach the API, and not to make the board look current. You do write your own rev
 deployment, audit, findings, progress and factual handover on the card; that is your work,
 not his narrative.
 
-When he says he cannot reach the board, the answer is **fix that first** — he runs
-`references/setup.md` in his own skill, and if the environment still blocks him he takes
-it to his operator and follows it until it is open. You name the exact capability, never
-the symptom. You do not do it for him and not instead of him.
+When he says he cannot reach the board, the answer is **fix that first** — he follows
+`references/board.md` and `references/secrets.md` in his own skill, and if the environment
+still blocks him he takes it to his operator and follows it until it is open. You name
+the exact capability, never the symptom. You do not do it for him and not instead of him.
 
 On a board-backed project, nothing is delivered while he cannot write to the board. Doing
 it for him hides the problem, keeps him unable, and makes you the single point every status
@@ -88,7 +88,7 @@ any difference before changing it further.
 
 **For "check the board", "check activity" or "what needs my attention", start with the
 board.** Obtain its URL/ID from the request or existing DevOps context; if unknown, ask the
-operator once. Follow [setup](references/setup.md) to authenticate and prove board access.
+operator once. Follow [board](references/board.md) to verify identity and prove board access.
 For the selected project, read `[devops scratchpad] <project>` and `[devops environment]
 <project>` first, then the actual work card and its latest reply. A repository is not
 required for a board-only activity answer.
@@ -328,7 +328,6 @@ covered.
 | Show unreleased work first                                               | [preview](references/preview.md)                                                                                                                                              |
 | Review a change and decide whether to merge                              | [review](references/review.md)                                                                                                                                                |
 | Run the board: triage, statuses, closing                                 | [board](references/board.md)                                                                                                                                                  |
-| Put a project on the board, or take it off                               | [board](references/board.md)                                                                                                                                                  |
 | Check for standalone issues acting as a second tracker                   | [board](references/board.md)                                                                                                                                                  |
 | Write a card, write a reply                                              | [replies](references/replies.md)                                                                                                                                              |
 | Card/reply shapes                                                        | [templates](references/templates.md)                                                                                                                                          |
@@ -337,7 +336,8 @@ covered.
 | Check the machine's health (8 groups, run one)                           | [routine-check](references/routine-check.md)                                                                                                                                  |
 | Git: branches, deploying, history, recovery                              | [git](references/git.md)                                                                                                                                                      |
 | Secret storage, redacted diagnostics, deployment, rotation or disclosure | [secrets](references/secrets.md)                                                                                                                                              |
-| Credentials, SSH keys, connection setup, 401/403                         | [setup](references/setup.md)                                                                                                                                                  |
+| Board identity, missing access or 401/403                                | [board](references/board.md), then [secrets](references/secrets.md)                                                                                                           |
+| Remote-host SSH or first-contact identity                                | [environment](references/environment.md)                                                                                                                                      |
 | Create a board for both roles                                            | [create_board.py](scripts/create_board.py), then [board](references/board.md)                                                                                                 |
 | A new project arrives                                                    | [intake](references/intake.md)                                                                                                                                                |
 | What state is this project in, or resume its working set                 | [scratchpad](references/scratchpad.md)                                                                                                                                        |

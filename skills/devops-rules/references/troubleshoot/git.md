@@ -12,7 +12,7 @@ literal; the message names the reason.
 | `non-fast-forward` / `rejected`                       | the remote has commits you do not                 | fetch, then rebase or merge deliberately. Never force on a shared branch    |
 | `Permission denied (publickey)`                       | the key offered is not the one the remote accepts | Confirm which key the tree uses before generating another                   |
 | `protected branch`                                    | branch protection                                 | Push to the working branch. `main` is not yours unless the operator says so |
-| `GH006` / `refusing to allow a Personal Access Token` | the token lacks write, or the org enforces SSO    | The scope is the finding. `setup.md`                                        |
+| `GH006` / `refusing to allow a Personal Access Token` | the token lacks write, or the org enforces SSO    | The scope is the finding. Follow [secrets.md](../secrets.md)                |
 
 ## The pull request will not open
 
