@@ -1,9 +1,9 @@
 # Setup: credentials this role needs
 
 Use before board work, or when a board, merge or deploy fails on authentication,
-authorization or tooling: missing `gh`, 401, 403, a private-resource 404, or a public-key
-refusal. The operations side has the same account boundaries as the developer skill, with
-different rights.
+authorization or tooling: a missing credential, 401, 403, a private-resource 404, or a
+public-key refusal. The operations side has the same account boundaries as the developer
+skill, with different rights.
 
 ## Board access comes first
 
@@ -11,21 +11,22 @@ For a board-activity request, do not require a repository. The board is the entr
 is private by default. Missing tooling, missing authentication and missing authorization are
 three different failures; never treat them as one.
 
-1. **Check the local capability.** If `gh` is absent, follow the operating system's supported
-   installation procedure or the official GitHub CLI release/package instructions. Pin or
-   verify the installed source/version according to the host's installation policy. Ask for
-   approval when installation changes the machine; do not use interactive privilege escalation
-   through the agent. Verify `gh --version` after installation.
-2. **Authenticate locally with a classic PAT.** Use the interactive token flow below, not
-   browser OAuth for constrained access. The operator selects **Paste an authentication token**
-   and enters it directly in the terminal. Never paste it into chat, cards or commands.
-3. **Identify the account.** `gh api user --jq '.login'` returns only the login. Verify this
-   is the DevOps account expected for the board. Do not dump `gh auth status` or credential
-   configuration into model context.
-4. **Check authorization, separately from authentication.** Request the selected board and
-   determine whether the account can read its cards/drafts. For board-backed work that requires
-   recording, prove an authorized status write and read it back. Read access alone is not write
-   access.
+1. **Board operations run through the `agent-board-devops` MCP server.** Do not use the
+   GitHub CLI, raw GraphQL or a direct API fallback for board work. If the server is missing,
+   that is an installation problem for the DevOps role installer — follow the role's
+   installation guide, not a GitHub CLI setup.
+2. **Authenticate with a classic PAT entered locally by the operator.** The DevOps role
+   installer never asks for a token during installation; it reports the credential as pending.
+   The operator then runs `python3 <private-bin>/devops-install.py --credentials` in their own
+   terminal and enters the token at the hidden prompt. Never paste it into chat, cards or
+   commands.
+3. **Identify the account with `board_whoami`.** It returns the authenticated DevOps login
+   without exposing the token. Verify this is the DevOps account expected for the board. Do not
+   read credential files or print environment values.
+4. **Check authorization, separately from authentication.** Read the selected board through
+   `board_triage` or `board_list` and determine whether the account can read its cards/drafts.
+   For board-backed work that requires recording, prove an authorized status write through the
+   matching `devops_*` tool and read it back. Read access alone is not write access.
 5. **Ask the operator for exactly what is missing.** Name the board URL/ID, the DevOps login,
    the organization/project, and whether read or write access failed. Request that the board
    owner grant that account the appropriate project role and any required organization
@@ -52,37 +53,31 @@ board owner authorize it.
 | Right                                     | Why                                          | Failure without it                                |
 | ----------------------------------------- | -------------------------------------------- | ------------------------------------------------- |
 | `repo` scope on the code host             | read diffs, merge, close, comment            | 404 on private repositories                       |
-| `project` scope                           | read the board, change `Status`, close cards | board reads via `gh project` fail; writes refused |
+| `project` scope                           | read the board, change `Status`, close cards | board reads and writes refused                    |
 | `notifications` scope                     | the agent's own inbox                        | no idea anything happened                         |
+| `read:org` scope                          | organization membership and project access   | organization/board reads refused                  |
 | SSH or a deploy key for the deployed tree | fetch the commit being deployed              | `Permission denied (publickey)` at deploy time    |
 | Access to the runtime                     | validate, reload, smoke test                 | cannot verify anything you deploy                 |
 
-The interactive GitHub CLI token login additionally validates **`read:org`** and **`workflow`**.
-Grant those two for this authentication path. `read:org` is read-only membership/project access;
-it is not `admin:org`. `workflow` permits workflow-file changes. Neither is optional in the
-interactive PAT flow even when board reads themselves use GraphQL.
+`read:org` is read-only membership/project access; it is not `admin:org`. Do not request
+`admin:org` or `workflow` for the board MCP path.
 
 ## Check first
 
-Use the project's non-disclosing credential check to return only account, required scopes,
-authentication state and remote host. Do not return raw `gh auth status` or `git remote -v`
-output: either can contain sensitive data, and a remote URL can embed a credential. Without
-an approved redacting check, ask the operator to run those checks locally and report only
-those fields. Redaction after tool output is too late.
-
-If authentication and scopes are correct, read a redacted error again before changing them.
+Use `board_whoami` for identity and a read-only board call for reachability. Do not read or
+print credential files or environment variables: they can contain secrets. Redaction after
+tool output is too late. If authentication and scopes are correct, read a redacted error
+again before changing them.
 
 ## The credential
 
 - One classic PAT per purpose, named with its expiry: `<role>-<yyyy-mm-dd>`.
-- For the interactive token login, select exactly `repo`, `project`, `notifications`,
-  `read:org`, and `workflow`. These are classic-PAT scopes, not fine-grained permission names.
-  The latter two are CLI authentication requirements; `read:org` is not `admin:org`.
-- Set a limited expiry. Browser OAuth has its own application permissions and is not the
-  default for this constrained PAT flow.
+- Select exactly `repo`, `project`, `notifications` and `read:org` for this board path. These
+  are classic-PAT scopes, not fine-grained permission names. `read:org` is not `admin:org`.
+- Set a limited expiry. Browser OAuth is a separate flow and must not be mixed with this PAT
+  procedure.
 - A credential is never written to a card, commit, log, message or command argument. Only
-  the approved secret store or configuration file may persist it, under
-  [secrets.md](secrets.md).
+  the role's private credential file may persist it, under [secrets.md](secrets.md).
 - If a command needs more scope than this, report it rather than silently widening access.
 
 ## Ask for the rights, and say it in one block
@@ -92,10 +87,10 @@ them one block, exactly, and nothing around it.
 
 Token authentication:
 
-> Create or update a **classic** PAT with `repo`, `project`, `notifications`, `read:org`
-> and `workflow`, and a limited expiry. I will start GitHub CLI's interactive token login.
-> Choose **Paste an authentication token** and enter it directly in the terminal. Never
-> paste a password or token here. Do not select `admin:org`.
+> Create a **classic** PAT with `repo`, `project`, `notifications` and `read:org`, and a
+> limited expiry. Then run `python3 <private-bin>/devops-install.py --credentials` in your own
+> terminal and paste it at the hidden prompt. Never paste a password or token here. Do not
+> select `admin:org` or `workflow`.
 
 SSH key:
 
@@ -106,25 +101,21 @@ SSH key:
 Then:
 
 ```bash
-gh auth login --hostname github.com --git-protocol https
-# Choose: Paste an authentication token
-# Authenticate Git with your GitHub credentials: Yes when Git HTTPS access is wanted
 ssh-keygen -t ed25519                            # give the operator only the public key
 ssh -T git@<code host>                           # expect "Hi <username>!"
-gh api -X PUT repos/<owner>/<repo>/subscription   # watch, once per repo
 ```
 
-Do not request or display a token. Verify the account with `gh api user --jq '.login'`,
-then test the actual board. Browser OAuth is a separate flow and must not be mixed with
-this PAT procedure.
+Do not request or display a token. Verify the account with `board_whoami`, then test the
+actual board with a read-only call.
 
 ## Expired or revoked credential
 
 Every call returns 401.
 
-1. Create or update a classic PAT with the same five scopes and limited expiry.
-2. Run the interactive token login above and enter it directly in the local terminal.
-3. Verify the account and board access without displaying the credential.
+1. Create or update a classic PAT with the same scopes and limited expiry.
+2. The operator runs `python3 <private-bin>/devops-install.py --credentials` in their own
+   terminal and enters it directly at the hidden prompt.
+3. Verify the account and board access with `board_whoami` and a read-only board call.
 4. Tell the operator to revoke the old credential if it remains active.
 5. Continue the job.
 

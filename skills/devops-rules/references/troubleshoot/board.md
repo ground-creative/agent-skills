@@ -23,9 +23,9 @@ Two rules from it, because they are the ones that get missed:
 | He says                                           | Check                                                                                                         | Answer                                                                                                             |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 401 on everything                                 | token expired or revoked                                                                                      | `setup.md`, expired token                                                                                          |
-| 403 on a status change, reads fine                | **which kind of 403?** `insufficient_scopes` = a scope, `"GraphQL is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a proxy refusing the endpoint is his operator's, and no token fixes it |
+| 403 on a status change, reads fine                | **which kind of 403?** `insufficient_scopes` = a scope, `"the MCP server is not available from …"` = the environment | Two different fixes. A scope is `setup.md`; a blocked MCP server is his operator's, and no token fixes it |
 | 404 on the repository                             | almost always authentication                                                                                  | Do not conclude the repo is gone                                                                                   |
-| "I cannot reach the GraphQL API"                  | the environment blocks the endpoint, not the token                                                            | He tests with a token; if it still refuses, his operator owns it                                                   |
+| "The board MCP server is not reachable"            | the environment blocks the MCP server, not the token                                                            | He tests with a token; if it still refuses, his operator owns it                                                   |
 | "No such project"                                 | owner, number, org board vs personal board                                                                    | Two boards can share a name. Name the exact owner and number                                                       |
 | "The status field is not called that"             | every board names its own statuses                                                                            | Ask what the names mean once, write the mapping down, then use theirs                                              |
 | "I cannot assign it to myself"                    | issues need push access; drafts take `assigneeIds`                                                            | Say which of the two he is doing — they fail for different reasons                                                 |
@@ -66,13 +66,14 @@ failed command, exact error and endpoint.
 
 They fail differently, and the errors do not say so.
 
-- A draft has **no comments** — the body is the whole record. To add, edit the body.
-- A draft takes **`assigneeIds` at creation and update**; an issue is assigned by a
-  different call and needs push access.
-- A draft's id is `DI_…` and the board item's is `PVTI_…`. Passing the wrong one gives
-  a validation error that reads like a permission error.
-- **There is no API to add a comment to a draft**, and none to set a status through the
-  draft id. The status belongs to the item.
+- A draft has **no comments** — the body is the whole record. Read and reply through
+  `board_draft_read` and `board_draft_reply`.
+- A draft's assignee is set through `board_create_draft` or `devops_reassign_card`; an
+  issue-backed card is assigned through `board_create_card` or `devops_reassign_card`.
+- Draft ids and board-item ids are different; pass the repository/number for an issue
+  card, or the exact title for a draft, to the matching tool. Passing the wrong kind
+  gives a validation error that reads like a permission error.
+- There is no comment API on a draft; use `board_draft_reply` for the body sections.
 
 ## When the board itself is wrong
 

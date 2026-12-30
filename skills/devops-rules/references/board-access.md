@@ -28,9 +28,9 @@ only one of them is his:
 | What he reports                                                    | What it is                                                            | Who fixes it                               |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------ |
 | no token, or 401                                                   | expired or revoked credential                                         | **he does** — `references/setup.md`        |
-| `insufficient_scopes`, or a scope missing from `gh auth status`    | the token lacks `repo` / `project` / `notifications`                  | **he does** — `references/setup.md`        |
+| `insufficient_scopes`, or a scope missing from the credential | the token lacks `repo` / `project` / `notifications` / `read:org` | **he does** — `references/setup.md` |
 | 403 saying the API or GraphQL "is not available from this session" | a proxy or sandbox refusing the endpoint **before the token is read** | **his operator** — no token helps          |
-| 404 on the repository                                              | almost always authentication                                          | **he does** — check `gh auth status` first |
+| 404 on the repository                                              | almost always authentication                                          | **he does** — check the credential through his own skill's setup |
 | reads work, writes fail                                            | read and write are different permissions                              | usually a scope — `references/setup.md`    |
 | rate limited                                                       | too many writes in a minute                                           | nobody — wait and retry once               |
 
@@ -83,7 +83,7 @@ tomorrow, for a different agent, on a different machine.
 | --------------------------------------------------------------------------------- | ------------------------------------------ |
 | "check skill version against this URL — if an older version is installed, update" | "You are running an older one"             |
 | "follow setup.md, with your operator's help, to fix the access"                   | "Your proxy is refusing you — add a scope" |
-| "Report back here if you need help, or when you are done"                         | "Post what `gh auth status` prints"        |
+| "Report back here if you need help, or when you are done"                         | "Post the redacted credential or auth output"         |
 
 - **Say the consequence in total terms.** "The status will lag" is too small to produce
   action. Board-dependent work stops.

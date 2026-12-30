@@ -68,50 +68,34 @@ lifecycles.
 
 Never work from memory or from an inbox. Return open board-backed issues and persistent
 drafts in the declared `Project`, including their status, owner, recent activity and draft
-body. Read the authenticated account through the non-disclosing check in
-[setup.md](setup.md), not raw credential output.
+body. Read the authenticated account through `board_whoami`, not raw credential output.
 
-```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
-  projectV2(number: <nr>) { items(first: 50, after: $cursor) {
-    pageInfo { hasNextPage endCursor }
-    nodes { id type
-      fieldValues(first: 20) { nodes {
-        ... on ProjectV2ItemFieldSingleSelectValue { name field {
-          ... on ProjectV2SingleSelectField { name } } } } }
-      content {
-        ... on Issue { number title url state updatedAt
-          assignees(first: 5) { nodes { login } }
-          comments(last: 3) { nodes { author { login } createdAt } } }
-        ... on DraftIssue { title body updatedAt
-          assignees(first: 5) { nodes { login } } }
-      }
-    } } } } }' -F 'cursor=' \
-  --jq '.data.organization.projectV2.items.nodes[]
-    | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>"))
-    | select(.type == "DRAFT_ISSUE" or .content.state == "OPEN")
-    | {id, type, n: .content.number, title: .content.title,
-       status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
-       who: ([.content.assignees.nodes[].login] | join(",")),
-       updated: .content.updatedAt, body: .content.body,
-       lastBy: (.content.comments.nodes | last | .author.login)}'
-```
+Use the `agent-board-devops` MCP tools for every board operation — never the GitHub CLI,
+raw GraphQL or a direct API fallback:
 
-Replace `<org>`, `<nr>` and `<project>` from repository `AGENTS.md`. Paginate with
-`endCursor` while `hasNextPage`. Drafts have no issue number or comments; read their bodies.
-Fetch only fields needed for the task when restricted infrastructure records are outside the
-current scope.
+- `board_list` for the project's compact rows (type, number, title, status, assignees,
+  repository, url). Filter by `status` (`open`, `finished`, `all`) and paginate if needed.
+- `board_get_card` for one issue-backed card's full body and complete comment conversation.
+- `board_draft_read` for a draft's full body and sections.
+- `board_triage` for the DevOps turn: issue cards at `Waiting`/`In review`, own `In progress`
+  cards, and active scratchpads.
+- `board_projects` to discover the valid `Project` option values on a known board.
+
+Map the declared board once per session: board organization → `org`; board number →
+`project_number`; exact Project option → `project`; `owner/repo` → `repository`. Drafts have
+no issue number or comments; read their bodies through `board_draft_read`. Fetch only fields
+needed for the task when restricted infrastructure records are outside the current scope.
 
 ## What is going on: the two views
 
 Assignee says **who durably owns the work or record**. Status says **whose turn it is**.
 They are different questions and both get asked.
 
-| View                                  | Query it with                                     | Means                                                                                                                                                         |
-| ------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ours** — work I hold                | assignee = my account (`gh auth status` names it) | I own the operational work or record                                                                                                                          |
-| **Theirs** — work the developer holds | assignee = the developer's account                | he owns the implementation work                                                                                                                               |
-| **Whose turn** — across both          | `Status`                                          | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
+| View                                  | Query it with                               | Means                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ours** — work I hold                | assignee = my account (`board_whoami`)      | I own the operational work or record                                                                                                                          |
+| **Theirs** — work the developer holds | assignee = the developer's account          | he owns the implementation work                                                                                                                               |
+| **Whose turn** — across both          | `Status`                                    | `Waiting` / `In review` are mine. `Todo` / `In progress` / `Requires followup` are the developer's. `Paused` is nobody's. `Production` / `Done` are finished. |
 
 So the two questions have two answers and both belong in a report:
 
@@ -124,17 +108,8 @@ So the two questions have two answers and both belong in a report:
   status and assignee do not have to agree. The `[devops scratchpad]` remains assigned to
   devops whatever its current work state.
 
-Apply this grouping filter **to the already project-filtered results** from the query above.
-Supply `$me` from the non-disclosing authentication check; do not run an unscoped board query:
-
-```bash
-  --arg me '<authenticated-account>' --jq '
-    [ .[]
-      | select(.who != "")
-      | {n, title, status, who, updated} ]
-    | group_by(if .who == $me then "ours" else "theirs" end)
-    | map({view: (if .[0].who == $me then "ours" else "theirs" end), items: .})'
-```
+Group the already project-filtered `board_list` rows by whether `assignees` contains the
+authenticated account from `board_whoami`. Do not run an unscoped board query:
 
 - **ours** — assigned to my account: the work I hold.
 - **theirs** — assigned to anyone else: the work the developer holds.
@@ -310,14 +285,10 @@ makes a second board.
 
 **Give the team access.** The script cannot do this: GitHub has no API for adding
 people to a board. A new board in an organisation is private, so nobody else can
-see it until you link it to a team:
-
-```bash
-gh project link <number> --owner <org> --team <team-slug>
-```
-
-If the organisation has no team yet, the operator creates one and says who
-belongs to it. Ask for the team once, then link the board to it.
+see it until it is linked to a team. This is an operator step in the GitHub UI
+(project → settings → manage access / link a team), not an MCP board operation. Ask the
+operator to do it and name the team. If the organisation has no team yet, the operator
+creates one and says who belongs to it.
 
 **Record where the board is.** Write the board URL and the `Project` value in the
 repository's `AGENTS.md`. A role finds the board only there.
@@ -337,9 +308,10 @@ tracker and a finding.
 
 Check it as maintenance, not once:
 
-```bash
-gh issue list --repo <owner>/<repo> --state open --json number,title,author,createdAt
-```
+Use `board_list` on the declared project to see the board's items, then compare against the
+repository's open issues read through authorized repository access (for example the MCP
+repository tools or an authenticated repository read). Match every open issue to a board item
+before judging it. Do not run raw `gh` commands.
 
 - Match every open issue to a board item before judging it.
 - **For a standalone issue**, name its number, title and author. Show the proposed board
@@ -370,38 +342,11 @@ projects, but reads only those items and the project records they explicitly ref
 
 The detailed checks below provide dates, stale-work signals and repository reconciliation.
 
-**1. The board, with dates.** Use sibling `Issue` and `DraftIssue` fragments and filter
-explicitly on this project's `Project` value:
+**1. The board, with dates.** Use `board_list` for the declared `Project`, filtering by
+`status: "open"`, and `board_triage` for the DevOps turn. Each row carries `updatedAt`; read
+one card's full conversation with `board_get_card` when you need its latest reply.
 
-```bash
-gh api graphql -f 'query=query($cursor: String) { organization(login: "<org>") {
-  projectV2(number: <nr>) { items(first: 50, after: $cursor) {
-    pageInfo { hasNextPage endCursor }
-    nodes { id type
-      fieldValues(first: 20) { nodes {
-        ... on ProjectV2ItemFieldSingleSelectValue { name field {
-          ... on ProjectV2SingleSelectField { name } } } } }
-      content {
-        ... on Issue { number title url state updatedAt
-          assignees(first: 5) { nodes { login } }
-          comments(last: 1) { nodes { author { login } createdAt } } }
-        ... on DraftIssue { title updatedAt
-          assignees(first: 5) { nodes { login } } }
-      }
-    } } } } }' -F 'cursor=' \
-  --jq '.data.organization.projectV2.items.nodes[]
-    | select(any(.fieldValues.nodes[]; .field.name == "Project" and .name == "<project>"))
-    | select(.type == "DRAFT_ISSUE" or .content.state == "OPEN")
-    | {n: (.content.number // "-"), title: .content.title,
-       status: ([.fieldValues.nodes[] | select(.field.name == "Status") | .name][0]),
-       who: ([.content.assignees.nodes[].login] | join(",")),
-       updated: .content.updatedAt,
-       lastBy: (.content.comments.nodes | last | .author.login),
-       lastAt: (.content.comments.nodes | last | .createdAt)}'
-```
-
-Paginate while `hasNextPage`. Replace `<org>`, `<nr>` and `<project>` from repository
-`AGENTS.md`; never infer the scope.
+Replace the scope values from repository `AGENTS.md`; never infer the scope.
 
 **2. Age.** Compare `updated` and `lastAt` with **today's date — and get it, do not assume
 it.** The dates on every item came from GitHub's clock, so `now` has to come from the same
@@ -440,19 +385,13 @@ rather than "it is fine".
 **3. The repository.** The board is what is planned; the repository is what happened. When
 they disagree, the repository is right:
 
-```bash
-gh issue list --repo <owner>/<repo> --state open --json number,title,createdAt
-gh pr list    --repo <owner>/<repo> --state open --json number,title,updatedAt
-gh api repos/<owner>/<repo>/commits?per_page=1 --jq '.[0].commit.committer.date'
-```
-
-Also check the agent files, because they are the other half of the standard:
-
-```bash
-for f in AGENTS.md ROLES.md CLAUDE.md; do
-  printf '%-12s ' "$f"; gh api repos/<owner>/<repo>/contents/$f --jq '.size' 2>/dev/null || echo MISSING
-done
-```
+- Open issues and pull requests, their authors and dates — read through the repository's
+  authorized access path (the repository MCP tools or an authenticated repository read),
+  never through raw `gh` commands.
+- The latest commit date on the branch that is live.
+- The agent files, because they are the other half of the standard: `AGENTS.md`, `ROLES.md`,
+  `CLAUDE.md` — read them through the same authorized repository access and note which are
+  missing.
 
 - **An open issue not linked to a board item** is the finding from _Standalone issues_ —
   a second tracker, not a board-backed card.
@@ -558,15 +497,12 @@ the conversation, link that record rather than replacing the task.
 
 Auto-add is off by design; a board that pulls every issue from every repository
 becomes noise. Add deliberately. A newly created issue becomes a card only after it is
-linked as a board item and read back with its `Project`, `Status` and assignee verified:
+linked as a board item and read back with its `Project`, `Status` and assignee verified.
 
-```bash
-gh issue create --repo <owner>/<repo> --title "…" --body-file body.md --project "<project title>"
-gh project item-add <nr> --owner <owner> --url <issue-url>
-```
-
-Until that link exists, it is an unlinked standalone issue and must not be used for
-tracking. `gh` needs the `project` scope: `gh auth refresh -s project`.
+Create the card through `board_create_card` with the declared repository, Project and
+assignee — it creates the backing issue and the board item together, then reads both back.
+Do not create the issue separately and link it by hand. Until that link exists, it is an
+unlinked standalone issue and must not be used for tracking.
 
 ## What not to do
 
